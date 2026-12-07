@@ -1,0 +1,61 @@
+{
+  "archivo": "feliz-cumple-vale.mp4",
+  "nombre": "VALE",
+  "edad": 30,
+  "consola": "VALE 64",
+  "sistema": "SISTEMA DE CUIDADOS INTENSIVOS",
+  "carga": "CARGANDO CAFÉ Y PACIENCIA",
+  "mision": "MISIÓN: SALVAR EL TURNO DE NOCHE",
+
+  "equipo": [
+    {"nombre": "VALE", "tipo": "persona", "piel": 1, "pelo": "recogido", "color_pelo": "#3a2418",
+     "ropa": "#3ec1b4", "accesorio": "cofia", "clase": "ENFERMERA LEGENDARIA",
+     "stats": {"PACIENCIA": 95, "CAFÉ EN SANGRE": 88, "PUNTERÍA CON AGUJA": 100, "HORAS DE SUEÑO": 12},
+     "especial": "INYECCIÓN SIN DOLOR"},
+    {"nombre": "RAÚL", "tipo": "persona", "piel": 2, "pelo": "corto", "color_pelo": "#1c1410",
+     "ropa": "#3d6fd6", "accesorio": "lentes", "clase": "ESPOSO DE SOPORTE",
+     "stats": {"CHISTES MALOS": 99, "COCINA": 70, "ENCONTRAR LLAVES": 5, "AMOR": 100},
+     "especial": "CENA SORPRESA"},
+    {"nombre": "PANCHO", "tipo": "perro", "color": "#c98b4a", "clase": "GUARDIÁN PELUDO",
+     "stats": {"VELOCIDAD": 90, "LADRIDOS": 100, "OBEDIENCIA": 15, "TERNURA": 100},
+     "especial": "LAMIDA CURATIVA"},
+    {"nombre": "MICHI", "tipo": "gato", "color": "#8a8a96", "clase": "JEFA DE LA CASA",
+     "stats": {"DESPRECIO": 100, "SIESTAS": 99, "TIRAR VASOS": 97, "CARIÑO": 40},
+     "especial": "MIRADA JUZGADORA"}
+  ],
+
+  "nivel": {
+    "nombre": "EL HOSPITAL",
+    "tema": "hospital",
+    "enemigos": ["TURNO DOBLE", "PAPELEO", "PACIENTE GRUÑÓN", "CAFETERA ROTA", "GUARDIA 36 H"],
+    "items": ["+1 CAFÉ", "+10 SONRISAS", "+1 GRACIAS", "+5 ENERGÍA", "+1 ABRAZO"]
+  },
+
+  "sorpresa": {
+    "mision": "LLEGAR A CASA Y DORMIR... ¿O NO?",
+    "grito": "¡SORPRESA!",
+    "banner": "¡FELIZ CUMPLE VALE!"
+  },
+
+  "angel": {
+    "nombre": "ABUELO BETO",
+    "tipo": "persona", "piel": 1, "pelo": "canoso", "color_pelo": "#e8e8e8", "ropa": "#f4f1e6", "accesorio": "ninguno",
+    "mensaje": [
+      "VALE, MI NIÑA. DESDE AQUÍ ARRIBA TE VEO CUIDAR A TODOS.",
+      "SIEMPRE SUPE QUE ESAS MANOS IBAN A SANAR A MUCHA GENTE.",
+      "NO OLVIDES CUIDARTE TÚ TAMBIÉN. ESTOY ORGULLOSO DE TI.",
+      "FELICES 30. AQUÍ TE GUARDO UN LUGAR EN EL DOMINÓ."
+    ]
+  },
+
+  "creditos": [
+    ["PROTAGONISTA", "VALE"],
+    ["PLAYER 2 Y CHEF", "RAÚL"],
+    ["SEGURIDAD", "PANCHO"],
+    ["SUPERVISIÓN GENERAL", "MICHI"],
+    ["PRODUCTOR EN EL CIELO", "ABUELO BETO"],
+    ["CATERING", "LA CAFETERA DEL PISO 3"]
+  ],
+  "chiste": "NINGÚN PACIENTE FUE PICADO DOS VECES EN ESTE VIDEO.",
+  "dedicatoria": "TE QUEREMOS, VALE"
+}
