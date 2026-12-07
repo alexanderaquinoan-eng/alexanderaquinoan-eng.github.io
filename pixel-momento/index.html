@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel Momento</title>
-<meta name="claude:search" content="Prototipo de un editor para crear videos de celebraciones al estilo de un videojuego retro en pixel art. La persona describe su momento con sus palabras y la página genera el video; también puede elegir el evento (propuesta, boda, graduación, cumpleaños, baby shower), crea sus personajes, ordena escenas como bloques, escribe sus textos y ve la animación al instante en una pantalla de consola portátil, con música chiptune y filtros de color.">
+<meta name="claude:search" content="Prototipo de un editor para crear videos de celebraciones al estilo de un videojuego retro en pixel art. La persona describe su momento con sus palabras y la página genera una historia por capítulos con estadísticas, viajes, jefes y fiestas; también puede elegir el evento (propuesta, boda, graduación, cumpleaños, baby shower), crea sus personajes, ordena escenas como bloques, escribe sus textos y ve la animación al instante en una pantalla de consola portátil, con música chiptune y filtros de color.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -57,6 +57,10 @@ canvas#scr{width:100%;aspect-ratio:16/9;image-rendering:pixelated;display:block;
 .chips button{min-height:36px;padding:0 12px;border:2px dashed var(--line);border-radius:18px;background:transparent;color:var(--ink);font:500 14px Rubik,sans-serif;cursor:pointer}
 .gst{font-size:14px;color:var(--mut);margin:0}
 .gst.err{color:light-dark(#b3261e,#ff8a80)}
+.det{margin:4px 0 0}
+.det summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500;font-size:15px}
+.det label{display:block;font-size:14px;font-weight:500;margin-bottom:10px}
+.det input{margin-top:4px}
 .tabh{padding:14px 20px 0;font-size:14px;color:var(--mut);margin:0}
 .pn[hidden]{display:none}
 h2{font-size:14px;line-height:1.5;margin:0 0 6px}
@@ -141,6 +145,13 @@ textarea{resize:vertical;min-height:72px}
       <h2><label for="gtx">Cuéntanos tu momento</label></h2>
       <p class="gst" style="margin-bottom:10px">Escríbelo como se lo contarías a un amigo: qué celebras, quiénes son, qué recuerdos quieres que salgan.</p>
       <textarea id="gtx" placeholder="Ej.: Quiero pedirle matrimonio a Carlos. Nos conocimos en 2019 en la biblioteca, tenemos un perrito llamado Toby y nuestro primer viaje fue a Cancún."></textarea>
+      <div class="row" style="margin:12px 0 4px"><span class="lb">Tono</span><div class="seg" id="gsty"><button data-s="tierna" aria-pressed="true">Tierna</button><button data-s="epica" aria-pressed="false">Épica</button><button data-s="comedia" aria-pressed="false">Comedia</button></div></div>
+      <details class="det" id="gdet"><summary>Agrega detalles (opcional, la historia sale mucho mejor)</summary>
+        <label>¿Cómo empezó todo?<input type="text" id="gq1" placeholder="Ej.: Chocamos en la biblioteca y se cayeron mis libros"></label>
+        <label>Un reto que superaron<input type="text" id="gq2" placeholder="Ej.: Un año a distancia"></label>
+        <label>Un chiste o costumbre solo de ustedes<input type="text" id="gq3" placeholder="Ej.: Siempre peleamos por la última papa frita"></label>
+        <label>Mensaje final<input type="text" id="gq4" placeholder="Ej.: Contigo quiero jugar todos los niveles"></label>
+      </details>
       <div class="chips" aria-label="Ejemplos para empezar">
         <button data-ex="0">Propuesta</button><button data-ex="1">Graduación</button><button data-ex="2">Cumpleaños 80</button><button data-ex="3">Baby shower</button>
       </div>
@@ -211,8 +222,8 @@ const PETS=[['ninguna','Ninguna'],['perro','Perro'],['gato','Gato']];
 const ESC=[['parque','Parque'],['ciudad','Ciudad'],['playa','Playa'],['noche','Noche']];
 const FIL=[['clasico','Clásico'],['gameboy','Game Boy'],['pastel','Pastel']];
 const MUS=[['aventura','Aventura'],['romantica','Romántica'],['fiesta','Fiesta'],['ninguna','Sin música']];
-const TYPES={titulo:['Pantalla de inicio',3.5,[['t1','Título']]],encuentro:['Encuentro',4.5,[['t1','Texto de la escena']]],recuerdos:['Recoger recuerdos',5,[['items','Recuerdos (uno por línea)',1]]],jefe:['Jefe final',5,[['t1','Nombre del jefe'],['t2','Mensaje al vencerlo']]],foto:['Foto pixelada',4,[['t1','Pie de foto'],['photo','Foto',2]]],dialogo:['Diálogo',4.5,[['t1','Quién habla'],['t2','Lo que dice',1]]],pregunta:['Pregunta',6,[['t1','Pregunta',1],['a','Opción 1'],['b','Opción 2']]],carga:['Barra de carga',5,[['t1','Texto mientras carga'],['t2','Revelación al 100%']]],logro:['Logro desbloqueado',4,[['t1','Nombre del logro']]],creditos:['Créditos',6,[['items','Nombres (uno por línea)',1]]]};
-const DEF={titulo:{t1:'Mi gran momento'},encuentro:{t1:'Nivel 1: el comienzo'},recuerdos:{items:'Un gran recuerdo\nOtro recuerdo'},jefe:{t1:'El gran reto',t2:'¡Vencido!'},foto:{t1:'Un momento especial'},dialogo:{t1:'Yo',t2:'¡Gracias por estar aquí!'},pregunta:{t1:'¿Listos para la siguiente aventura?',a:'SÍ',b:'CLARO'},carga:{t1:'Cargando sorpresa...',t2:'¡SORPRESA!'},logro:{t1:'Logro desbloqueado'},creditos:{items:'Gracias por todo\nFamilia y amigos'}};
+const TYPES={titulo:['Pantalla de inicio',3.5,[['t1','Título']]],encuentro:['Encuentro',4.5,[['t1','Texto de la escena']]],recuerdos:['Recoger recuerdos',5,[['items','Recuerdos (uno por línea)',1]]],jefe:['Jefe final',5,[['t1','Nombre del jefe'],['t2','Mensaje al vencerlo']]],foto:['Foto pixelada',4,[['t1','Pie de foto'],['photo','Foto',2]]],dialogo:['Diálogo',4.5,[['t1','Quién habla'],['t2','Lo que dice',1]]],pregunta:['Pregunta',6,[['t1','Pregunta',1],['a','Opción 1'],['b','Opción 2']]],carga:['Barra de carga',5,[['t1','Texto mientras carga'],['t2','Revelación al 100%']]],mundo:['Nuevo mundo (capítulo)',3.5,[['t1','Número (ej.: Mundo 2)'],['t2','Nombre del capítulo']]],viaje:['Viaje',4.5,[['t1','Desde'],['t2','Hasta']]],stats:['Estadísticas',5,[['t1','Título'],['items','Habilidad y número, una por línea',1]]],fiesta:['Fiesta',4.5,[['t1','Grito de fiesta']]],logro:['Logro desbloqueado',4,[['t1','Nombre del logro']]],creditos:['Créditos',6,[['items','Nombres (uno por línea)',1]]]};
+const DEF={titulo:{t1:'Mi gran momento'},encuentro:{t1:'Nivel 1: el comienzo'},recuerdos:{items:'Un gran recuerdo\nOtro recuerdo'},jefe:{t1:'El gran reto',t2:'¡Vencido!'},foto:{t1:'Un momento especial'},dialogo:{t1:'Yo',t2:'¡Gracias por estar aquí!'},pregunta:{t1:'¿Listos para la siguiente aventura?',a:'SÍ',b:'CLARO'},carga:{t1:'Cargando sorpresa...',t2:'¡SORPRESA!'},logro:{t1:'Logro desbloqueado'},mundo:{t1:'Mundo 2',t2:'Una nueva etapa'},viaje:{t1:'Casa',t2:'La playa'},stats:{t1:'Stats del equipo',items:'Amor 100\nPaciencia 85\nRisas 99'},fiesta:{t1:'¡A celebrar!'},creditos:{items:'Gracias por todo\nFamilia y amigos'}};
 const mk=(name,hair,h,s,ropa,o,acc)=>({name,hair,hc:HAIR[h],skin:SKIN[s],ropa,oc:CLOTH[o],acc});
 const EV={
  propuesta:{n:'Propuesta',p1:mk('María','largo',1,1,'casual',7,'ninguno'),p2on:true,p2:mk('Carlos','corto',0,2,'casual',1,'lentes'),pet:'perro',esc:'parque',mus:'romantica',sc:[['titulo',{t1:'María & Carlos: la aventura'}],['encuentro',{t1:'Nivel 1: 2019, la biblioteca'}],['recuerdos',{items:'Primer viaje a Cancún\nToby se une al equipo\nNuestro primer depa'}],['jefe',{t1:'La distancia',t2:'¡Derrotada juntos!'}],['foto',{t1:'Nuestro mejor nivel'}],['pregunta',{t1:'¿Quieres ser mi Player 2 para siempre?',a:'SÍ',b:'SÍ'}],['logro',{t1:'Nueva aventura desbloqueada'}]]},
@@ -306,6 +317,24 @@ const R_={
  carga(p,t,sc){bg(t*2);R(0,0,W,H,'rgba(20,15,40,.55)');const k=Math.min(p/.75,1),pc=Math.floor(k*100);wrap(sc.t1,230).slice(0,2).forEach((l,i)=>tx(l,128,22+i*11,'#ffffff','center'));R(36,50,184,16,'#ffffff');R(38,52,180,12,DK);for(let x=0;x<Math.floor(176*k/8);x++)R(40+x*8,54,6,8,'#2ecc71');tx(pc+'%',128,72,'#ffcf3a','center');
   if(p>.78){confetti(t,40);if(Math.floor(t*5)%2||p>.9)wrap(sc.t2,230,16).slice(0,2).forEach((l,i)=>tx(l,128,88+i*20,'#ff7eb6','center',16))}else pet(128,GY,t,false,S.pet)},
  logro(p,t,sc){bg(0);R(0,0,W,H,'rgba(20,15,40,.5)');for(let i=0;i<12;i++){const a=t*.8+i*Math.PI/6;for(let r=40;r<70;r+=6)R(128+Math.cos(a)*r,48+Math.sin(a)*r*.7,2,2,'rgba(255,207,58,.7)')}const sc3=Math.max(1,Math.round(Math.min(p/.2,1)*5));spr(TROPHY,128-5*sc3,22,sc3,'#f7c531');R(128-5*sc3+sc3,22+sc3,sc3,sc3*2,'#fff6b0');tx('LOGRO DESBLOQUEADO',128,6,'#ffcf3a','center');if(p>.25){box(16,78,224,30);wrap(sc.t1,208).slice(0,2).forEach((l,i)=>tx(l,128,84+i*11,'#ffffff','center'))}confetti(t,20);cast(128,false,t,4)},
+ mundo(p,t,sc){bg(t*6);R(0,0,W,H,'rgba(20,15,40,.6)');const n=Math.max(1,Math.min(5,parseInt(String(sc.t1||'').replace(/\D/g,''))||1));
+  tx(U(sc.t1),128,14,'#ffcf3a','center',16);wrap(sc.t2,236).slice(0,3).forEach((l,i)=>tx(l,128,40+i*11,'#ffffff','center'));
+  const xs=[36,82,128,174,220],y=100;for(let i=0;i<4;i++)for(let x=xs[i]+8;x<xs[i+1]-6;x+=6)R(x,y+3,3,2,i<n-1?'#ffcf3a':'#7a76a0');
+  xs.forEach((x,i)=>{const cur=i===n-1;R(x-7,y-2,14,10,DK);R(x-6,y-1,12,8,i<n-1?'#ffcf3a':cur?(Math.floor(t*4)%2?'#ff4f3b':'#ffffff'):'#5a567a')});
+  const k=Math.min(p/.6,1),from=xs[Math.max(0,n-2)],to=xs[n-1],cx=n>1?from+(to-from)*k:to;if(S.p2on)chr(cx+8,y-3,S.p2,k<1,t+.3,1);chr(cx-2,y-3,S.p1,k<1,t,1)},
+ stats(p,t,sc){bg(0);R(0,0,W,H,'rgba(20,15,40,.3)');cast(58,false,t);box(104,6,146,110);wrap(sc.t1,130)[0]&&tx(wrap(sc.t1,130)[0],112,13,'#ffcf3a');const cs=['#ff5fa2','#2ecc71','#3498db','#ffcf3a','#ff4f3b'];
+  lines(sc.items).slice(0,5).forEach((l,i)=>{const m=l.match(/^(.*?)[\s:=]+(\d{1,3})\s*%?$/),lab=m?m[1]:l,v=m?+m[2]:100,y=28+i*17,k=Math.max(0,Math.min(1,(p-.08-i*.08)/.3));tx(wrap(lab,96)[0]||'',112,y,'#ffffff');tx(String(Math.round(v*k)),242,y,'#ffcf3a','right');R(112,y+10,130,4,'#3d3a5c');R(112,y+10,130*Math.min(v,100)/100*k,4,cs[i%5])})},
+ viaje(p,t,sc){const e=SCN[S.esc]||SCN.parque;for(let i=0;i<8;i++)R(0,i*H/8,W,H/8+1,mix(e.sky[0],e.sky[1],i/7));for(let i=0;i<5;i++){const x=((i*70-t*14)%330+330)%330-40;R(x,18+i%3*20,28,6,'#ffffff');R(x+6,14+i%3*20,14,5,'#ffffff')}
+  R(0,GY,W,H-GY,e.gr);R(0,GY,W,2,shade(e.gr,.3));const k=Math.min(p/.8,1),fx=x=>30+196*x,fy=x=>104-Math.sin(x*Math.PI)*70;
+  for(let j=0;j<24;j++){const q=j/24;if(q<k)R(fx(q),fy(q),2,2,'rgba(255,255,255,.85)')}
+  for(const[x,col]of[[30,'#ff4f3b'],[226,'#2ecc71']]){R(x-4,104,8,8,col);R(x-1,112,2,6,col);R(x-1,106,2,2,'#ffffff')}
+  const px=fx(k),py=fy(k);R(px-10,py-2,20,5,'#ffffff');R(px+10,py-1,3,3,'#ffffff');R(px-10,py-8,4,6,'#ff4f3b');R(px-3,py+1,8,3,'#c9d3e0');for(let i=0;i<4;i++)R(px-6+i*4,py-1,2,2,'#3498db');
+  tx(wrap(sc.t1,110)[0]||'',8,126,'#ffffff');tx(wrap(sc.t2,110)[0]||'',248,126,'#ffffff','right');if(p>.82&&Math.floor(t*4)%2)tx('¡DESTINO ALCANZADO!',128,10,'#ffcf3a','center')},
+ fiesta(p,t,sc){bg(0);R(0,0,W,H,'rgba(10,5,30,.6)');const cs=['#ff4f3b','#ffcf3a','#3498db','#2ecc71','#ff7eb6'];c.globalAlpha=.22;for(let i=0;i<5;i++){const a=Math.sin(t*1.3+i*1.7)*.45+(i-2)*.38,x=128+Math.tan(a)*106;c.fillStyle=cs[i];c.beginPath();c.moveTo(122,14);c.lineTo(134,14);c.lineTo(x+16,GY);c.lineTo(x-16,GY);c.closePath();c.fill()}c.globalAlpha=1;
+  R(121,0,2,6,'#bbbbcc');R(116,6,12,12,'#d8d8e8');for(let i=0;i<6;i++)R(116+(i*5+Math.floor(t*6))%12,6+(i*7)%12,2,2,'#ffffff');
+  R(106,GY-22,44,22,'#ffb3c7');R(106,GY-22,44,4,'#ffffff');R(112,GY-34,32,12,'#ff8fab');R(112,GY-34,32,3,'#ffffff');for(let i=0;i<3;i++){const x=118+i*9;R(x,GY-42,3,8,cs[i+1]);R(x,GY-46-(Math.floor(t*10+i)%2),3,4,'#ffcf3a')}
+  pet(32,GY,t,false,S.pet);chr(70,GY-Math.abs(Math.sin(t*6))*8,S.p1,false,t);if(S.p2on)chr(188,GY-Math.abs(Math.sin(t*6+1))*8,S.p2,false,t+.3);confetti(t,40);
+  let sz=16,L=wrap(sc.t1,236,16);if(L.length>2){sz=8;L=wrap(sc.t1,236)}L.slice(0,2).forEach((l,i)=>tx(l,128,24+i*(sz+6),'#ffcf3a','center',sz))},
  creditos(p,t,sc){R(0,0,W,H,'#14122a');const L=['CREDITOS','',...lines(sc.items).flatMap(s=>wrap(s,230)),'','HECHO CON','PIXEL MOMENTO'];const tot=L.length*14+H,y0=H-p*tot;L.forEach((l,i)=>{const y=y0+i*14;if(y>-10&&y<H-26)tx(l,128,y,i===0||i>=L.length-2?'#ffcf3a':'#ffffff','center')});R(0,GY,W,H-GY,'#2b2850');cast(-30+p*316,true,t)}
 };
 function total(){return S.scenes.reduce((a,s)=>a+TYPES[s.type][1],0)}
@@ -374,66 +403,113 @@ $('mod').addEventListener('click',e=>{if(e.target.id==='mod')closeM()});document
 $('addT').innerHTML=Object.entries(TYPES).map(([k,v])=>'<option value="'+k+'">'+esc(v[0])+'</option>').join('');
 
 /* ---------- generador por texto ---------- */
-const EXS=['Quiero pedirle matrimonio a Carlos. Nos conocimos en 2019 en la biblioteca de la universidad, tenemos un perrito llamado Toby, nuestro primer viaje fue a Cancún y el año pasado vivimos lejos por su trabajo.','Mi hijo Juan se gradúa de ingeniero. Pasó noches sin dormir con la tesis, siempre con café, y quiere agradecer a su mamá, a su papá y a sus profes.','Mi abuela Rosa cumple 80 años. Le encanta bailar, cocina el mejor mole de la familia, tiene un gato llamado Michi y siempre nos cuenta historias.','Baby shower de Sofía y Diego. Es niña, nace en marzo, les gusta la playa y tienen un perro llamado Coco.'];
-let SMP=null,gctl=null;
-(async()=>{try{SMP=await window.claude?.use?.('sample')}catch(e){SMP=null}if(SMP)$('gst').textContent='Con IA: Claude escribe la historia completa a partir de tu texto.'})();
+const EXS=[
+ {t:'Quiero pedirle matrimonio a Carlos. Nos conocimos en 2019 en la biblioteca de la universidad, tenemos un perrito llamado Toby y nuestro primer viaje fue a Cancún.',q:['Chocamos en la biblioteca y se cayeron todos mis libros','Un año a distancia por su trabajo','Siempre peleamos por la última papa frita','Contigo quiero jugar todos los niveles que faltan'],s:'tierna'},
+ {t:'Mi hijo Juan se gradúa de ingeniero civil. Pasó noches sin dormir con la tesis, siempre con café, y quiere agradecer a su mamá, a su papá y a sus profes.',q:['Entró a la universidad con miedo a las matemáticas','La tesis y el profe de cálculo','Su termo de café se llama el compañero','Estamos muy orgullosos de ti, ingeniero'],s:'epica'},
+ {t:'Mi abuela Rosa cumple 80 años. Le encanta bailar, cocina el mejor mole de la familia, tiene un gato llamado Michi y siempre nos cuenta historias.',q:['Nació en un pueblito de Oaxaca','Sacó adelante a seis hijos','Siempre pregunta: ¿ya comiste, mijo?','Abuela, eres la jugadora más fuerte de la familia'],s:'comedia'},
+ {t:'Baby shower de Sofía y Diego. Es niña, nace en marzo, les gusta la playa y tienen un perro llamado Coco.',q:['Se enteraron con una prueba escondida en una caja de chocolates','Los antojos de mango con chile a las 3 de la mañana','Coco ya duerme junto a la cuna','Te esperamos con todo el amor del mundo'],s:'tierna'}];
+let SMP=null,gctl=null,GSTY='tierna';
+(async()=>{try{SMP=await window.claude?.use?.('sample')}catch(e){SMP=null}if(SMP)$('gst').textContent='Con IA: Claude escribe una historia por capítulos con tus datos reales.'})();
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-function localGen(txt){const t=txt.toLowerCase(),has=(...w)=>w.some(x=>t.includes(x));
+const short=(s,n)=>{s=String(s||'').trim();if(s.length<=n)return s;const f=s.split(/\s+y\s+|,\s*|\s+con\s+|\s+por\s+/)[0];if(f.length>=4&&f.length<=n)return f;const c=s.slice(0,n+1);const i=c.lastIndexOf(' ');return(i>n*.5?c.slice(0,i):s.slice(0,n)).replace(/[,.;:]$/,'')};
+const gD=()=>[1,2,3,4].map(i=>$('gq'+i).value.trim());
+function localGen(txt,D,sty){const all=txt+'. '+D.join('. '),t=all.toLowerCase(),has=(...w)=>w.some(x=>t.includes(x));
  const ev=has('bebé','bebe','baby','embaraz','revelaci','niño o niña')?'baby':has('gradu','titul','tesis','carrera')?'graduacion':has('boda','nos casamos','se casan','casamiento')?'boda':has('propuesta','pedirle','matrimonio','casarte','proponer','anillo')?'propuesta':'cumple';
  const N=preset(ev),pm=txt.match(/(perr[oa]s?|perrit[oa]|gat[oa]|gatit[oa])\s+(?:que se llama\s+|llamad[oa]\s+)?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/),pn=pm?pm[2]:'';
  const STOP=new Set('Mi Mis El La Los Las Nos Quiero Queremos En Un Una Y De Del Para Con Que Es Su Sus Este Esta Al Lo Le Les Tenemos Somos Hoy Feliz Fue Ella Él Yo Ya Por Pero Como Cuando Desde Ahora Baby Shower Siempre Pasó Nació Nace'.split(' '));
  const names=[];for(const m of txt.matchAll(/(\S+\s+)?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/g)){const w=m[2],pre=(m[1]||'').trim().toLowerCase(),back=txt.slice(Math.max(0,m.index-24),m.index+(m[1]||'').length);if(STOP.has(w)||w===pn||['en','del','desde','hasta','por'].includes(pre)||/(viaje|fue|fuimos|vamos|ir|llegamos|mudamos|vivimos|viajamos)\s+(a|al)\s*$/i.test(back)||names.includes(w))continue;names.push(w)}
  if(pm)N.pet=/gat/.test(pm[1])?'gato':'perro';
  if(N.p2on){if(names.length>=2){N.p1.name=names[0];N.p2.name=names[1]}else if(names[0]){N.p1.name='Yo';N.p2.name=names[0]}}else if(names[0])N.p1.name=names[0];
- const yr=(txt.match(/\b(19|20)\d{2}\b/)||[])[0],age=(txt.match(/(\d{1,3})\s*años/)||[])[1],who=N.p2on?N.p1.name+' & '+N.p2.name:N.p1.name;
- const cl=txt.split(/[.;\n]|,\s*|\s+y\s+(?=[a-záéíóúñ])/).map(x=>x.trim().replace(/^y\s+/i,'')).filter(x=>x.length>5&&x.length<=44).slice(1,5).map(cap);
+ const yr=(txt.match(/\b(19|20)\d{2}\b/)||[])[0],age=(txt.match(/(\d{1,3})\s*años/)||[])[1],a=N.p1.name,b=N.p2.name,who=N.p2on?a+' & '+b:a;
+ const trip=(all.match(/viaje\s+(?:fue\s+)?a\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/)||[])[1];
+ const cl=txt.split(/[.;\n]|,\s*|\s+y\s+(?=[a-záéíóúñ])/).map(x=>x.trim().replace(/^y\s+/i,'')).filter(x=>x.length>5&&x.length<=40&&!/\bni[ñn][oa]\b|agradec|^a\s/i.test(x)).slice(1,5).map(cap);
  const sex=has('niña')&&!has('niño')?'¡ES NIÑA!':has('niño')&&!has('niña')?'¡ES NIÑO!':'¡BIENVENIDO, BEBÉ!';
- for(const sc of N.scenes){
-  if(sc.type==='titulo')sc.t1={propuesta:who+': la aventura',boda:who+' se casan',graduacion:N.p1.name+': modo graduado',cumple:'¡'+N.p1.name+' sube a nivel '+(age||'nuevo')+'!',baby:'Un nuevo jugador se acerca'}[ev];
-  if(sc.type==='encuentro'&&yr)sc.t1='Nivel 1: '+yr;
-  if(sc.type==='recuerdos'&&cl.length)sc.items=cl.join('\n');
-  if(sc.type==='carga')sc.t2=ev==='baby'?sex:'¡NIVEL '+(age||'MÁXIMO')+'!';
-  if(sc.type==='dialogo'&&ev==='baby')sc.t1=who;
-  if(sc.type==='logro'&&ev==='graduacion')sc.t1=has('ingenier')?'Ingeniero desbloqueado':has('médic','medicina')?'Doctor desbloqueado':has('abogad','derecho')?'Abogado desbloqueado':'Título desbloqueado';
-  if(sc.type==='logro'&&ev==='cumple')sc.t1=N.p1.name+': leyenda de la familia'}
- return N}
-const AIP=t=>`Eres el guionista de "Pixel Momento", una app que convierte celebraciones en un video corto estilo videojuego retro en pixel art. Lee lo que escribió la persona y diseña su video.
+ const W3=(x,y,z)=>({tierna:x,epica:y,comedia:z})[sty]||x;
+ const TT={propuesta:W3(who+': nuestra aventura',who+': la leyenda del Player 2',b+' busca Player 2'),boda:W3(who+': modo cooperativo',who+': la gran misión',who+': ¡juego sin pausa!'),graduacion:W3(a+': modo graduado',a+' y la última misión',a+' vs. la universidad'),cumple:W3('¡'+a+' sube a nivel '+(age||'nuevo')+'!',a+': la leyenda nivel '+(age||'máximo'),'¡'+a+' desbloquea el nivel '+(age||'secreto')+'!'),baby:W3('Un nuevo jugador se acerca','Se acerca el jugador más esperado','Cargando mini jugador...')};
+ const ST={propuesta:'Amor 100\nPaciencia 95\nAbrazos 99\nRisas juntos 100',boda:'Amor 100\nCompromiso 100\nPasos de baile 40\nGanas de fiesta 99',graduacion:'Inteligencia 95\nCafé tomado 100\nHoras de sueño 12\nDeterminación 100',cumple:'Sabiduría 100\nAmor 100\nEnergía 85\nRecetas secretas 99',baby:'Ternura 100\nPañales listos 60\nHoras de sueño 10\nAmor 100'};
+ const BOSS={propuesta:'La distancia',boda:'Organizar la boda',graduacion:'La tesis',cumple:'El paso del tiempo',baby:'Las desveladas'};
+ const sc=[],add=(ty,f)=>sc.push(scene(ty,f));
+ add('titulo',{t1:TT[ev]});
+ add('mundo',{t1:'Mundo 1',t2:short(D[0]||(yr?'Todo empezó en '+yr:{graduacion:'Primer día de clases',cumple:'Los primeros años',baby:'La gran noticia'}[ev]||'Donde todo empezó'),80)});
+ if(N.p2on&&ev!=='baby')add('encuentro',{t1:yr?'Nivel 1: '+yr:'Nivel 1: el encuentro'});
+ if(cl.length)add('recuerdos',{items:cl.join('\n')});
+ if(trip)add('viaje',{t1:'Casa',t2:trip});
+ add('mundo',{t1:'Mundo 2',t2:W3('Lo que nos hizo más fuertes','La prueba de fuego','Aquí se puso difícil')});
+ add('jefe',{t1:short(D[1]||BOSS[ev],28),t2:W3('¡Juntos todo se puede!','¡Jefe final derrotado!','¡Ni se despeinaron!')});
+ add('stats',{t1:'Stats de '+(N.p2on&&ev!=='baby'?b:a),items:ST[ev]});
+ if(D[2])add('dialogo',{t1:N.p2on?a:'La familia',t2:D[2]});
+ if(ev==='propuesta'){add('foto',{t1:'Guardando partida...'});add('pregunta',{t1:'¿Quieres ser mi Player 2 para siempre?',a:'SÍ',b:'SÍ'})}
+ if(ev==='boda'){add('fiesta',{t1:'¡Que empiece la fiesta!'});add('foto',{t1:'Partida guardada para siempre'})}
+ if(ev==='graduacion'){add('logro',{t1:has('ingenier')?'Ingeniero desbloqueado':has('médic','medicina')?'Doctor desbloqueado':has('abogad','derecho')?'Abogado desbloqueado':'Título desbloqueado'});add('fiesta',{t1:'¡Fiesta de graduación!'})}
+ if(ev==='cumple'){add('carga',{t1:'Subiendo de nivel...',t2:'¡NIVEL '+(age||'MÁXIMO')+'!'});add('fiesta',{t1:'¡Feliz cumpleaños, '+a+'!'})}
+ if(ev==='baby'){add('carga',{t1:'Cargando nuevo jugador...',t2:sex})}
+ if(D[3])add('dialogo',{t1:ev==='baby'?who:ev==='graduacion'||ev==='cumple'?'La familia':a,t2:D[3]});
+ if(ev==='propuesta'||ev==='baby')add('logro',{t1:ev==='baby'?'Papás desbloqueados':'Nueva aventura desbloqueada'});
+ if(ev!=='propuesta'&&ev!=='baby')add('creditos',{items:(ev==='graduacion'?'Gracias, mamá\nGracias, papá\nA mis profes':ev==='cumple'?'Hijos\nNietos\nBisnietos'+(pn?'\nY '+pn:''):'Gracias por venir\nNuestras familias\nY a ti, invitado')});
+ N.scenes=sc;return N}
+const TONE={tierna:'cálido y emotivo, con humor suave que saque una sonrisa y una lágrima',epica:'grandioso, como el tráiler de un videojuego épico, con frases de héroe',comedia:'chistoso, exagerado y juguetón, con remates graciosos en cada escena'};
+const AIP=(t,D,sty)=>`Eres el guionista de "Pixel Momento", una app que convierte celebraciones en un video corto estilo videojuego retro en pixel art. Tu trabajo es que la persona sienta que el video se escribió SOLO para ella.
 
-Texto de la persona (entre « »):
+Lo que escribió la persona (entre « »):
 «${t.slice(0,2000)}»
+Detalles extra (pueden estar vacíos):
+- Cómo empezó todo: «${D[0].slice(0,300)}»
+- Un reto que superaron: «${D[1].slice(0,300)}»
+- Un chiste o costumbre de ellos: «${D[2].slice(0,300)}»
+- Mensaje final: «${D[3].slice(0,300)}»
+Tono pedido: ${TONE[sty]||TONE.tierna}.
 
 Responde SOLO con un objeto JSON con esta forma:
 {"ev":"propuesta|boda|graduacion|cumple|baby","p1":PERSONAJE,"p2on":true|false,"p2":PERSONAJE,"pet":"ninguna|perro|gato","esc":"parque|ciudad|playa|noche","mus":"aventura|romantica|fiesta","scenes":[ESCENA,...]}
 PERSONAJE = {"name":"máx 14 letras","hair":"corto|largo|recogido|rizado|sin","hc":0-6,"skin":0-4,"ropa":"casual|vestido|traje","oc":0-7,"acc":"ninguno|lentes|gorra|birrete|corona|velo|lazo|fiesta"}
 hc (pelo): 0 negro, 1 castaño, 2 castaño claro, 3 rubio, 4 rojo, 5 canoso, 6 blanco. skin: 0 muy clara a 4 muy oscura. oc (ropa): 0 rojo, 1 azul, 2 verde, 3 amarillo, 4 morado, 5 blanco, 6 azul marino, 7 rosa.
-ESCENA es una de:
+ESCENA es una de (respeta los máximos de caracteres, la pantalla es pequeña):
 {"type":"titulo","t1":"título del video, máx 34"}
-{"type":"encuentro","t1":"texto, máx 34"} (los personajes llegan; úsala si hay dos personas)
-{"type":"recuerdos","items":["máx 5 recuerdos, cada uno máx 26"]}
-{"type":"jefe","t1":"el reto que vencieron, máx 18","t2":"mensaje al vencerlo, máx 26"}
-{"type":"foto","t1":"pie de foto, máx 28"}
+{"type":"mundo","t1":"MUNDO 1, MUNDO 2... máx 10","t2":"nombre del capítulo, máx 36"} (separa la historia en capítulos)
+{"type":"encuentro","t1":"texto, máx 34"} (dos personajes llegan desde los lados y se encuentran)
+{"type":"recuerdos","items":["3 a 5 recuerdos concretos, cada uno máx 26"]} (los recogen como monedas)
+{"type":"viaje","t1":"lugar de origen, máx 14","t2":"destino, máx 14"} (un avión vuela entre dos lugares)
+{"type":"jefe","t1":"el reto real que vencieron, máx 18","t2":"mensaje al vencerlo, máx 26"}
+{"type":"stats","t1":"Stats de NOMBRE, máx 22","items":["Habilidad 95", "3 a 5 líneas, cada una máx 22 con un número de 0 a 999 al final"]} (barras de habilidades, ideal para manías graciosas)
+{"type":"foto","t1":"pie de foto, máx 28"} (la persona sube su foto)
 {"type":"dialogo","t1":"quién habla, máx 16","t2":"lo que dice, máx 90"}
 {"type":"pregunta","t1":"pregunta, máx 70","a":"opción, máx 8","b":"opción, máx 8"} (ideal para propuestas)
-{"type":"carga","t1":"texto mientras carga, máx 30","t2":"revelación, máx 16"} (ideal para revelar el sexo del bebé o la edad)
+{"type":"carga","t1":"texto mientras carga, máx 30","t2":"revelación, máx 16"} (revelar el sexo del bebé o la edad)
+{"type":"fiesta","t1":"grito de fiesta, máx 30"} (pastel, luces y baile)
 {"type":"logro","t1":"logro desbloqueado, máx 30"}
 {"type":"creditos","items":["agradecimientos o nombres, máx 6, cada uno máx 26"]}
 
-Reglas: entre 5 y 8 escenas; empieza con "titulo"; termina con "pregunta", "logro" o "creditos". Usa los nombres, fechas, lugares y recuerdos reales del texto y no inventes hechos importantes; si falta algo, usa frases cálidas genéricas. Escribe en español, con humor tierno y lenguaje de videojuego (niveles, jefe final, Player 2, logro desbloqueado). Si quien escribe no da su nombre, llámalo "Yo". Elige apariencia, accesorios, escenario y música que encajen con el evento y con lo descrito (birrete en graduación, velo en boda, corona o gorro de fiesta en cumpleaños).`;
+Arma la historia como un videojuego con capítulos, de 9 a 12 escenas:
+1. "titulo" con un nombre ingenioso y propio de ellos.
+2. Origen: "mundo" (MUNDO 1) y una escena que cuente cómo empezó todo con el detalle real.
+3. Aventura: "recuerdos" con hechos concretos del texto; "viaje" si mencionan un lugar; otro "mundo" para cambiar de etapa.
+4. Reto: "jefe" con el reto real que superaron.
+5. Corazón: "stats" con habilidades graciosas y específicas de ellos (sus manías, comidas, costumbres) y un "dialogo" con su chiste o costumbre.
+6. Clímax según el evento: "pregunta" en propuestas, "fiesta" en bodas y cumpleaños, "carga" para revelar el sexo del bebé o la edad, "logro" en graduaciones.
+7. Cierre: "dialogo" con el mensaje final, "logro" o "creditos".
+Reglas de calidad:
+- Cada texto debe sonar escrito para ESTAS personas. Prohibidas las frases genéricas como "un gran recuerdo", "momentos especiales", "gran aventura", "un día especial".
+- Usa referencias de videojuego ingeniosas conectadas con sus datos reales: vidas extra, power-ups, combos, guardar partida, NPC, misión secundaria, jefe final, modo cooperativo, logro secreto, speedrun.
+- No inventes hechos importantes (fechas, lugares, nombres). Puedes exagerar con humor lo que sí dijeron.
+- Escribe en español natural de Latinoamérica. Si quien escribe no da su nombre, llámalo "Yo".
+- Elige apariencia, accesorios, escenario y música que encajen (birrete en graduación, velo en boda, corona o gorro de fiesta en cumpleaños, playa si mencionan playa).`;
 function fromAI(o){const base=preset(EV[o?.ev]?o.ev:'cumple');const pick=(v,a,d)=>a.some(x=>x[0]===v)?v:d,ix=(v,a,d)=>Number.isInteger(+v)&&+v>=0&&+v<a.length?a[+v]:d,cl=(v,n)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,n);
  const pl=(q,b)=>({name:cl(q?.name,16)||b.name,hair:pick(q?.hair,HSTY,b.hair),hc:ix(q?.hc,HAIR,b.hc),skin:ix(q?.skin,SKIN,b.skin),ropa:pick(q?.ropa,ROPA,b.ropa),oc:ix(q?.oc,CLOTH,b.oc),acc:pick(q?.acc,ACC,b.acc)});
  const L={t1:70,t2:110,a:10,b:10};
- const sc=(Array.isArray(o?.scenes)?o.scenes:[]).filter(x=>x&&TYPES[x.type]).slice(0,9).map(x=>{const f={};for(const[k]of TYPES[x.type][2]){if(k==='photo')continue;if(k==='items'){const a=Array.isArray(x.items)?x.items:String(x.items||'').split('\n');const v=a.map(y=>cl(y,32)).filter(Boolean).slice(0,6).join('\n');if(v)f.items=v}else{const v=cl(x[k],L[k]||60);if(v)f[k]=v}}return scene(x.type,f)});
+ const sc=(Array.isArray(o?.scenes)?o.scenes:[]).filter(x=>x&&TYPES[x.type]).slice(0,14).map(x=>{const f={};for(const[k]of TYPES[x.type][2]){if(k==='photo')continue;if(k==='items'){const a=Array.isArray(x.items)?x.items:String(x.items||'').split('\n');const v=a.map(y=>cl(y,32)).filter(Boolean).slice(0,6).join('\n');if(v)f.items=v}else{const v=cl(x[k],L[k]||60);if(v)f[k]=v}}return scene(x.type,f)});
  return{...base,p1:pl(o?.p1,base.p1),p2on:o?.p2on===undefined?base.p2on:!!o.p2on,p2:pl(o?.p2,base.p2),pet:pick(o?.pet,PETS,base.pet),esc:pick(o?.esc,ESC,base.esc),mus:pick(o?.mus,MUS,base.mus),scenes:sc.length?sc:base.scenes}}
 function applyGen(N,how){prev=JSON.stringify(S);N.filt=S.filt;N.crt=S.crt;S=N;T=0;curI=-1;renderAll();save();$('gst').classList.remove('err');$('gst').textContent='Listo: '+S.scenes.length+' escenas '+how+'. Míralo en la pantalla y cambia lo que quieras abajo.';toast('Generaste un video nuevo.')}
 const GERR={not_granted:'No se dio permiso para usar la IA. Usé el modo básico.',rate_limited:'Demasiadas solicitudes por ahora. Usé el modo básico; prueba la IA en un rato.',invalid_json:'La IA respondió algo que no pude leer. Usé el modo básico; puedes intentar de nuevo.',refused:'La IA no quiso generar ese texto. Usé el modo básico.'};
-$('gen').onclick=async()=>{const txt=$('gtx').value.trim();if(txt.length<8){$('gst').textContent='Escribe un poco más: qué celebras y quiénes son.';$('gst').classList.add('err');$('gtx').focus();return}
- if(!SMP){applyGen(localGen(txt),'con el modo básico');return}
- const b=$('gen');b.disabled=true;$('gstop').hidden=false;gctl=new AbortController();$('gst').classList.remove('err');$('gst').textContent='Pensando tu historia…';
- try{const o=await SMP.json(AIP(txt),{modelTier:'quick',signal:gctl.signal,cache:false,onText:()=>{$('gst').textContent='Escribiendo las escenas…'}});applyGen(fromAI(o),'escritas con IA')}
- catch(e){if(e?.code==='cancelled'){$('gst').textContent='Detenido. Tu video anterior sigue igual.'}else{if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code))SMP=null;applyGen(localGen(txt),'con el modo básico');$('gst').textContent=(GERR[e?.code]||'La IA no respondió. Usé el modo básico.')+' Tu video tiene '+S.scenes.length+' escenas.'}}
+$('gen').onclick=async()=>{const txt=$('gtx').value.trim(),D=gD();if(txt.length<8){$('gst').textContent='Escribe un poco más: qué celebras y quiénes son.';$('gst').classList.add('err');$('gtx').focus();return}
+ if(!SMP){applyGen(localGen(txt,D,GSTY),'con el modo básico');return}
+ const b=$('gen');b.disabled=true;$('gstop').hidden=false;gctl=new AbortController();$('gst').classList.remove('err');$('gst').textContent='Pensando tu historia… puede tardar hasta un minuto.';
+ try{const o=await SMP.json(AIP(txt,D,GSTY),{signal:gctl.signal,cache:false,onText:({text})=>{const n=(text.match(/"type"/g)||[]).length;$('gst').textContent=n?'Escribiendo la escena '+n+'…':'Creando a los personajes…'}});applyGen(fromAI(o),'escritas con IA')}
+ catch(e){if(e?.code==='cancelled'){$('gst').textContent='Detenido. Tu video anterior sigue igual.'}else{if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code))SMP=null;applyGen(localGen(txt,D,GSTY),'con el modo básico');$('gst').textContent=(GERR[e?.code]||'La IA no respondió. Usé el modo básico.')+' Tu video tiene '+S.scenes.length+' escenas.'}}
  finally{b.disabled=false;$('gstop').hidden=true}};
 $('gstop').onclick=()=>gctl?.abort();
-document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){$('gtx').value=EXS[+b.dataset.ex];$('gtx').focus()}});
+const setSty=s=>{GSTY=s;document.querySelectorAll('#gsty button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===s))};
+$('gsty').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setSty(b.dataset.s)});
+document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;const x=EXS[+b.dataset.ex];$('gtx').value=x.t;x.q.forEach((v,i)=>$('gq'+(i+1)).value=v);$('gdet').open=true;setSty(x.s);$('gtx').focus()});
 
 function start(d){S=load(d);uid=Math.max(1,...S.scenes.map(s=>(s.id||0)+1));S.scenes.forEach(s=>{if(!s.id)s.id=uid++});if(PHOTO)setPhoto(PHOTO,false);renderAll();
  try{window.claude?.hot?.snapshot?.(()=>JSON.parse(JSON.stringify(S)))}catch(e){}
