@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Momento</title>
+<meta name="claude:search" content="Prototipo de un editor para crear videos de celebraciones al estilo de un videojuego retro en pixel art. La persona describe su momento con sus palabras y la página genera una historia por capítulos con estadísticas, viajes, jefes y fiestas; también puede elegir el evento (propuesta, boda, graduación, cumpleaños, baby shower), crea sus personajes, ordena escenas como bloques, escribe sus textos y ve la animación al instante en una pantalla de consola portátil, con música chiptune y filtros de color.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: playful, a party tool that still reads as a shipped product
+   IDEA a handheld game console: the video plays on its screen, the editor is the cartridge manual beside it
+   PICTURE the live pixel-art video on the console screen, changing as each field is edited
+   COLOUR arcade yellow ground, charcoal console, tomato red accent, white panels with hard black edges
+   TYPE Press Start 2P for titles and the screen + Rubik for the editor
+   LAYOUT laptop: console left (sticky), editor tabs right; phone: console pinned on top, editor below */
+:root{color-scheme:light dark;--bg:light-dark(#ffcf3a,#1d1a12);--ink:light-dark(#1b1a1f,#f6efdc);--card:light-dark(#fffaf0,#2a2619);--line:light-dark(#1b1a1f,#0a0905);--soft:light-dark(#f3ead2,#38321f);--mut:light-dark(#5a5345,#bdb39b);--acc:#ff4f3b;--con:#2a2a31}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.px{font-family:"Press Start 2P",monospace;font-weight:400}
+.top{max-width:1240px;margin:0 auto;padding:28px max(4vw,16px) 8px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(20px,3vw,30px);line-height:1.2;margin:0}
+.top p{margin:0;max-width:60ch}
+.note{font-size:13px;color:var(--mut)}
+.app{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.con{position:sticky;top:16px;background:var(--con);border:3px solid var(--line);border-radius:20px 20px 48px 20px;padding:16px 16px 18px;box-shadow:6px 6px 0 var(--line);color:#f6efdc}
+.bez{background:#111114;border-radius:10px;padding:10px;position:relative}
+.scr{position:relative;border-radius:4px;overflow:hidden;line-height:0}
+canvas#scr{width:100%;aspect-ratio:16/9;image-rendering:pixelated;display:block;background:#000}
+.crt .scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 40px rgba(0,0,0,.55)}
+.segs{display:flex;gap:3px;margin:12px 0 10px}
+.sg{flex:1 1 0;height:18px;padding:5px 0;cursor:pointer;background:none;border:0}
+.sg i{display:block;height:8px;border-radius:2px;background:#4b4b55;overflow:hidden}
+.sg b{display:block;height:100%;width:0;background:#ffcf3a}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctl .time{font:12px "Press Start 2P",monospace;color:#cfc7b0;margin-right:auto;white-space:nowrap}
+.cb{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid #0a0a0c;background:#3d3d47;color:#fff;font:500 15px Rubik,sans-serif;cursor:pointer}
+.cb.play{width:52px;height:52px;padding:0;border-radius:50%;background:var(--acc);font-size:18px;box-shadow:0 3px 0 #8f2116}
+.cb.dl{background:#ffcf3a;color:#1b1a1f;font-weight:700;box-shadow:0 3px 0 #9c7c10}
+.cb:active{transform:translateY(2px);box-shadow:none}
+.cap{margin:10px 2px 0;font-size:13px;color:#cfc7b0}
+.ed{background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:3px solid var(--line)}
+.tab{min-height:52px;border:0;border-right:3px solid var(--line);background:var(--soft);color:var(--ink);font:700 15px Rubik,sans-serif;cursor:pointer;padding:6px}
+.tab:last-child{border-right:0}
+
+.tab span{display:block;font:10px "Press Start 2P",monospace;margin-bottom:4px;color:var(--mut)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--card)}
+.tab[aria-selected=true] span{color:#ffcf3a}
+.pn{padding:20px}
+.gen{padding:20px;border-bottom:3px solid var(--line);background:light-dark(#fff4c4,#332c17);border-radius:11px 11px 0 0}
+.gen textarea{min-height:112px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.chips button{min-height:36px;padding:0 12px;border:2px dashed var(--line);border-radius:18px;background:transparent;color:var(--ink);font:500 14px Rubik,sans-serif;cursor:pointer}
+.gst{font-size:14px;color:var(--mut);margin:0}
+.gst.err{color:light-dark(#b3261e,#ff8a80)}
+.det{margin:4px 0 0}
+.det summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:500;font-size:15px}
+.det label{display:block;font-size:14px;font-weight:500;margin-bottom:10px}
+.det input{margin-top:4px}
+.tabh{padding:14px 20px 0;font-size:14px;color:var(--mut);margin:0}
+.pn[hidden]{display:none}
+h2{font-size:14px;line-height:1.5;margin:0 0 6px}
+.pn>p{margin:0 0 16px;color:var(--mut);font-size:15px}
+.evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px}
+.ev{border:3px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:10px 6px 10px;cursor:pointer;font:500 15px Rubik,sans-serif;display:grid;justify-items:center;gap:6px}
+.ev canvas{width:72px;height:72px;image-rendering:pixelated;background:var(--soft);border-radius:6px}
+.ev[aria-pressed=true]{background:#ffcf3a;color:#1b1a1f;box-shadow:3px 3px 0 var(--line)}
+.ev[aria-pressed=true] canvas{background:#fff4c4}
+.btn{min-height:44px;padding:0 16px;border:3px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:700 15px Rubik,sans-serif;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px;box-shadow:2px 2px 0 var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+fieldset{border:3px solid var(--line);border-radius:12px;margin:0 0 16px;padding:12px 14px 6px}
+legend{font:12px "Press Start 2P",monospace;padding:0 6px}
+.row{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}
+.lb{font-size:14px;font-weight:500}
+input[type=text],textarea,select{font:16px Rubik,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:8px 10px;width:100%;min-height:44px}
+textarea{resize:vertical;min-height:72px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw button{width:34px;height:34px;border-radius:8px;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:36px;padding:0 11px;border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:500 14px Rubik,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;margin:4px 0 14px;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--acc)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.scs{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:12px}
+.sc{border:3px solid var(--line);border-radius:12px;padding:10px 12px 4px;background:var(--card)}
+.sc.now{background:light-dark(#fff4c4,#3a3216)}
+.sch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.sch .n{font:12px "Press Start 2P",monospace;width:2.2em}
+.sch select{flex:1 1 150px;width:auto;min-height:40px;font-weight:500}
+.sc label{display:block;font-size:14px;font-weight:500;margin-bottom:10px}
+.sc label input,.sc label textarea{margin-top:4px}
+.file{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.file img{width:44px;height:44px;image-rendering:pixelated;border:2px solid var(--line);border-radius:6px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 8px 8px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;z-index:30;max-width:calc(100% - 32px)}
+.toast[hidden]{display:none}
+.toast button{min-height:40px;border-radius:8px;border:0;background:#ffcf3a;color:#1b1a1f;font:700 14px Rubik,sans-serif;padding:0 12px;cursor:pointer}
+.mod{position:fixed;inset:0;background:rgba(10,9,5,.6);display:grid;place-items:center;padding:16px;z-index:40}
+.mod[hidden]{display:none}
+.mbox{background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 var(--line);padding:22px;width:min(420px,100%)}
+.mbox h2{font-size:15px;margin-bottom:14px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:2px dashed var(--soft);align-items:center}
+.line span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tot{font:16px "Press Start 2P",monospace;border-bottom:0;padding-top:14px}
+.mact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ok{background:light-dark(#e3f6d9,#20331a);border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:15px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);gap:20px}.con{top:0;z-index:20;border-radius:0 0 22px 22px;margin:0 calc(-1*max(4vw,16px));border-width:0 0 3px;box-shadow:0 4px 0 var(--line);padding:10px max(4vw,16px) 10px}.cap{display:none}.segs{margin:8px 0 6px}}
+@media(max-width:600px){.top{padding-top:18px}.top p{font-size:15px}.tab{font-size:13px;min-height:48px}.tab span{font-size:9px}.pn{padding:14px}.row{grid-template-columns:minmax(0,1fr);gap:4px}.cb{padding:0 10px;font-size:14px}.cb.play{width:46px;height:46px}.ctl .time{font-size:10px}.bez{padding:6px}}
+@media(prefers-reduced-motion:reduce){.cb:active,.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Pixel Momento</h1>
+    <p>Cuenta tu momento con tus palabras y se convierte en un video estilo videojuego. Después ajusta lo que quieras.</p>
+  </div>
+  <p class="note">Prototipo con un ejemplo de muestra. Tus cambios se guardan solo en este navegador.</p>
+</header>
+
+<main class="app">
+  <section class="con" id="con" aria-label="Vista previa del video">
+    <div class="bez"><div class="scr"><canvas id="scr" width="256" height="144" role="img" aria-label="Vista previa animada del video en pixel art"></canvas></div></div>
+    <div class="segs" id="segs"></div>
+    <div class="ctl">
+      <button class="cb play" id="play" aria-label="Pausar">❚❚</button>
+      <button class="cb" id="rst">Reiniciar</button>
+      <button class="cb" id="snd" aria-pressed="false">Sonido: no</button>
+      <span class="time" id="time">0:00 / 0:00</span>
+      <button class="cb dl" id="dl">Descargar video</button>
+    </div>
+    <p class="cap">Toca una barra de arriba para saltar a esa escena.</p>
+  </section>
+
+  <section class="ed" aria-label="Editor">
+    <div class="gen">
+      <h2><label for="gtx">Cuéntanos tu momento</label></h2>
+      <p class="gst" style="margin-bottom:10px">Escríbelo como se lo contarías a un amigo: qué celebras, quiénes son, qué recuerdos quieres que salgan.</p>
+      <textarea id="gtx" placeholder="Ej.: Quiero pedirle matrimonio a Carlos. Nos conocimos en 2019 en la biblioteca, tenemos un perrito llamado Toby y nuestro primer viaje fue a Cancún."></textarea>
+      <div class="row" style="margin:12px 0 4px"><span class="lb">Tono</span><div class="seg" id="gsty"><button data-s="tierna" aria-pressed="true">Tierna</button><button data-s="epica" aria-pressed="false">Épica</button><button data-s="comedia" aria-pressed="false">Comedia</button></div></div>
+      <details class="det" id="gdet"><summary>Agrega detalles (opcional, la historia sale mucho mejor)</summary>
+        <label>¿Cómo empezó todo?<input type="text" id="gq1" placeholder="Ej.: Chocamos en la biblioteca y se cayeron mis libros"></label>
+        <label>Un reto que superaron<input type="text" id="gq2" placeholder="Ej.: Un año a distancia"></label>
+        <label>Un chiste o costumbre solo de ustedes<input type="text" id="gq3" placeholder="Ej.: Siempre peleamos por la última papa frita"></label>
+        <label>Mensaje final<input type="text" id="gq4" placeholder="Ej.: Contigo quiero jugar todos los niveles"></label>
+      </details>
+      <div class="chips" aria-label="Ejemplos para empezar">
+        <button data-ex="0">Propuesta</button><button data-ex="1">Graduación</button><button data-ex="2">Cumpleaños 80</button><button data-ex="3">Baby shower</button>
+      </div>
+      <div class="bar" style="margin-bottom:8px"><button class="btn acc" id="gen">Generar mi video</button><button class="btn" id="gstop" hidden>Detener</button></div>
+      <p class="gst" id="gst" aria-live="polite">Modo básico: toma nombres, años, mascota y recuerdos de lo que escribas.</p>
+    </div>
+    <p class="tabh">¿Quieres afinar algo? Cámbialo aquí:</p>
+    <div class="tabs" role="tablist" style="margin-top:12px">
+      <button class="tab" role="tab" data-tab="0" aria-selected="false"><span>1</span>Evento</button>
+      <button class="tab" role="tab" data-tab="1" aria-selected="false"><span>2</span>Personajes</button>
+      <button class="tab" role="tab" data-tab="2" aria-selected="true"><span>3</span>Historia</button>
+      <button class="tab" role="tab" data-tab="3" aria-selected="false"><span>4</span>Estilo</button>
+    </div>
+    <div class="pn" id="pn0" role="tabpanel" hidden>
+      <h2>¿Qué quieres celebrar?</h2>
+      <p>Cada evento trae una historia lista. Después puedes cambiar todo.</p>
+      <div class="evs" id="evs"></div>
+    </div>
+    <div class="pn" id="pn1" role="tabpanel" hidden>
+      <h2>Crea a tus personajes</h2>
+      <p>Así aparecerán en todas las escenas.</p>
+      <div class="bar"><button class="btn acc" id="rnd">Sorpréndeme</button></div>
+      <div id="chars"></div>
+    </div>
+    <div class="pn" id="pn2" role="tabpanel">
+      <h2>Arma tu historia</h2>
+      <p>Cada bloque es una escena. Cambia el texto, el tipo o el orden.</p>
+      <ol class="scs" id="scs"></ol>
+      <div class="bar"><select id="addT" aria-label="Tipo de escena nueva" style="width:auto;flex:1 1 180px"></select><button class="btn" id="addB">Agregar escena</button></div>
+    </div>
+    <div class="pn" id="pn3" role="tabpanel" hidden>
+      <h2>Dale estilo</h2>
+      <p>Escenario, colores y música para todo el video.</p>
+      <div id="sty"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden><span id="toastT"></span><button id="undo">Deshacer</button></div>
+
+<div class="mod" id="mod" hidden role="dialog" aria-modal="true" aria-labelledby="mh">
+  <div class="mbox">
+    <h2 id="mh">Tu video está listo</h2>
+    <div class="line"><span>Video sin marca de agua (<span id="dur"></span>)</span><span>$5</span></div>
+    <label class="line"><span><input type="checkbox" class="ex" data-v="1"> Versión horizontal para proyectar</span><span>+$1</span></label>
+    <label class="line"><span><input type="checkbox" class="ex" data-v="1"> Canción premium</span><span>+$1</span></label>
+    <label class="line"><span><input type="checkbox" class="ex" data-v="2"> Póster pixel de los personajes</span><span>+$2</span></label>
+    <div class="line tot"><span>Total</span><span id="tot">$5</span></div>
+    <p class="note">Precios de ejemplo. En este prototipo no se cobra nada.</p>
+    <div class="mact"><button class="btn acc" id="pay">Pagar y descargar</button><button class="btn" id="mclose">Cerrar</button></div>
+    <div class="ok" id="okm" hidden>Pago simulado. En la versión real aquí se generaría tu archivo MP4 y se guardaría en tu teléfono.</div>
+  </div>
+</div>
+
+<script>
+{
+const W=256,H=144,GY=118,FONT='"Press Start 2P",monospace',DK='#1b1a1f';
+const cv=document.getElementById('scr');const main=cv.getContext('2d');let c=main;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const HAIR=['#2b1d16','#6b3e26','#c68642','#e8c15a','#c0392b','#9aa0a8','#f0f0f0'];
+const SKIN=['#f7d4b5','#e3ae82','#c68642','#8d5524','#5c3a21'];
+const CLOTH=['#e74c3c','#3498db','#27ae60','#f1c40f','#9b59b6','#ffffff','#2c3e50','#ff7eb6'];
+const HSTY=[['corto','Corto'],['largo','Largo'],['recogido','Recogido'],['rizado','Rizado'],['sin','Sin pelo']];
+const ROPA=[['casual','Casual'],['vestido','Vestido'],['traje','Traje']];
+const ACC=[['ninguno','Nada'],['lentes','Lentes'],['gorra','Gorra'],['birrete','Birrete'],['corona','Corona'],['velo','Velo'],['lazo','Lazo'],['fiesta','Gorro de fiesta']];
+const PETS=[['ninguna','Ninguna'],['perro','Perro'],['gato','Gato']];
+const ESC=[['parque','Parque'],['ciudad','Ciudad'],['playa','Playa'],['noche','Noche']];
+const FIL=[['clasico','Clásico'],['gameboy','Game Boy'],['pastel','Pastel']];
+const MUS=[['aventura','Aventura'],['romantica','Romántica'],['fiesta','Fiesta'],['ninguna','Sin música']];
+const TYPES={titulo:['Pantalla de inicio',3.5,[['t1','Título']]],encuentro:['Encuentro',4.5,[['t1','Texto de la escena']]],recuerdos:['Recoger recuerdos',5,[['items','Recuerdos (uno por línea)',1]]],jefe:['Jefe final',5,[['t1','Nombre del jefe'],['t2','Mensaje al vencerlo']]],foto:['Foto pixelada',4,[['t1','Pie de foto'],['photo','Foto',2]]],dialogo:['Diálogo',4.5,[['t1','Quién habla'],['t2','Lo que dice',1]]],pregunta:['Pregunta',6,[['t1','Pregunta',1],['a','Opción 1'],['b','Opción 2']]],carga:['Barra de carga',5,[['t1','Texto mientras carga'],['t2','Revelación al 100%']]],mundo:['Nuevo mundo (capítulo)',3.5,[['t1','Número (ej.: Mundo 2)'],['t2','Nombre del capítulo']]],viaje:['Viaje',4.5,[['t1','Desde'],['t2','Hasta']]],stats:['Estadísticas',5,[['t1','Título'],['items','Habilidad y número, una por línea',1]]],fiesta:['Fiesta',4.5,[['t1','Grito de fiesta']]],logro:['Logro desbloqueado',4,[['t1','Nombre del logro']]],creditos:['Créditos',6,[['items','Nombres (uno por línea)',1]]]};
+const DEF={titulo:{t1:'Mi gran momento'},encuentro:{t1:'Nivel 1: el comienzo'},recuerdos:{items:'Un gran recuerdo\nOtro recuerdo'},jefe:{t1:'El gran reto',t2:'¡Vencido!'},foto:{t1:'Un momento especial'},dialogo:{t1:'Yo',t2:'¡Gracias por estar aquí!'},pregunta:{t1:'¿Listos para la siguiente aventura?',a:'SÍ',b:'CLARO'},carga:{t1:'Cargando sorpresa...',t2:'¡SORPRESA!'},logro:{t1:'Logro desbloqueado'},mundo:{t1:'Mundo 2',t2:'Una nueva etapa'},viaje:{t1:'Casa',t2:'La playa'},stats:{t1:'Stats del equipo',items:'Amor 100\nPaciencia 85\nRisas 99'},fiesta:{t1:'¡A celebrar!'},creditos:{items:'Gracias por todo\nFamilia y amigos'}};
+const mk=(name,hair,h,s,ropa,o,acc)=>({name,hair,hc:HAIR[h],skin:SKIN[s],ropa,oc:CLOTH[o],acc});
+const EV={
+ propuesta:{n:'Propuesta',p1:mk('María','largo',1,1,'casual',7,'ninguno'),p2on:true,p2:mk('Carlos','corto',0,2,'casual',1,'lentes'),pet:'perro',esc:'parque',mus:'romantica',sc:[['titulo',{t1:'María & Carlos: la aventura'}],['encuentro',{t1:'Nivel 1: 2019, la biblioteca'}],['recuerdos',{items:'Primer viaje a Cancún\nToby se une al equipo\nNuestro primer depa'}],['jefe',{t1:'La distancia',t2:'¡Derrotada juntos!'}],['foto',{t1:'Nuestro mejor nivel'}],['pregunta',{t1:'¿Quieres ser mi Player 2 para siempre?',a:'SÍ',b:'SÍ'}],['logro',{t1:'Nueva aventura desbloqueada'}]]},
+ boda:{n:'Boda',p1:mk('Ana','recogido',2,0,'vestido',5,'velo'),p2on:true,p2:mk('Luis','corto',1,1,'traje',6,'ninguno'),pet:'ninguna',esc:'ciudad',mus:'romantica',sc:[['titulo',{t1:'Ana & Luis se casan'}],['encuentro',{t1:'Todo empezó en 2018'}],['recuerdos',{items:'Primera cita: tacos\nLa mudanza\nEl anillo'}],['dialogo',{t1:'Ana',t2:'Prometo compartir siempre mis papas fritas.'}],['foto',{t1:'Sábado 14 de agosto'}],['logro',{t1:'Matrimonio desbloqueado'}],['creditos',{items:'Gracias por venir\nFamilia Pérez\nFamilia Gómez\nY a ti, invitado'}]]},
+ graduacion:{n:'Graduación',p1:mk('Juan','corto',0,2,'traje',6,'birrete'),p2on:false,pet:'ninguna',esc:'ciudad',mus:'aventura',sc:[['titulo',{t1:'Juan: modo ingeniero'}],['recuerdos',{items:'Nivel primaria\nNivel secundaria\nNivel universidad'}],['jefe',{t1:'La tesis',t2:'¡Tesis aprobada!'}],['foto',{t1:'Generación 2022 a 2026'}],['logro',{t1:'Ingeniero desbloqueado'}],['creditos',{items:'Gracias, mamá\nGracias, papá\nA mis profes\nY al café'}]]},
+ cumple:{n:'Cumpleaños',p1:mk('Rosa','recogido',5,1,'vestido',4,'corona'),p2on:false,pet:'gato',esc:'noche',mus:'fiesta',sc:[['titulo',{t1:'¡La abuela Rosa sube a nivel 80!'}],['carga',{t1:'Subiendo de nivel...',t2:'¡NIVEL 80!'}],['recuerdos',{items:'+100 de sabiduría\n+999 de amor\n+80 velas sopladas'}],['dialogo',{t1:'Sus nietos',t2:'¡Feliz cumpleaños, abuela! Te queremos.'}],['logro',{t1:'Leyenda de la familia'}]]},
+ baby:{n:'Baby shower',p1:mk('Sofía','largo',3,0,'vestido',7,'lazo'),p2on:true,p2:mk('Diego','rizado',1,3,'casual',2,'gorra'),pet:'perro',esc:'playa',mus:'aventura',sc:[['titulo',{t1:'Un nuevo jugador se acerca'}],['carga',{t1:'Cargando nuevo jugador...',t2:'¡ES NIÑA!'}],['dialogo',{t1:'Sofía y Diego',t2:'Te esperamos en marzo de 2027.'}],['logro',{t1:'Papás desbloqueados'}]]}
+};
+let uid=1;
+const scene=(type,f)=>({id:uid++,type,...DEF[type],...f});
+function preset(k){const e=EV[k];return{ev:k,p1:{...e.p1},p2on:e.p2on,p2:{...(e.p2||mk('Player 2','corto',0,1,'casual',1,'ninguno'))},pet:e.pet,esc:e.esc,filt:'clasico',crt:true,mus:e.mus,scenes:e.sc.map(([t,f])=>scene(t,f))}}
+let S,PHOTO='';const PH=document.createElement('canvas');PH.width=PH.height=32;let hasPh=false;
+const KEY='pixelmomento.v1';
+function load(d){try{if(d&&d.scenes)return d;const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&o.S&&o.S.scenes){PHOTO=o.photo||'';return o.S}}}catch(e){}return preset('propuesta')}
+let svT=0;function save(){clearTimeout(svT);svT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify({S,photo:PHOTO}))}catch(e){}},300)}
+
+/* ---------- drawing ---------- */
+const R=(x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+const hx=h=>{h=h.replace('#','');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'};
+const shade=(h,a)=>mix(h,a<0?'#000000':'#ffffff',Math.abs(a));
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function chr(x,fy,p,walk,t,u=2){
+ const step=walk?Math.floor(t*7)%2:0,ox=x-4*u,oy=fy-20*u-(walk&&step?u:0);
+ const B=(a,b,w,h,col)=>R(ox+a*u,oy+b*u,w*u,h*u,col);
+ R(x-5*u,fy-1,10*u,2,'rgba(0,0,0,.25)');
+ if(p.acc==='velo')B(-2,0,12,16,'rgba(255,255,255,.82)');
+ if(p.hair==='largo')B(-1,1,10,10,p.hc);
+ const pants=p.ropa==='traje'?'#22252e':'#34508a';
+ if(p.ropa==='vestido'){B(1,17,2,3,p.skin);B(5,17,2,3,p.skin);B(1,19,2,1,DK);B(5,19,2,1,DK);B(-1,12,10,6,p.oc);B(-1,17,10,1,shade(p.oc,-.2))}
+ else{const a=walk?(step?4:5):5,b=walk?(step?5:4):5;B(1,14,2,a,pants);B(5,14,2,b,pants);B(1,13+a,2,1,DK);B(5,13+b,2,1,DK)}
+ B(0,8,8,6,p.oc);B(-1,8,1,5,p.oc);B(8,8,1,5,p.oc);B(-1,13,1,1,p.skin);B(8,13,1,1,p.skin);
+ if(p.ropa==='traje'){B(3,8,2,5,'#ffffff');B(3.5,9,1,3,'#c0392b')}
+ B(0,1,8,7,p.skin);
+ const hc=p.hc;
+ if(p.hair==='corto'){B(0,0,8,2,hc);B(0,2,1,2,hc);B(7,2,1,2,hc);B(4,2,3,1,hc)}
+ if(p.hair==='largo'){B(0,0,8,2,hc);B(0,2,2,1,hc);B(6,2,2,1,hc)}
+ if(p.hair==='recogido'){B(2,-2,4,2,hc);B(0,0,8,2,hc);B(0,2,1,2,hc);B(7,2,1,2,hc)}
+ if(p.hair==='rizado'){B(-1,-1,10,3,hc);B(-1,2,2,3,hc);B(7,2,2,3,hc);B(1,-2,2,1,hc);B(5,-2,2,1,hc)}
+ const blink=(t+x*.01)%3.2<.12;
+ if(blink){B(2,4.5,1,.5,DK);B(5,4.5,1,.5,DK)}else{B(2,4,1,1,DK);B(5,4,1,1,DK)}
+ B(1,5,1,1,'rgba(255,90,110,.45)');B(6,5,1,1,'rgba(255,90,110,.45)');B(3,6,2,.5,shade(p.skin,-.35));
+ const a=p.acc;
+ if(a==='lentes'){B(1,3,3,2,DK);B(4,3,4,1,DK);B(5,3,3,2,DK);B(1.5,3.5,1,.5,'#9fd3ff');B(5.5,3.5,1,.5,'#9fd3ff')}
+ if(a==='gorra'){B(0,-1,8,2,shade(p.oc,-.25));B(6,0,4,1,shade(p.oc,-.4))}
+ if(a==='birrete'){B(1,0,6,1,DK);B(-1,-1,10,1,DK);B(8,-1,1,3,'#f7c531')}
+ if(a==='corona'){B(1,-1,6,1,'#f7c531');B(1,-2,1,1,'#f7c531');B(3,-2,2,1,'#f7c531');B(6,-2,1,1,'#f7c531');B(3.5,-1,1,1,'#e74c3c')}
+ if(a==='velo'){B(5,-1,3,1,'#ffffff');B(6,-2,1,1,'#ffd1e0')}
+ if(a==='lazo'){B(5,-1,4,2,'#ff5fa2');B(6.5,-1,1,2,'#c2185b')}
+ if(a==='fiesta'){B(3,-5,2,1,'#ffffff');B(3,-4,2,1,'#ff4f3b');B(2,-3,4,1,'#3498db');B(1,-2,6,1,'#ff4f3b');B(0,-1,8,1,'#f7c531')}
+}
+function pet(x,fy,t,walk,k){if(!k||k==='ninguna')return;const u=2,col=k==='perro'?'#c8893f':'#8a8f99',ox=x-5*u,oy=fy-8*u,st=walk?Math.floor(t*7)%2:0;const B=(a,b,w,h,cc)=>R(ox+a*u,oy+b*u,w*u,h*u,cc);
+ R(x-6*u,fy-1,12*u,2,'rgba(0,0,0,.25)');B(-1,Math.floor(t*8)%2?1:2,1,2,col);B(0,3,7,3,col);B(1,6,1,st?1:2,col);B(5,6,1,st?2:1,col);B(6,1,4,4,col);B(8,2,1,1,DK);B(10,3,1,1,DK);
+ if(k==='perro'){B(6,1,1,3,shade(col,-.35));B(3,3,2,1,'#e74c3c')}else{B(6,0,1,1,col);B(9,0,1,1,col);B(0,4,7,1,shade(col,-.2))}}
+const HEART=['0110110','1111111','1111111','0111110','0011100','0001000'];
+const spr=(m,x,y,s,col)=>{m.forEach((r,j)=>[...r].forEach((v,i)=>{if(v==='1')R(x+i*s,y+j*s,s,s,col)}))};
+const TROPHY=['1111111111','1111111111','0111111110','0011111100','0001111000','0000110000','0000110000','0011111100','0111111110'];
+function tx(s,x,y,col='#ffffff',al='left',sz=8){c.font=sz+'px '+FONT;c.textAlign=al;c.textBaseline='top';c.fillStyle=DK;c.fillText(s,Math.round(x)+1,Math.round(y)+1);c.fillStyle=col;c.fillText(s,Math.round(x),Math.round(y))}
+function wrap(s,mw,sz=8){c.font=sz+'px '+FONT;const out=[];for(const para of U(s).split('\n')){let line='';for(const w of para.split(' ')){const tr=line?line+' '+w:w;if(c.measureText(tr).width>mw&&line){out.push(line);line=w}else line=tr}out.push(line)}return out}
+function box(x,y,w,h){R(x,y,w,h,DK);R(x+1,y+1,w-2,h-2,'#ffffff');R(x+2,y+2,w-4,h-4,'#24233a')}
+const SCN={
+ parque:{sky:['#58c4e6','#b9ecf5'],gr:'#5fb83a',dec(s){R(206,14,18,18,'#ffe066');R(204,18,22,10,'#ffe066');for(let i=0;i<4;i++){const x=((i*90-s*.15)%360+360)%360-50;R(x,22+i%2*12,30,6,'#ffffff');R(x+6,18+i%2*12,16,6,'#ffffff')}for(let x=0;x<W;x+=2){const h=16+Math.sin((x+s*.3)/28)*7;R(x,GY-h,2,h,'#7cc95a')}for(let i=-1;i<5;i++){const x=((i*80-s*.7)%400+400)%400-40;R(x+8,GY-26,5,26,'#8f563b');R(x,GY-46,22,22,'#2e8b3e');R(x+3,GY-50,16,6,'#2e8b3e');R(x+3,GY-44,6,6,'#43a852')}}},
+ ciudad:{sky:['#ff9e6b','#ffe0a3'],gr:'#7d7a86',dec(s){R(110,40,40,40,'#ffd36b');for(let i=-1;i<12;i++){const x=Math.floor(((i*26-s*.5)%312+312)%312)-26,h=34+Math.floor(rnd(i)*44);R(x,GY-h,24,h,'#3b3f58');for(let yy=GY-h+5;yy<GY-6;yy+=8)for(let xx=x+4;xx<x+20;xx+=7)if(rnd(xx*3+yy)>.45)R(xx,yy,4,4,'#ffd36b')}}},
+ playa:{sky:['#39b8f5','#bdefff'],gr:'#f2d27a',dec(s){R(196,16,20,20,'#fff3a0');R(0,GY-30,W,30,'#2386d8');for(let i=0;i<20;i++){const x=((i*29-s*.4+Math.sin(i)*9)%W+W)%W;R(x,GY-26+(i%4)*7,8,2,'#7fd0ff')}for(let i=0;i<3;i++){const x=((i*120-s*.8)%360+360)%360-40;for(let k=0;k<7;k++)R(x+10+k,GY-8-k*7,5,8,'#9b6b3a');R(x,GY-56,36,6,'#2ea44f');R(x+6,GY-62,24,6,'#38c060');R(x-4,GY-50,10,6,'#2ea44f');R(x+32,GY-50,10,6,'#2ea44f')}}},
+ noche:{sky:['#141a3a','#3a3f80'],gr:'#2f5a3a',dec(s){for(let i=0;i<50;i++)R(rnd(i)*W,rnd(i+50)*80,1,1,(i+Math.floor(performance.now()/400))%7?'#ffffff':'#8fa0ff');R(200,14,18,18,'#f4f1c9');R(208,14,10,10,'#3a3f80');for(let x=0;x<W;x+=2){const h=14+Math.sin((x+s*.3)/22)*6;R(x,GY-h,2,h,'#24442d')}}}
+};
+function bg(s){const e=SCN[S.esc]||SCN.parque;for(let i=0;i<8;i++)R(0,i*GY/8,W,GY/8+1,mix(e.sky[0],e.sky[1],i/7));e.dec(s);R(0,GY,W,H-GY,e.gr);R(0,GY,W,2,shade(e.gr,.3));for(let x=-(s%16);x<W;x+=16){R(x,GY+7,8,2,shade(e.gr,-.15));R(x+8,GY+16,8,2,shade(e.gr,-.15))}}
+function cast(x,walk,t,jump=0){const j=jump?-Math.abs(Math.sin(t*6))*jump:0;pet(x-34,GY,t,walk,S.pet);if(S.p2on){chr(x-12,GY+j,S.p1,walk,t);chr(x+12,GY+j,S.p2,walk,t+.3)}else chr(x,GY+j,S.p1,walk,t)}
+function confetti(t,n=40){const cs=['#ff4f3b','#ffcf3a','#3498db','#2ecc71','#ff7eb6','#ffffff'];for(let i=0;i<n;i++){const x=(rnd(i)*W+Math.sin(t*2+i)*8+W)%W,y=(rnd(i+7)*H+t*(30+rnd(i+3)*40))%H;R(x,y,2,3,cs[i%6])}}
+const U=s=>String(s||'').toUpperCase().normalize('NFD').replace(/(?!\u0303)[\u0300-\u036f]/g,'').normalize('NFC');
+const lines=s=>String(s||'').split('\n').map(v=>v.trim()).filter(Boolean);
+const R_={
+ titulo(p,t,sc){bg(t*8);R(0,0,W,H,'rgba(20,15,40,.45)');let sz=16,L=wrap(sc.t1,232,16);if(L.length>3){sz=8;L=wrap(sc.t1,232,8)}const lh=sz+6,y0=40-L.length*lh/2;L.forEach((l,i)=>tx(l,128,y0+i*lh,'#ffcf3a','center',sz));if(Math.floor(t*2.5)%2===0)tx('PRESS START',128,72,'#ffffff','center');cast(128,false,t)},
+ encuentro(p,t,sc){bg(0);box(8,6,240,30);const L=wrap(sc.t1,224);L.slice(0,2).forEach((l,i)=>tx(l,128,13+i*11,'#ffffff','center'));const q=Math.min(p/.6,1),e=1-(1-q)**2;
+  if(S.p2on){chr(-20+e*128,GY,S.p1,q<1,t);chr(276-e*128,GY,S.p2,q<1,t+.3);pet(-50+e*120,GY,t,q<1,S.pet);if(p>.62){const k=(p-.62)/.38;spr(HEART,121,66-k*14,2,'#ff4f3b');if(Math.floor(t*4)%2)tx('¡PLAYER 2 SE HA UNIDO!',128,44,'#ffcf3a','center')}}
+  else{chr(-20+e*148,GY,S.p1,q<1,t);pet(-50+e*140,GY,t,q<1,S.pet);if(p>.62&&Math.floor(t*4)%2)tx('¡PLAYER 1 LISTO!',128,48,'#ffcf3a','center')}},
+ recuerdos(p,t,sc){bg(t*40);cast(96,true,t);const it=lines(sc.items).slice(0,5),n=it.length||1;let got=0;
+  it.forEach((s,i)=>{const pi=(i+.6)/(n+.4)*.92;if(p<pi&&p>pi-.18){const x=96+(pi-p)/.18*150,y=GY-56+Math.sin(t*8)*2;R(x,y,8,8,'#f7c531');R(x+2,y+1,2,6,'#fff6b0');R(x,y+7,8,1,'#b8860b')}if(p>=pi){got++;const k=(p-pi)/.14;if(k<1)tx('+1',96,52-k*20,'#ffcf3a','center')}});
+  if(got){box(6,6,244,8+got*11);it.slice(0,got).forEach((s,i)=>{R(12,11+i*11,6,6,'#f7c531');const L=wrap(s,216);tx(L[0]+(L.length>1?'…':''),24,10+i*11,'#ffffff')})}tx('x'+got,248,got?14+got*11:8,'#ffcf3a','right')},
+ jefe(p,t,sc){bg(0);R(0,0,W,H,'rgba(120,0,30,.22)');const hp=Math.max(0,1-p/.7),bx=186,by=GY-46+Math.sin(t*3)*3,dead=p>.72;
+  tx(U(sc.t1),128,8,'#ffffff','center');R(64,22,128,8,DK);R(66,24,124*hp,4,hp>.3?'#2ecc71':'#ff4f3b');
+  if(!dead){const hit=Math.floor(p*40)%5===0&&p<.7,col=hit?'#ffffff':'#7b3fa0';R(bx-22,by,44,40,col);R(bx-26,by+8,52,26,col);R(bx-18,by-6,10,8,col);R(bx+8,by-6,10,8,col);R(bx-14,by+10,10,10,'#ffffff');R(bx+4,by+10,10,10,'#ffffff');R(bx-10,by+14,4,4,DK);R(bx+6,by+14,4,4,DK);R(bx-14,by+26,28,6,DK);for(let k=0;k<4;k++)R(bx-12+k*7,by+26,3,3,'#ffffff');for(let k=0;k<6;k++){const s=k*.11,q=(p-s)/.1;if(q>0&&q<1)spr(HEART,70+q*(bx-90),GY-40-Math.sin(q*3.14)*16,1,'#ff5fa2')}cast(56,false,t)}
+  else{const k=(p-.72)/.28;for(let i=0;i<30;i++){const a=rnd(i)*6.28,r=k*90*rnd(i+3);R(bx+Math.cos(a)*r,by+20+Math.sin(a)*r,4,4,i%2?'#ffcf3a':'#ff4f3b')}const L=wrap(sc.t2,220,8);L.forEach((l,i)=>tx(l,128,44+i*12,'#ffcf3a','center'));cast(80,false,t,8)}},
+ foto(p,t,sc){bg(t*3);R(0,0,W,H,'rgba(0,0,0,.3)');const e=Math.min(p/.2,1),y=-100+(1-(1-e)**3)*112;R(90,y,76,86,'#ffffff');R(96,y+6,64,64,'#24233a');
+  if(hasPh){c.imageSmoothingEnabled=false;c.drawImage(PH,0,0,32,32,96,y+6,64,64)}else{spr(HEART,107,y+18,6,'#ff4f3b');tx('SUBE TU',128,y+52,'#ffffff','center');tx('FOTO',128,y+61,'#ffffff','center')}
+  for(let i=0;i<6;i++){const a=t*2+i,r=48;if(Math.sin(t*5+i)>.3)R(128+Math.cos(a)*r*1.2,46+Math.sin(a)*r*.8,2,2,'#ffcf3a')}R(0,106,W,22,'#ff4f3b');const L=wrap(sc.t1,240);tx(L[0]||'',128,113,'#ffffff','center')},
+ dialogo(p,t,sc){bg(t*4);cast(128,false,t);box(8,14,240,58);const nm=U(sc.t1);c.font='8px '+FONT;const nw=c.measureText(nm).width+12;R(14,6,nw,14,'#ff4f3b');tx(nm,20,9,'#ffffff');const full=String(sc.t2||''),n=Math.floor(Math.min(p/.7,1)*full.length);const L=wrap(full.slice(0,n),222);L.slice(0,4).forEach((l,i)=>tx(l,16,26+i*11,'#ffffff'));if(n>=full.length&&Math.floor(t*3)%2)R(236,62,6,4,'#ffcf3a')},
+ pregunta(p,t,sc){bg(0);if(p>.78)confetti(t,30);cast(128,false,t,p>.78?6:0);box(8,8,240,74);const full=String(sc.t1||''),n=Math.floor(Math.min(p/.45,1)*full.length);wrap(full.slice(0,n),222).slice(0,3).forEach((l,i)=>tx(l,16,18+i*11,'#ffffff'));
+  if(p>.5){const A=U(sc.a),Bb=U(sc.b),blink=Math.floor(t*4)%2,ch=p>.78?'#ffcf3a':'#ffffff';if(p<.78||blink)tx(A,60,62,ch,'center');tx(Bb,180,62,'#ffffff','center');if(Math.floor(t*3)%2||p>.78){c.font='8px '+FONT;const w=c.measureText(A).width;R(60-w/2-10,62,2,8,'#ffcf3a');R(60-w/2-8,63,2,6,'#ffcf3a');R(60-w/2-6,64,2,4,'#ffcf3a')}}
+  if(p>.78)for(let i=0;i<8;i++)spr(HEART,(i*37+t*20)%W,(rnd(i)*40+t*30)%60+80,1,'#ff5fa2')},
+ carga(p,t,sc){bg(t*2);R(0,0,W,H,'rgba(20,15,40,.55)');const k=Math.min(p/.75,1),pc=Math.floor(k*100);wrap(sc.t1,230).slice(0,2).forEach((l,i)=>tx(l,128,22+i*11,'#ffffff','center'));R(36,50,184,16,'#ffffff');R(38,52,180,12,DK);for(let x=0;x<Math.floor(176*k/8);x++)R(40+x*8,54,6,8,'#2ecc71');tx(pc+'%',128,72,'#ffcf3a','center');
+  if(p>.78){confetti(t,40);if(Math.floor(t*5)%2||p>.9)wrap(sc.t2,230,16).slice(0,2).forEach((l,i)=>tx(l,128,88+i*20,'#ff7eb6','center',16))}else pet(128,GY,t,false,S.pet)},
+ logro(p,t,sc){bg(0);R(0,0,W,H,'rgba(20,15,40,.5)');for(let i=0;i<12;i++){const a=t*.8+i*Math.PI/6;for(let r=40;r<70;r+=6)R(128+Math.cos(a)*r,48+Math.sin(a)*r*.7,2,2,'rgba(255,207,58,.7)')}const sc3=Math.max(1,Math.round(Math.min(p/.2,1)*5));spr(TROPHY,128-5*sc3,22,sc3,'#f7c531');R(128-5*sc3+sc3,22+sc3,sc3,sc3*2,'#fff6b0');tx('LOGRO DESBLOQUEADO',128,6,'#ffcf3a','center');if(p>.25){box(16,78,224,30);wrap(sc.t1,208).slice(0,2).forEach((l,i)=>tx(l,128,84+i*11,'#ffffff','center'))}confetti(t,20);cast(128,false,t,4)},
+ mundo(p,t,sc){bg(t*6);R(0,0,W,H,'rgba(20,15,40,.6)');const n=Math.max(1,Math.min(5,parseInt(String(sc.t1||'').replace(/\D/g,''))||1));
+  tx(U(sc.t1),128,14,'#ffcf3a','center',16);wrap(sc.t2,236).slice(0,3).forEach((l,i)=>tx(l,128,40+i*11,'#ffffff','center'));
+  const xs=[36,82,128,174,220],y=100;for(let i=0;i<4;i++)for(let x=xs[i]+8;x<xs[i+1]-6;x+=6)R(x,y+3,3,2,i<n-1?'#ffcf3a':'#7a76a0');
+  xs.forEach((x,i)=>{const cur=i===n-1;R(x-7,y-2,14,10,DK);R(x-6,y-1,12,8,i<n-1?'#ffcf3a':cur?(Math.floor(t*4)%2?'#ff4f3b':'#ffffff'):'#5a567a')});
+  const k=Math.min(p/.6,1),from=xs[Math.max(0,n-2)],to=xs[n-1],cx=n>1?from+(to-from)*k:to;if(S.p2on)chr(cx+8,y-3,S.p2,k<1,t+.3,1);chr(cx-2,y-3,S.p1,k<1,t,1)},
+ stats(p,t,sc){bg(0);R(0,0,W,H,'rgba(20,15,40,.3)');cast(58,false,t);box(104,6,146,110);wrap(sc.t1,130)[0]&&tx(wrap(sc.t1,130)[0],112,13,'#ffcf3a');const cs=['#ff5fa2','#2ecc71','#3498db','#ffcf3a','#ff4f3b'];
+  lines(sc.items).slice(0,5).forEach((l,i)=>{const m=l.match(/^(.*?)[\s:=]+(\d{1,3})\s*%?$/),lab=m?m[1]:l,v=m?+m[2]:100,y=28+i*17,k=Math.max(0,Math.min(1,(p-.08-i*.08)/.3));tx(wrap(lab,96)[0]||'',112,y,'#ffffff');tx(String(Math.round(v*k)),242,y,'#ffcf3a','right');R(112,y+10,130,4,'#3d3a5c');R(112,y+10,130*Math.min(v,100)/100*k,4,cs[i%5])})},
+ viaje(p,t,sc){const e=SCN[S.esc]||SCN.parque;for(let i=0;i<8;i++)R(0,i*H/8,W,H/8+1,mix(e.sky[0],e.sky[1],i/7));for(let i=0;i<5;i++){const x=((i*70-t*14)%330+330)%330-40;R(x,18+i%3*20,28,6,'#ffffff');R(x+6,14+i%3*20,14,5,'#ffffff')}
+  R(0,GY,W,H-GY,e.gr);R(0,GY,W,2,shade(e.gr,.3));const k=Math.min(p/.8,1),fx=x=>30+196*x,fy=x=>104-Math.sin(x*Math.PI)*70;
+  for(let j=0;j<24;j++){const q=j/24;if(q<k)R(fx(q),fy(q),2,2,'rgba(255,255,255,.85)')}
+  for(const[x,col]of[[30,'#ff4f3b'],[226,'#2ecc71']]){R(x-4,104,8,8,col);R(x-1,112,2,6,col);R(x-1,106,2,2,'#ffffff')}
+  const px=fx(k),py=fy(k);R(px-10,py-2,20,5,'#ffffff');R(px+10,py-1,3,3,'#ffffff');R(px-10,py-8,4,6,'#ff4f3b');R(px-3,py+1,8,3,'#c9d3e0');for(let i=0;i<4;i++)R(px-6+i*4,py-1,2,2,'#3498db');
+  tx(wrap(sc.t1,110)[0]||'',8,126,'#ffffff');tx(wrap(sc.t2,110)[0]||'',248,126,'#ffffff','right');if(p>.82&&Math.floor(t*4)%2)tx('¡DESTINO ALCANZADO!',128,10,'#ffcf3a','center')},
+ fiesta(p,t,sc){bg(0);R(0,0,W,H,'rgba(10,5,30,.6)');const cs=['#ff4f3b','#ffcf3a','#3498db','#2ecc71','#ff7eb6'];c.globalAlpha=.22;for(let i=0;i<5;i++){const a=Math.sin(t*1.3+i*1.7)*.45+(i-2)*.38,x=128+Math.tan(a)*106;c.fillStyle=cs[i];c.beginPath();c.moveTo(122,14);c.lineTo(134,14);c.lineTo(x+16,GY);c.lineTo(x-16,GY);c.closePath();c.fill()}c.globalAlpha=1;
+  R(121,0,2,6,'#bbbbcc');R(116,6,12,12,'#d8d8e8');for(let i=0;i<6;i++)R(116+(i*5+Math.floor(t*6))%12,6+(i*7)%12,2,2,'#ffffff');
+  R(106,GY-22,44,22,'#ffb3c7');R(106,GY-22,44,4,'#ffffff');R(112,GY-34,32,12,'#ff8fab');R(112,GY-34,32,3,'#ffffff');for(let i=0;i<3;i++){const x=118+i*9;R(x,GY-42,3,8,cs[i+1]);R(x,GY-46-(Math.floor(t*10+i)%2),3,4,'#ffcf3a')}
+  pet(32,GY,t,false,S.pet);chr(70,GY-Math.abs(Math.sin(t*6))*8,S.p1,false,t);if(S.p2on)chr(188,GY-Math.abs(Math.sin(t*6+1))*8,S.p2,false,t+.3);confetti(t,40);
+  let sz=16,L=wrap(sc.t1,236,16);if(L.length>2){sz=8;L=wrap(sc.t1,236)}L.slice(0,2).forEach((l,i)=>tx(l,128,24+i*(sz+6),'#ffcf3a','center',sz))},
+ creditos(p,t,sc){R(0,0,W,H,'#14122a');const L=['CREDITOS','',...lines(sc.items).flatMap(s=>wrap(s,230)),'','HECHO CON','PIXEL MOMENTO'];const tot=L.length*14+H,y0=H-p*tot;L.forEach((l,i)=>{const y=y0+i*14;if(y>-10&&y<H-26)tx(l,128,y,i===0||i>=L.length-2?'#ffcf3a':'#ffffff','center')});R(0,GY,W,H-GY,'#2b2850');cast(-30+p*316,true,t)}
+};
+function total(){return S.scenes.reduce((a,s)=>a+TYPES[s.type][1],0)}
+function at(T){let acc=0;for(let i=0;i<S.scenes.length;i++){const s=S.scenes[i],d=TYPES[s.type][1];if(T<acc+d)return{i,s,t:T-acc,p:(T-acc)/d,acc};acc+=d}return null}
+const GB=[[15,56,15],[48,98,48],[139,172,15],[155,188,15]];
+function filt(){if(S.filt==='clasico')return;const im=main.getImageData(0,0,W,H),d=im.data;for(let i=0;i<d.length;i+=4){if(S.filt==='gameboy'){const l=.3*d[i]+.59*d[i+1]+.11*d[i+2],k=l<60?0:l<120?1:l<185?2:3;d[i]=GB[k][0];d[i+1]=GB[k][1];d[i+2]=GB[k][2]}else{d[i]=d[i]*.62+255*.38;d[i+1]=d[i+1]*.62+240*.38;d[i+2]=d[i+2]*.62+250*.38}}main.putImageData(im,0,0)}
+let T=0,playing=true,lastTs=0,curI=-1;
+function frame(){c=main;c.imageSmoothingEnabled=false;const a=at(T);if(!a){R(0,0,W,H,'#14122a');tx('AGREGA UNA ESCENA',128,66,'#ffcf3a','center');return}
+ R_[a.s.type](a.p,a.t,a.s);if(a.t<.25)R(0,0,W,H,'rgba(0,0,0,'+(1-a.t/.25)+')');filt();
+ const segs=$('segs').children;for(let i=0;i<segs.length;i++){const b=segs[i].firstChild.firstChild;b.style.width=(i<a.i?100:i>a.i?0:a.p*100)+'%'}
+ if(a.i!==curI){curI=a.i;document.querySelectorAll('.sc').forEach((el,i)=>el.classList.toggle('now',i===a.i))}
+ const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');$('time').textContent=f(T)+' / '+f(total())}
+function loop(ts){const dt=Math.min((ts-(lastTs||ts))/1000,.1);lastTs=ts;if(playing){T+=dt;const tt=total();if(T>=tt)T=0}frame();requestAnimationFrame(loop)}
+
+/* ---------- music ---------- */
+const TR={aventura:{bpm:150,m:[72,0,76,79,76,0,72,74,76,0,74,72,71,0,67,0],b:[48,0,48,0,55,0,55,0,53,0,53,0,55,0,55,0]},romantica:{bpm:96,m:[76,0,0,79,77,0,76,0,74,0,0,76,72,0,0,0],b:[45,0,52,0,41,0,48,0,43,0,50,0,48,0,52,0]},fiesta:{bpm:168,m:[67,67,0,72,0,67,74,0,76,0,74,72,0,74,72,0],b:[43,0,43,55,43,0,43,55,48,0,48,60,50,0,50,62]}};
+let ac=null,timer=0,nt=0,st=0,sound=false;const hz=n=>440*2**((n-69)/12);
+function note(n,t0,d,type,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=hz(n);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+d+.02)}
+function tick(){const tr=TR[S.mus];if(!tr||!ac)return;const sd=60/tr.bpm/2;while(nt<ac.currentTime+.15){const k=st%16;if(tr.m[k])note(tr.m[k],nt,sd*1.5,'square',.03);if(tr.b[k])note(tr.b[k],nt,sd*1.8,'triangle',.07);nt+=sd;st++}}
+function audio(){const on=sound&&playing&&S.mus!=='ninguna';if(on){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){return}if(!timer){nt=ac.currentTime+.05;timer=setInterval(tick,30)}}else if(timer){clearInterval(timer);timer=0}}
+
+/* ---------- editor ---------- */
+function setPhoto(src,store){const im=new Image();im.onload=()=>{const g=PH.getContext('2d'),s=Math.min(im.width,im.height);g.imageSmoothingEnabled=true;g.clearRect(0,0,32,32);g.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,32,32);hasPh=true;if(store){PHOTO=PH.toDataURL('image/png');save();renderScenes()}};im.src=src}
+function renderSegs(){$('segs').innerHTML=S.scenes.map((s,i)=>'<button class="sg" style="flex-grow:'+TYPES[s.type][1]+'" data-i="'+i+'" aria-label="Ir a la escena '+(i+1)+': '+esc(TYPES[s.type][0])+'"><i><b></b></i></button>').join('')}
+function renderEvents(){$('evs').innerHTML=Object.entries(EV).map(([k,e])=>'<button class="ev" data-ev="'+k+'" aria-pressed="'+(S.ev===k)+'"><canvas width="56" height="56" data-th="'+k+'"></canvas>'+esc(e.n)+'</button>').join('');
+ document.querySelectorAll('[data-th]').forEach(cn=>{c=cn.getContext('2d');c.imageSmoothingEnabled=false;chr(28,52,EV[cn.dataset.th].p1,false,0)});c=main}
+const segB=(p,k,opts,cur)=>'<div class="seg">'+opts.map(([v,l])=>'<button data-p="'+p+'" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(cur===v)+'">'+esc(l)+'</button>').join('')+'</div>';
+const swB=(p,k,cols,cur,lab)=>'<div class="sw">'+cols.map((cc,i)=>'<button data-p="'+p+'" data-k="'+k+'" data-v="'+cc+'" style="background:'+cc+'" aria-label="'+lab+' '+(i+1)+'" aria-pressed="'+(cur===cc)+'"></button>').join('')+'</div>';
+function plHTML(id,lab){const p=S[id];return'<fieldset><legend>'+lab+'</legend><div class="row"><label class="lb" for="'+id+'-name">Nombre</label><input type="text" id="'+id+'-name" data-p="'+id+'" data-k="name" value="'+esc(p.name)+'"></div>'+
+ '<div class="row"><span class="lb">Peinado</span>'+segB(id,'hair',HSTY,p.hair)+'</div><div class="row"><span class="lb">Color de pelo</span>'+swB(id,'hc',HAIR,p.hc,'Pelo')+'</div><div class="row"><span class="lb">Piel</span>'+swB(id,'skin',SKIN,p.skin,'Piel')+'</div>'+
+ '<div class="row"><span class="lb">Ropa</span>'+segB(id,'ropa',ROPA,p.ropa)+'</div><div class="row"><span class="lb">Color de ropa</span>'+swB(id,'oc',CLOTH,p.oc,'Ropa')+'</div><div class="row"><span class="lb">Accesorio</span>'+segB(id,'acc',ACC,p.acc)+'</div></fieldset>'}
+function renderChars(){$('chars').innerHTML=plHTML('p1','Jugador 1')+'<label class="chk"><input type="checkbox" id="p2on" '+(S.p2on?'checked':'')+'> Agregar Jugador 2</label>'+(S.p2on?plHTML('p2','Jugador 2'):'')+'<fieldset><legend>Mascota</legend><div class="row"><span class="lb">Compañero</span>'+segB('g','pet',PETS,S.pet)+'</div></fieldset>'}
+function renderScenes(){const n=S.scenes.length;$('scs').innerHTML=S.scenes.map((s,i)=>'<li class="sc'+(i===curI?' now':'')+'"><div class="sch"><span class="n">'+(i+1)+'</span><select data-i="'+i+'" data-k="type" aria-label="Tipo de la escena '+(i+1)+'">'+Object.entries(TYPES).map(([k,v])=>'<option value="'+k+'"'+(k===s.type?' selected':'')+'>'+esc(v[0])+'</option>').join('')+'</select>'+
+ '<button class="btn sm" data-a="ver" data-i="'+i+'">Ver</button><button class="btn sm" data-a="up" data-i="'+i+'" aria-label="Subir escena"'+(i?'':' disabled')+'>▲</button><button class="btn sm" data-a="dn" data-i="'+i+'" aria-label="Bajar escena"'+(i<n-1?'':' disabled')+'>▼</button><button class="btn sm" data-a="del" data-i="'+i+'" aria-label="Quitar escena">✕</button></div>'+
+ TYPES[s.type][2].map(([k,l,kind])=>kind===2?'<div class="file"><label class="btn sm" style="display:inline-flex;align-items:center;margin:0">Subir foto<input type="file" accept="image/*" data-photo hidden></label>'+(PHOTO?'<img alt="Tu foto pixelada" src="'+esc(PHOTO)+'">':'<span class="note">Se convierte en pixel art.</span>')+'</div>':'<label>'+esc(l)+(kind?'<textarea data-i="'+i+'" data-k="'+k+'" rows="3">'+esc(s[k])+'</textarea>':'<input type="text" data-i="'+i+'" data-k="'+k+'" value="'+esc(s[k])+'">')+'</label>').join('')+'</li>').join('');renderSegs()}
+function renderStyle(){$('sty').innerHTML='<div class="row"><span class="lb">Escenario</span>'+segB('g','esc',ESC,S.esc)+'</div><div class="row"><span class="lb">Colores</span>'+segB('g','filt',FIL,S.filt)+'</div><div class="row"><span class="lb">Música</span>'+segB('g','mus',MUS,S.mus)+'</div><label class="chk"><input type="checkbox" id="crt" '+(S.crt?'checked':'')+'> Efecto de tele vieja (líneas de pantalla)</label><p class="note">Activa «Sonido» en la consola para escuchar la música.</p>'}
+function renderAll(){renderEvents();renderChars();renderScenes();renderStyle();$('con').classList.toggle('crt',S.crt)}
+function jump(i){let acc=0;for(let k=0;k<i;k++)acc+=TYPES[S.scenes[k].type][1];T=acc+.001}
+
+const ed=document.querySelector('.ed');
+ed.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab){document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));for(let i=0;i<4;i++)$('pn'+i).hidden=String(i)!==b.dataset.tab;return}
+ if(b.dataset.ev){if(b.dataset.ev===S.ev)return;prev=JSON.stringify(S);S=preset(b.dataset.ev);T=0;curI=-1;renderAll();save();toast('Cargaste la historia de '+EV[S.ev].n+'.');return}
+ if(b.dataset.a){const i=+b.dataset.i,a=b.dataset.a,L=S.scenes;if(a==='ver'){jump(i);return}if(a==='up'&&i>0)[L[i-1],L[i]]=[L[i],L[i-1]];if(a==='dn'&&i<L.length-1)[L[i+1],L[i]]=[L[i],L[i+1]];if(a==='del'){prev=JSON.stringify(S);L.splice(i,1);toast('Quitaste una escena.')}curI=-1;renderScenes();save();return}
+ if(b.dataset.k){const {p,k,v}=b.dataset;if(p==='g')S[k]=v;else S[p][k]=v;if(p==='g'){renderStyle();renderChars();if(k==='mus')audio()}else renderChars();if(p==='p1')renderEvents();save();return}
+ if(b.id==='rnd'){const pick=a=>a[Math.floor(Math.random()*a.length)];for(const id of['p1','p2']){const p=S[id];p.hair=pick(HSTY)[0];p.hc=pick(HAIR);p.skin=pick(SKIN);p.oc=pick(CLOTH);p.ropa=pick(ROPA)[0];p.acc=pick(ACC)[0]}S.pet=pick(PETS)[0];S.esc=pick(ESC)[0];renderChars();renderStyle();save()}
+ if(b.id==='addB'){const t=$('addT').value;S.scenes.push(scene(t,{}));renderScenes();jump(S.scenes.length-1);save()}});
+ed.addEventListener('input',e=>{const el=e.target,k=el.dataset.k;if(!k)return;if(el.dataset.p){S[el.dataset.p][k]=el.value;save();return}if(el.dataset.i!=null&&k!=='type'){S.scenes[+el.dataset.i][k]=el.value;save()}});
+ed.addEventListener('change',e=>{const el=e.target;
+ if(el.dataset.k==='type'){const s=S.scenes[+el.dataset.i];s.type=el.value;for(const[k,v]of Object.entries(DEF[el.value]))if(!s[k])s[k]=v;renderScenes();jump(+el.dataset.i);save()}
+ if(el.id==='p2on'){S.p2on=el.checked;renderChars();save()}
+ if(el.id==='crt'){S.crt=el.checked;$('con').classList.toggle('crt',S.crt);save()}
+ if(el.matches('[data-photo]')&&el.files[0]){const r=new FileReader();r.onload=()=>setPhoto(r.result,true);r.readAsDataURL(el.files[0])}});
+$('segs').addEventListener('click',e=>{const b=e.target.closest('.sg');if(b)jump(+b.dataset.i)});
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'❚❚':'▶';$('play').setAttribute('aria-label',playing?'Pausar':'Reproducir');audio()};
+$('rst').onclick=()=>{T=0};
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent='Sonido: '+(sound?'sí':'no');$('snd').setAttribute('aria-pressed',sound);audio()};
+let prev=null,tt=0;function toast(m){$('toastT').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+$('undo').onclick=()=>{if(!prev)return;S=JSON.parse(prev);prev=null;uid=Math.max(uid,...S.scenes.map(s=>s.id+1));curI=-1;renderAll();save();$('toast').hidden=true};
+const sum=()=>{let t=5;document.querySelectorAll('.ex').forEach(x=>{if(x.checked)t+=+x.dataset.v});$('tot').textContent='$'+t};
+$('dl').onclick=()=>{const s=Math.round(total());$('dur').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('okm').hidden=true;sum();$('mod').hidden=false;$('pay').focus()};
+document.querySelectorAll('.ex').forEach(x=>x.onchange=sum);
+$('pay').onclick=()=>{$('okm').hidden=false};
+const closeM=()=>{$('mod').hidden=true;$('dl').focus()};$('mclose').onclick=closeM;
+$('mod').addEventListener('click',e=>{if(e.target.id==='mod')closeM()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mod').hidden)closeM()});
+$('addT').innerHTML=Object.entries(TYPES).map(([k,v])=>'<option value="'+k+'">'+esc(v[0])+'</option>').join('');
+
+/* ---------- generador por texto ---------- */
+const EXS=[
+ {t:'Quiero pedirle matrimonio a Carlos. Nos conocimos en 2019 en la biblioteca de la universidad, tenemos un perrito llamado Toby y nuestro primer viaje fue a Cancún.',q:['Chocamos en la biblioteca y se cayeron todos mis libros','Un año a distancia por su trabajo','Siempre peleamos por la última papa frita','Contigo quiero jugar todos los niveles que faltan'],s:'tierna'},
+ {t:'Mi hijo Juan se gradúa de ingeniero civil. Pasó noches sin dormir con la tesis, siempre con café, y quiere agradecer a su mamá, a su papá y a sus profes.',q:['Entró a la universidad con miedo a las matemáticas','La tesis y el profe de cálculo','Su termo de café se llama el compañero','Estamos muy orgullosos de ti, ingeniero'],s:'epica'},
+ {t:'Mi abuela Rosa cumple 80 años. Le encanta bailar, cocina el mejor mole de la familia, tiene un gato llamado Michi y siempre nos cuenta historias.',q:['Nació en un pueblito de Oaxaca','Sacó adelante a seis hijos','Siempre pregunta: ¿ya comiste, mijo?','Abuela, eres la jugadora más fuerte de la familia'],s:'comedia'},
+ {t:'Baby shower de Sofía y Diego. Es niña, nace en marzo, les gusta la playa y tienen un perro llamado Coco.',q:['Se enteraron con una prueba escondida en una caja de chocolates','Los antojos de mango con chile a las 3 de la mañana','Coco ya duerme junto a la cuna','Te esperamos con todo el amor del mundo'],s:'tierna'}];
+let SMP=null,gctl=null,GSTY='tierna';
+(async()=>{try{SMP=await window.claude?.use?.('sample')}catch(e){SMP=null}if(SMP)$('gst').textContent='Con IA: Claude escribe una historia por capítulos con tus datos reales.'})();
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const short=(s,n)=>{s=String(s||'').trim();if(s.length<=n)return s;const f=s.split(/\s+y\s+|,\s*|\s+con\s+|\s+por\s+/)[0];if(f.length>=4&&f.length<=n)return f;const c=s.slice(0,n+1);const i=c.lastIndexOf(' ');return(i>n*.5?c.slice(0,i):s.slice(0,n)).replace(/[,.;:]$/,'')};
+const gD=()=>[1,2,3,4].map(i=>$('gq'+i).value.trim());
+function localGen(txt,D,sty){const all=txt+'. '+D.join('. '),t=all.toLowerCase(),has=(...w)=>w.some(x=>t.includes(x));
+ const ev=has('bebé','bebe','baby','embaraz','revelaci','niño o niña')?'baby':has('gradu','titul','tesis','carrera')?'graduacion':has('boda','nos casamos','se casan','casamiento')?'boda':has('propuesta','pedirle','matrimonio','casarte','proponer','anillo')?'propuesta':'cumple';
+ const N=preset(ev),pm=txt.match(/(perr[oa]s?|perrit[oa]|gat[oa]|gatit[oa])\s+(?:que se llama\s+|llamad[oa]\s+)?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/),pn=pm?pm[2]:'';
+ const STOP=new Set('Mi Mis El La Los Las Nos Quiero Queremos En Un Una Y De Del Para Con Que Es Su Sus Este Esta Al Lo Le Les Tenemos Somos Hoy Feliz Fue Ella Él Yo Ya Por Pero Como Cuando Desde Ahora Baby Shower Siempre Pasó Nació Nace'.split(' '));
+ const names=[];for(const m of txt.matchAll(/(\S+\s+)?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/g)){const w=m[2],pre=(m[1]||'').trim().toLowerCase(),back=txt.slice(Math.max(0,m.index-24),m.index+(m[1]||'').length);if(STOP.has(w)||w===pn||['en','del','desde','hasta','por'].includes(pre)||/(viaje|fue|fuimos|vamos|ir|llegamos|mudamos|vivimos|viajamos)\s+(a|al)\s*$/i.test(back)||names.includes(w))continue;names.push(w)}
+ if(pm)N.pet=/gat/.test(pm[1])?'gato':'perro';
+ if(N.p2on){if(names.length>=2){N.p1.name=names[0];N.p2.name=names[1]}else if(names[0]){N.p1.name='Yo';N.p2.name=names[0]}}else if(names[0])N.p1.name=names[0];
+ const yr=(txt.match(/\b(19|20)\d{2}\b/)||[])[0],age=(txt.match(/(\d{1,3})\s*años/)||[])[1],a=N.p1.name,b=N.p2.name,who=N.p2on?a+' & '+b:a;
+ const trip=(all.match(/viaje\s+(?:fue\s+)?a\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)/)||[])[1];
+ const cl=txt.split(/[.;\n]|,\s*|\s+y\s+(?=[a-záéíóúñ])/).map(x=>x.trim().replace(/^y\s+/i,'')).filter(x=>x.length>5&&x.length<=40&&!/\bni[ñn][oa]\b|agradec|^a\s/i.test(x)).slice(1,5).map(cap);
+ const sex=has('niña')&&!has('niño')?'¡ES NIÑA!':has('niño')&&!has('niña')?'¡ES NIÑO!':'¡BIENVENIDO, BEBÉ!';
+ const W3=(x,y,z)=>({tierna:x,epica:y,comedia:z})[sty]||x;
+ const TT={propuesta:W3(who+': nuestra aventura',who+': la leyenda del Player 2',b+' busca Player 2'),boda:W3(who+': modo cooperativo',who+': la gran misión',who+': ¡juego sin pausa!'),graduacion:W3(a+': modo graduado',a+' y la última misión',a+' vs. la universidad'),cumple:W3('¡'+a+' sube a nivel '+(age||'nuevo')+'!',a+': la leyenda nivel '+(age||'máximo'),'¡'+a+' desbloquea el nivel '+(age||'secreto')+'!'),baby:W3('Un nuevo jugador se acerca','Se acerca el jugador más esperado','Cargando mini jugador...')};
+ const ST={propuesta:'Amor 100\nPaciencia 95\nAbrazos 99\nRisas juntos 100',boda:'Amor 100\nCompromiso 100\nPasos de baile 40\nGanas de fiesta 99',graduacion:'Inteligencia 95\nCafé tomado 100\nHoras de sueño 12\nDeterminación 100',cumple:'Sabiduría 100\nAmor 100\nEnergía 85\nRecetas secretas 99',baby:'Ternura 100\nPañales listos 60\nHoras de sueño 10\nAmor 100'};
+ const BOSS={propuesta:'La distancia',boda:'Organizar la boda',graduacion:'La tesis',cumple:'El paso del tiempo',baby:'Las desveladas'};
+ const sc=[],add=(ty,f)=>sc.push(scene(ty,f));
+ add('titulo',{t1:TT[ev]});
+ add('mundo',{t1:'Mundo 1',t2:short(D[0]||(yr?'Todo empezó en '+yr:{graduacion:'Primer día de clases',cumple:'Los primeros años',baby:'La gran noticia'}[ev]||'Donde todo empezó'),80)});
+ if(N.p2on&&ev!=='baby')add('encuentro',{t1:yr?'Nivel 1: '+yr:'Nivel 1: el encuentro'});
+ if(cl.length)add('recuerdos',{items:cl.join('\n')});
+ if(trip)add('viaje',{t1:'Casa',t2:trip});
+ add('mundo',{t1:'Mundo 2',t2:W3('Lo que nos hizo más fuertes','La prueba de fuego','Aquí se puso difícil')});
+ add('jefe',{t1:short(D[1]||BOSS[ev],28),t2:W3('¡Juntos todo se puede!','¡Jefe final derrotado!','¡Ni se despeinaron!')});
+ add('stats',{t1:'Stats de '+(N.p2on&&ev!=='baby'?b:a),items:ST[ev]});
+ if(D[2])add('dialogo',{t1:N.p2on?a:'La familia',t2:D[2]});
+ if(ev==='propuesta'){add('foto',{t1:'Guardando partida...'});add('pregunta',{t1:'¿Quieres ser mi Player 2 para siempre?',a:'SÍ',b:'SÍ'})}
+ if(ev==='boda'){add('fiesta',{t1:'¡Que empiece la fiesta!'});add('foto',{t1:'Partida guardada para siempre'})}
+ if(ev==='graduacion'){add('logro',{t1:has('ingenier')?'Ingeniero desbloqueado':has('médic','medicina')?'Doctor desbloqueado':has('abogad','derecho')?'Abogado desbloqueado':'Título desbloqueado'});add('fiesta',{t1:'¡Fiesta de graduación!'})}
+ if(ev==='cumple'){add('carga',{t1:'Subiendo de nivel...',t2:'¡NIVEL '+(age||'MÁXIMO')+'!'});add('fiesta',{t1:'¡Feliz cumpleaños, '+a+'!'})}
+ if(ev==='baby'){add('carga',{t1:'Cargando nuevo jugador...',t2:sex})}
+ if(D[3])add('dialogo',{t1:ev==='baby'?who:ev==='graduacion'||ev==='cumple'?'La familia':a,t2:D[3]});
+ if(ev==='propuesta'||ev==='baby')add('logro',{t1:ev==='baby'?'Papás desbloqueados':'Nueva aventura desbloqueada'});
+ if(ev!=='propuesta'&&ev!=='baby')add('creditos',{items:(ev==='graduacion'?'Gracias, mamá\nGracias, papá\nA mis profes':ev==='cumple'?'Hijos\nNietos\nBisnietos'+(pn?'\nY '+pn:''):'Gracias por venir\nNuestras familias\nY a ti, invitado')});
+ N.scenes=sc;return N}
+const TONE={tierna:'cálido y emotivo, con humor suave que saque una sonrisa y una lágrima',epica:'grandioso, como el tráiler de un videojuego épico, con frases de héroe',comedia:'chistoso, exagerado y juguetón, con remates graciosos en cada escena'};
+const AIP=(t,D,sty)=>`Eres el guionista de "Pixel Momento", una app que convierte celebraciones en un video corto estilo videojuego retro en pixel art. Tu trabajo es que la persona sienta que el video se escribió SOLO para ella.
+
+Lo que escribió la persona (entre « »):
+«${t.slice(0,2000)}»
+Detalles extra (pueden estar vacíos):
+- Cómo empezó todo: «${D[0].slice(0,300)}»
+- Un reto que superaron: «${D[1].slice(0,300)}»
+- Un chiste o costumbre de ellos: «${D[2].slice(0,300)}»
+- Mensaje final: «${D[3].slice(0,300)}»
+Tono pedido: ${TONE[sty]||TONE.tierna}.
+
+Responde SOLO con un objeto JSON con esta forma:
+{"ev":"propuesta|boda|graduacion|cumple|baby","p1":PERSONAJE,"p2on":true|false,"p2":PERSONAJE,"pet":"ninguna|perro|gato","esc":"parque|ciudad|playa|noche","mus":"aventura|romantica|fiesta","scenes":[ESCENA,...]}
+PERSONAJE = {"name":"máx 14 letras","hair":"corto|largo|recogido|rizado|sin","hc":0-6,"skin":0-4,"ropa":"casual|vestido|traje","oc":0-7,"acc":"ninguno|lentes|gorra|birrete|corona|velo|lazo|fiesta"}
+hc (pelo): 0 negro, 1 castaño, 2 castaño claro, 3 rubio, 4 rojo, 5 canoso, 6 blanco. skin: 0 muy clara a 4 muy oscura. oc (ropa): 0 rojo, 1 azul, 2 verde, 3 amarillo, 4 morado, 5 blanco, 6 azul marino, 7 rosa.
+ESCENA es una de (respeta los máximos de caracteres, la pantalla es pequeña):
+{"type":"titulo","t1":"título del video, máx 34"}
+{"type":"mundo","t1":"MUNDO 1, MUNDO 2... máx 10","t2":"nombre del capítulo, máx 36"} (separa la historia en capítulos)
+{"type":"encuentro","t1":"texto, máx 34"} (dos personajes llegan desde los lados y se encuentran)
+{"type":"recuerdos","items":["3 a 5 recuerdos concretos, cada uno máx 26"]} (los recogen como monedas)
+{"type":"viaje","t1":"lugar de origen, máx 14","t2":"destino, máx 14"} (un avión vuela entre dos lugares)
+{"type":"jefe","t1":"el reto real que vencieron, máx 18","t2":"mensaje al vencerlo, máx 26"}
+{"type":"stats","t1":"Stats de NOMBRE, máx 22","items":["Habilidad 95", "3 a 5 líneas, cada una máx 22 con un número de 0 a 999 al final"]} (barras de habilidades, ideal para manías graciosas)
+{"type":"foto","t1":"pie de foto, máx 28"} (la persona sube su foto)
+{"type":"dialogo","t1":"quién habla, máx 16","t2":"lo que dice, máx 90"}
+{"type":"pregunta","t1":"pregunta, máx 70","a":"opción, máx 8","b":"opción, máx 8"} (ideal para propuestas)
+{"type":"carga","t1":"texto mientras carga, máx 30","t2":"revelación, máx 16"} (revelar el sexo del bebé o la edad)
+{"type":"fiesta","t1":"grito de fiesta, máx 30"} (pastel, luces y baile)
+{"type":"logro","t1":"logro desbloqueado, máx 30"}
+{"type":"creditos","items":["agradecimientos o nombres, máx 6, cada uno máx 26"]}
+
+Arma la historia como un videojuego con capítulos, de 9 a 12 escenas:
+1. "titulo" con un nombre ingenioso y propio de ellos.
+2. Origen: "mundo" (MUNDO 1) y una escena que cuente cómo empezó todo con el detalle real.
+3. Aventura: "recuerdos" con hechos concretos del texto; "viaje" si mencionan un lugar; otro "mundo" para cambiar de etapa.
+4. Reto: "jefe" con el reto real que superaron.
+5. Corazón: "stats" con habilidades graciosas y específicas de ellos (sus manías, comidas, costumbres) y un "dialogo" con su chiste o costumbre.
+6. Clímax según el evento: "pregunta" en propuestas, "fiesta" en bodas y cumpleaños, "carga" para revelar el sexo del bebé o la edad, "logro" en graduaciones.
+7. Cierre: "dialogo" con el mensaje final, "logro" o "creditos".
+Reglas de calidad:
+- Cada texto debe sonar escrito para ESTAS personas. Prohibidas las frases genéricas como "un gran recuerdo", "momentos especiales", "gran aventura", "un día especial".
+- Usa referencias de videojuego ingeniosas conectadas con sus datos reales: vidas extra, power-ups, combos, guardar partida, NPC, misión secundaria, jefe final, modo cooperativo, logro secreto, speedrun.
+- No inventes hechos importantes (fechas, lugares, nombres). Puedes exagerar con humor lo que sí dijeron.
+- Escribe en español natural de Latinoamérica. Si quien escribe no da su nombre, llámalo "Yo".
+- Elige apariencia, accesorios, escenario y música que encajen (birrete en graduación, velo en boda, corona o gorro de fiesta en cumpleaños, playa si mencionan playa).`;
+function fromAI(o){const base=preset(EV[o?.ev]?o.ev:'cumple');const pick=(v,a,d)=>a.some(x=>x[0]===v)?v:d,ix=(v,a,d)=>Number.isInteger(+v)&&+v>=0&&+v<a.length?a[+v]:d,cl=(v,n)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,n);
+ const pl=(q,b)=>({name:cl(q?.name,16)||b.name,hair:pick(q?.hair,HSTY,b.hair),hc:ix(q?.hc,HAIR,b.hc),skin:ix(q?.skin,SKIN,b.skin),ropa:pick(q?.ropa,ROPA,b.ropa),oc:ix(q?.oc,CLOTH,b.oc),acc:pick(q?.acc,ACC,b.acc)});
+ const L={t1:70,t2:110,a:10,b:10};
+ const sc=(Array.isArray(o?.scenes)?o.scenes:[]).filter(x=>x&&TYPES[x.type]).slice(0,14).map(x=>{const f={};for(const[k]of TYPES[x.type][2]){if(k==='photo')continue;if(k==='items'){const a=Array.isArray(x.items)?x.items:String(x.items||'').split('\n');const v=a.map(y=>cl(y,32)).filter(Boolean).slice(0,6).join('\n');if(v)f.items=v}else{const v=cl(x[k],L[k]||60);if(v)f[k]=v}}return scene(x.type,f)});
+ return{...base,p1:pl(o?.p1,base.p1),p2on:o?.p2on===undefined?base.p2on:!!o.p2on,p2:pl(o?.p2,base.p2),pet:pick(o?.pet,PETS,base.pet),esc:pick(o?.esc,ESC,base.esc),mus:pick(o?.mus,MUS,base.mus),scenes:sc.length?sc:base.scenes}}
+function applyGen(N,how){prev=JSON.stringify(S);N.filt=S.filt;N.crt=S.crt;S=N;T=0;curI=-1;renderAll();save();$('gst').classList.remove('err');$('gst').textContent='Listo: '+S.scenes.length+' escenas '+how+'. Míralo en la pantalla y cambia lo que quieras abajo.';toast('Generaste un video nuevo.')}
+const GERR={not_granted:'No se dio permiso para usar la IA. Usé el modo básico.',rate_limited:'Demasiadas solicitudes por ahora. Usé el modo básico; prueba la IA en un rato.',invalid_json:'La IA respondió algo que no pude leer. Usé el modo básico; puedes intentar de nuevo.',refused:'La IA no quiso generar ese texto. Usé el modo básico.'};
+$('gen').onclick=async()=>{const txt=$('gtx').value.trim(),D=gD();if(txt.length<8){$('gst').textContent='Escribe un poco más: qué celebras y quiénes son.';$('gst').classList.add('err');$('gtx').focus();return}
+ if(!SMP){applyGen(localGen(txt,D,GSTY),'con el modo básico');return}
+ const b=$('gen');b.disabled=true;$('gstop').hidden=false;gctl=new AbortController();$('gst').classList.remove('err');$('gst').textContent='Pensando tu historia… puede tardar hasta un minuto.';
+ try{const o=await SMP.json(AIP(txt,D,GSTY),{signal:gctl.signal,cache:false,onText:({text})=>{const n=(text.match(/"type"/g)||[]).length;$('gst').textContent=n?'Escribiendo la escena '+n+'…':'Creando a los personajes…'}});applyGen(fromAI(o),'escritas con IA')}
+ catch(e){if(e?.code==='cancelled'){$('gst').textContent='Detenido. Tu video anterior sigue igual.'}else{if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code))SMP=null;applyGen(localGen(txt,D,GSTY),'con el modo básico');$('gst').textContent=(GERR[e?.code]||'La IA no respondió. Usé el modo básico.')+' Tu video tiene '+S.scenes.length+' escenas.'}}
+ finally{b.disabled=false;$('gstop').hidden=true}};
+$('gstop').onclick=()=>gctl?.abort();
+const setSty=s=>{GSTY=s;document.querySelectorAll('#gsty button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===s))};
+$('gsty').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setSty(b.dataset.s)});
+document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;const x=EXS[+b.dataset.ex];$('gtx').value=x.t;x.q.forEach((v,i)=>$('gq'+(i+1)).value=v);$('gdet').open=true;setSty(x.s);$('gtx').focus()});
+
+function start(d){S=load(d);uid=Math.max(1,...S.scenes.map(s=>(s.id||0)+1));S.scenes.forEach(s=>{if(!s.id)s.id=uid++});if(PHOTO)setPhoto(PHOTO,false);renderAll();
+ try{window.claude?.hot?.snapshot?.(()=>JSON.parse(JSON.stringify(S)))}catch(e){}
+ (document.fonts?document.fonts.load('8px "Press Start 2P"').catch(()=>{}):Promise.resolve()).finally(()=>requestAnimationFrame(loop))}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
