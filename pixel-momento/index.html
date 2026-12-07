@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel Momento</title>
-<meta name="claude:search" content="Prototipo de un editor para crear videos de celebraciones al estilo de un videojuego retro en pixel art. La persona elige el evento (propuesta, boda, graduación, cumpleaños, baby shower), crea sus personajes, ordena escenas como bloques, escribe sus textos y ve la animación al instante en una pantalla de consola portátil, con música chiptune y filtros de color.">
+<meta name="claude:search" content="Prototipo de un editor para crear videos de celebraciones al estilo de un videojuego retro en pixel art. La persona describe su momento con sus palabras y la página genera el video; también puede elegir el evento (propuesta, boda, graduación, cumpleaños, baby shower), crea sus personajes, ordena escenas como bloques, escribe sus textos y ve la animación al instante en una pantalla de consola portátil, con música chiptune y filtros de color.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -43,14 +43,21 @@ canvas#scr{width:100%;aspect-ratio:16/9;image-rendering:pixelated;display:block;
 .cb:active{transform:translateY(2px);box-shadow:none}
 .cap{margin:10px 2px 0;font-size:13px;color:#cfc7b0}
 .ed{background:var(--card);border:3px solid var(--line);border-radius:14px;box-shadow:6px 6px 0 var(--line)}
-.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:3px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:3px solid var(--line)}
 .tab{min-height:52px;border:0;border-right:3px solid var(--line);background:var(--soft);color:var(--ink);font:700 15px Rubik,sans-serif;cursor:pointer;padding:6px}
 .tab:last-child{border-right:0}
-.tab:first-child{border-top-left-radius:10px}.tab:last-child{border-top-right-radius:10px}
+
 .tab span{display:block;font:10px "Press Start 2P",monospace;margin-bottom:4px;color:var(--mut)}
 .tab[aria-selected=true]{background:var(--ink);color:var(--card)}
 .tab[aria-selected=true] span{color:#ffcf3a}
 .pn{padding:20px}
+.gen{padding:20px;border-bottom:3px solid var(--line);background:light-dark(#fff4c4,#332c17);border-radius:11px 11px 0 0}
+.gen textarea{min-height:112px;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.chips button{min-height:36px;padding:0 12px;border:2px dashed var(--line);border-radius:18px;background:transparent;color:var(--ink);font:500 14px Rubik,sans-serif;cursor:pointer}
+.gst{font-size:14px;color:var(--mut);margin:0}
+.gst.err{color:light-dark(#b3261e,#ff8a80)}
+.tabh{padding:14px 20px 0;font-size:14px;color:var(--mut);margin:0}
 .pn[hidden]{display:none}
 h2{font-size:14px;line-height:1.5;margin:0 0 6px}
 .pn>p{margin:0 0 16px;color:var(--mut);font-size:15px}
@@ -110,7 +117,7 @@ textarea{resize:vertical;min-height:72px}
 <header class="top">
   <div>
     <h1>Pixel Momento</h1>
-    <p>Arma el video de tu celebración como si fuera un videojuego: elige el evento, crea a los personajes, escribe la historia y míralo al instante.</p>
+    <p>Cuenta tu momento con tus palabras y se convierte en un video estilo videojuego. Después ajusta lo que quieras.</p>
   </div>
   <p class="note">Prototipo con un ejemplo de muestra. Tus cambios se guardan solo en este navegador.</p>
 </header>
@@ -130,7 +137,18 @@ textarea{resize:vertical;min-height:72px}
   </section>
 
   <section class="ed" aria-label="Editor">
-    <div class="tabs" role="tablist">
+    <div class="gen">
+      <h2><label for="gtx">Cuéntanos tu momento</label></h2>
+      <p class="gst" style="margin-bottom:10px">Escríbelo como se lo contarías a un amigo: qué celebras, quiénes son, qué recuerdos quieres que salgan.</p>
+      <textarea id="gtx" placeholder="Ej.: Quiero pedirle matrimonio a Carlos. Nos conocimos en 2019 en la biblioteca, tenemos un perrito llamado Toby y nuestro primer viaje fue a Cancún."></textarea>
+      <div class="chips" aria-label="Ejemplos para empezar">
+        <button data-ex="0">Propuesta</button><button data-ex="1">Graduación</button><button data-ex="2">Cumpleaños 80</button><button data-ex="3">Baby shower</button>
+      </div>
+      <div class="bar" style="margin-bottom:8px"><button class="btn acc" id="gen">Generar mi video</button><button class="btn" id="gstop" hidden>Detener</button></div>
+      <p class="gst" id="gst" aria-live="polite">Modo básico: toma nombres, años, mascota y recuerdos de lo que escribas.</p>
+    </div>
+    <p class="tabh">¿Quieres afinar algo? Cámbialo aquí:</p>
+    <div class="tabs" role="tablist" style="margin-top:12px">
       <button class="tab" role="tab" data-tab="0" aria-selected="false"><span>1</span>Evento</button>
       <button class="tab" role="tab" data-tab="1" aria-selected="false"><span>2</span>Personajes</button>
       <button class="tab" role="tab" data-tab="2" aria-selected="true"><span>3</span>Historia</button>
@@ -354,6 +372,68 @@ $('pay').onclick=()=>{$('okm').hidden=false};
 const closeM=()=>{$('mod').hidden=true;$('dl').focus()};$('mclose').onclick=closeM;
 $('mod').addEventListener('click',e=>{if(e.target.id==='mod')closeM()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('mod').hidden)closeM()});
 $('addT').innerHTML=Object.entries(TYPES).map(([k,v])=>'<option value="'+k+'">'+esc(v[0])+'</option>').join('');
+
+/* ---------- generador por texto ---------- */
+const EXS=['Quiero pedirle matrimonio a Carlos. Nos conocimos en 2019 en la biblioteca de la universidad, tenemos un perrito llamado Toby, nuestro primer viaje fue a Cancún y el año pasado vivimos lejos por su trabajo.','Mi hijo Juan se gradúa de ingeniero. Pasó noches sin dormir con la tesis, siempre con café, y quiere agradecer a su mamá, a su papá y a sus profes.','Mi abuela Rosa cumple 80 años. Le encanta bailar, cocina el mejor mole de la familia, tiene un gato llamado Michi y siempre nos cuenta historias.','Baby shower de Sofía y Diego. Es niña, nace en marzo, les gusta la playa y tienen un perro llamado Coco.'];
+let SMP=null,gctl=null;
+(async()=>{try{SMP=await window.claude?.use?.('sample')}catch(e){SMP=null}if(SMP)$('gst').textContent='Con IA: Claude escribe la historia completa a partir de tu texto.'})();
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function localGen(txt){const t=txt.toLowerCase(),has=(...w)=>w.some(x=>t.includes(x));
+ const ev=has('bebé','bebe','baby','embaraz','revelaci','niño o niña')?'baby':has('gradu','titul','tesis','carrera')?'graduacion':has('boda','nos casamos','se casan','casamiento')?'boda':has('propuesta','pedirle','matrimonio','casarte','proponer','anillo')?'propuesta':'cumple';
+ const N=preset(ev),pm=txt.match(/(perr[oa]s?|perrit[oa]|gat[oa]|gatit[oa])\s+(?:que se llama\s+|llamad[oa]\s+)?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/),pn=pm?pm[2]:'';
+ const STOP=new Set('Mi Mis El La Los Las Nos Quiero Queremos En Un Una Y De Del Para Con Que Es Su Sus Este Esta Al Lo Le Les Tenemos Somos Hoy Feliz Fue Ella Él Yo Ya Por Pero Como Cuando Desde Ahora Baby Shower Siempre Pasó Nació Nace'.split(' '));
+ const names=[];for(const m of txt.matchAll(/(\S+\s+)?([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)/g)){const w=m[2],pre=(m[1]||'').trim().toLowerCase(),back=txt.slice(Math.max(0,m.index-24),m.index+(m[1]||'').length);if(STOP.has(w)||w===pn||['en','del','desde','hasta','por'].includes(pre)||/(viaje|fue|fuimos|vamos|ir|llegamos|mudamos|vivimos|viajamos)\s+(a|al)\s*$/i.test(back)||names.includes(w))continue;names.push(w)}
+ if(pm)N.pet=/gat/.test(pm[1])?'gato':'perro';
+ if(N.p2on){if(names.length>=2){N.p1.name=names[0];N.p2.name=names[1]}else if(names[0]){N.p1.name='Yo';N.p2.name=names[0]}}else if(names[0])N.p1.name=names[0];
+ const yr=(txt.match(/\b(19|20)\d{2}\b/)||[])[0],age=(txt.match(/(\d{1,3})\s*años/)||[])[1],who=N.p2on?N.p1.name+' & '+N.p2.name:N.p1.name;
+ const cl=txt.split(/[.;\n]|,\s*|\s+y\s+(?=[a-záéíóúñ])/).map(x=>x.trim().replace(/^y\s+/i,'')).filter(x=>x.length>5&&x.length<=44).slice(1,5).map(cap);
+ const sex=has('niña')&&!has('niño')?'¡ES NIÑA!':has('niño')&&!has('niña')?'¡ES NIÑO!':'¡BIENVENIDO, BEBÉ!';
+ for(const sc of N.scenes){
+  if(sc.type==='titulo')sc.t1={propuesta:who+': la aventura',boda:who+' se casan',graduacion:N.p1.name+': modo graduado',cumple:'¡'+N.p1.name+' sube a nivel '+(age||'nuevo')+'!',baby:'Un nuevo jugador se acerca'}[ev];
+  if(sc.type==='encuentro'&&yr)sc.t1='Nivel 1: '+yr;
+  if(sc.type==='recuerdos'&&cl.length)sc.items=cl.join('\n');
+  if(sc.type==='carga')sc.t2=ev==='baby'?sex:'¡NIVEL '+(age||'MÁXIMO')+'!';
+  if(sc.type==='dialogo'&&ev==='baby')sc.t1=who;
+  if(sc.type==='logro'&&ev==='graduacion')sc.t1=has('ingenier')?'Ingeniero desbloqueado':has('médic','medicina')?'Doctor desbloqueado':has('abogad','derecho')?'Abogado desbloqueado':'Título desbloqueado';
+  if(sc.type==='logro'&&ev==='cumple')sc.t1=N.p1.name+': leyenda de la familia'}
+ return N}
+const AIP=t=>`Eres el guionista de "Pixel Momento", una app que convierte celebraciones en un video corto estilo videojuego retro en pixel art. Lee lo que escribió la persona y diseña su video.
+
+Texto de la persona (entre « »):
+«${t.slice(0,2000)}»
+
+Responde SOLO con un objeto JSON con esta forma:
+{"ev":"propuesta|boda|graduacion|cumple|baby","p1":PERSONAJE,"p2on":true|false,"p2":PERSONAJE,"pet":"ninguna|perro|gato","esc":"parque|ciudad|playa|noche","mus":"aventura|romantica|fiesta","scenes":[ESCENA,...]}
+PERSONAJE = {"name":"máx 14 letras","hair":"corto|largo|recogido|rizado|sin","hc":0-6,"skin":0-4,"ropa":"casual|vestido|traje","oc":0-7,"acc":"ninguno|lentes|gorra|birrete|corona|velo|lazo|fiesta"}
+hc (pelo): 0 negro, 1 castaño, 2 castaño claro, 3 rubio, 4 rojo, 5 canoso, 6 blanco. skin: 0 muy clara a 4 muy oscura. oc (ropa): 0 rojo, 1 azul, 2 verde, 3 amarillo, 4 morado, 5 blanco, 6 azul marino, 7 rosa.
+ESCENA es una de:
+{"type":"titulo","t1":"título del video, máx 34"}
+{"type":"encuentro","t1":"texto, máx 34"} (los personajes llegan; úsala si hay dos personas)
+{"type":"recuerdos","items":["máx 5 recuerdos, cada uno máx 26"]}
+{"type":"jefe","t1":"el reto que vencieron, máx 18","t2":"mensaje al vencerlo, máx 26"}
+{"type":"foto","t1":"pie de foto, máx 28"}
+{"type":"dialogo","t1":"quién habla, máx 16","t2":"lo que dice, máx 90"}
+{"type":"pregunta","t1":"pregunta, máx 70","a":"opción, máx 8","b":"opción, máx 8"} (ideal para propuestas)
+{"type":"carga","t1":"texto mientras carga, máx 30","t2":"revelación, máx 16"} (ideal para revelar el sexo del bebé o la edad)
+{"type":"logro","t1":"logro desbloqueado, máx 30"}
+{"type":"creditos","items":["agradecimientos o nombres, máx 6, cada uno máx 26"]}
+
+Reglas: entre 5 y 8 escenas; empieza con "titulo"; termina con "pregunta", "logro" o "creditos". Usa los nombres, fechas, lugares y recuerdos reales del texto y no inventes hechos importantes; si falta algo, usa frases cálidas genéricas. Escribe en español, con humor tierno y lenguaje de videojuego (niveles, jefe final, Player 2, logro desbloqueado). Si quien escribe no da su nombre, llámalo "Yo". Elige apariencia, accesorios, escenario y música que encajen con el evento y con lo descrito (birrete en graduación, velo en boda, corona o gorro de fiesta en cumpleaños).`;
+function fromAI(o){const base=preset(EV[o?.ev]?o.ev:'cumple');const pick=(v,a,d)=>a.some(x=>x[0]===v)?v:d,ix=(v,a,d)=>Number.isInteger(+v)&&+v>=0&&+v<a.length?a[+v]:d,cl=(v,n)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,n);
+ const pl=(q,b)=>({name:cl(q?.name,16)||b.name,hair:pick(q?.hair,HSTY,b.hair),hc:ix(q?.hc,HAIR,b.hc),skin:ix(q?.skin,SKIN,b.skin),ropa:pick(q?.ropa,ROPA,b.ropa),oc:ix(q?.oc,CLOTH,b.oc),acc:pick(q?.acc,ACC,b.acc)});
+ const L={t1:70,t2:110,a:10,b:10};
+ const sc=(Array.isArray(o?.scenes)?o.scenes:[]).filter(x=>x&&TYPES[x.type]).slice(0,9).map(x=>{const f={};for(const[k]of TYPES[x.type][2]){if(k==='photo')continue;if(k==='items'){const a=Array.isArray(x.items)?x.items:String(x.items||'').split('\n');const v=a.map(y=>cl(y,32)).filter(Boolean).slice(0,6).join('\n');if(v)f.items=v}else{const v=cl(x[k],L[k]||60);if(v)f[k]=v}}return scene(x.type,f)});
+ return{...base,p1:pl(o?.p1,base.p1),p2on:o?.p2on===undefined?base.p2on:!!o.p2on,p2:pl(o?.p2,base.p2),pet:pick(o?.pet,PETS,base.pet),esc:pick(o?.esc,ESC,base.esc),mus:pick(o?.mus,MUS,base.mus),scenes:sc.length?sc:base.scenes}}
+function applyGen(N,how){prev=JSON.stringify(S);N.filt=S.filt;N.crt=S.crt;S=N;T=0;curI=-1;renderAll();save();$('gst').classList.remove('err');$('gst').textContent='Listo: '+S.scenes.length+' escenas '+how+'. Míralo en la pantalla y cambia lo que quieras abajo.';toast('Generaste un video nuevo.')}
+const GERR={not_granted:'No se dio permiso para usar la IA. Usé el modo básico.',rate_limited:'Demasiadas solicitudes por ahora. Usé el modo básico; prueba la IA en un rato.',invalid_json:'La IA respondió algo que no pude leer. Usé el modo básico; puedes intentar de nuevo.',refused:'La IA no quiso generar ese texto. Usé el modo básico.'};
+$('gen').onclick=async()=>{const txt=$('gtx').value.trim();if(txt.length<8){$('gst').textContent='Escribe un poco más: qué celebras y quiénes son.';$('gst').classList.add('err');$('gtx').focus();return}
+ if(!SMP){applyGen(localGen(txt),'con el modo básico');return}
+ const b=$('gen');b.disabled=true;$('gstop').hidden=false;gctl=new AbortController();$('gst').classList.remove('err');$('gst').textContent='Pensando tu historia…';
+ try{const o=await SMP.json(AIP(txt),{modelTier:'quick',signal:gctl.signal,cache:false,onText:()=>{$('gst').textContent='Escribiendo las escenas…'}});applyGen(fromAI(o),'escritas con IA')}
+ catch(e){if(e?.code==='cancelled'){$('gst').textContent='Detenido. Tu video anterior sigue igual.'}else{if(['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'].includes(e?.code))SMP=null;applyGen(localGen(txt),'con el modo básico');$('gst').textContent=(GERR[e?.code]||'La IA no respondió. Usé el modo básico.')+' Tu video tiene '+S.scenes.length+' escenas.'}}
+ finally{b.disabled=false;$('gstop').hidden=true}};
+$('gstop').onclick=()=>gctl?.abort();
+document.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){$('gtx').value=EXS[+b.dataset.ex];$('gtx').focus()}});
 
 function start(d){S=load(d);uid=Math.max(1,...S.scenes.map(s=>(s.id||0)+1));S.scenes.forEach(s=>{if(!s.id)s.id=uid++});if(PHOTO)setPhoto(PHOTO,false);renderAll();
  try{window.claude?.hot?.snapshot?.(()=>JSON.parse(JSON.stringify(S)))}catch(e){}
