@@ -1,0 +1,55 @@
+{
+ "titulo": "No hagas ruido",
+ "voz": {
+  "voz": "es-MX-DaliaNeural",
+  "pausa_max": 0.18,
+  "normal": {"rate": "+4%", "pitch": "-3Hz", "volume": "-10%"},
+  "susurro": {"rate": "-8%", "pitch": "-6Hz", "volume": "-20%"},
+  "personajes": {
+   "nina": {"voz": "es-US-PalomaNeural", "rate": "-10%", "pitch": "+35Hz", "volume": "-10%"},
+   "padre": {"voz": "es-MX-JorgeNeural", "rate": "-6%", "pitch": "-4Hz", "eco": true},
+   "policia": {"voz": "es-US-AlonsoNeural", "rate": "+6%", "pitch": "-2Hz"},
+   "fria": {"voz": "es-MX-DaliaNeural", "rate": "-8%", "pitch": "-6Hz"}
+  }
+ },
+ "ritmo": {"entrada": 0.08, "cola": 0.18, "min": 1.6},
+ "pronunciacion": {"2:40": "dos cuarenta"},
+ "etiquetas": {"1": "HISTORIA COMPLETA"},
+ "cierre": "SÍGUENOS",
+ "partes": {
+  "1": [
+   ["rendija_ojos", "Llevo veinte minutos escondida en el clóset con mi hija…", ["title", "mudo", "respira", "cam:punch", "rotulo:ÉL SABE SU *NOMBRE*"]],
+   ["rendija_ojos", "…y el hombre que entró a la casa *sabe cómo se llama.*", ["title", "mudo", "respira", "boom", "cam:push", "rotulo:ÉL SABE SU *NOMBRE*"]],
+   ["clock:2:40", "*2:40* de la madrugada.", ["cam:punch"]],
+   ["cocina", "El vidrio de la cocina *se rompió.*", ["vidrio", "shake", "cam:punch"]],
+   ["cocina", "No grité. No prendí la luz.", ["mudo", "cam:still"]],
+   ["pasillo_huida", "Saqué a Valeria de la cama, le tapé la boca…", ["descalzos", "shake", "cam:pan"]],
+   ["closet_abrazo", "…y nos metimos al clóset.", ["descalzos", "heart", "cam:punch"]],
+   ["closet_abrazo", "«No hagas ruido, mi amor. Pase lo que pase.»", ["respira", "cam:push", "rotulo:NO HAGAS RUIDO"]],
+   ["celular_cara", "Agarré el celular. Lo miré.", ["silence", "cam:push"]],
+   ["celular_cara", "*No llamé a nadie.*", ["latido", "apagar", "cam:still"]],
+   ["rendija_escalera", "Pasos en la sala. Lentos. Revisando cuarto por cuarto.", ["heart", "cam:tilt"]],
+   ["rendija_escalera", "Como si llevara *mucho tiempo* buscándonos.", ["heart", "cam:tilt"]],
+   ["closet_abrazo", "Subió la escalera.", ["respira", "silence", "cam:still"]],
+   ["rendija_escalera", "Uno… Dos… Tres…", ["pasos", "sin_texto", "silence", "cam:still", "rotulo:1... 2... 3..."]],
+   ["rendija_escalera", "Se detuvo frente a la puerta.", ["silence", "sombra:3", "cam:push"]],
+   ["nina_cerca", "«Valeria… ¿estás aquí? Soy yo, mi princesa.»", ["voz:padre", "boom", "cam:punch"]],
+   ["nina_cerca", "Valeria se movió. *La apreté* más fuerte.", ["heart", "cam:tilt"]],
+   ["nina_cerca", "«Es un hombre malo. Dime quién soy yo.»", ["respira", "cam:push"]],
+   ["rendija_ojos", "Tardó en responder. *Todavía tarda.*", ["silence", "cam:still"]],
+   ["nina_cerca", "«…Mamá.»", ["voz:nina", "mudo", "pausa:1.1", "cam:foco"]],
+   ["perilla", "La perilla del clóset *empezó a girar.*", ["chirrido", "silence", "cam:push"]],
+   ["policia", "Sirenas. Luces rojas y azules. Gritos por toda la casa.", ["sirena", "patrulla", "boom", "shake", "cam:punch"]],
+   ["policia", "La puerta se abrió y una linterna me pegó en la cara.", ["sirena", "patrulla", "linterna", "cam:push"]],
+   ["policia", "«Señora… suelte a la niña. Despacio.»", ["voz:policia", "sirena", "patrulla", "linterna:suave", "cam:still", "rotulo:¿SEÑORA?"]],
+   ["padre_cartel", "Detrás del policía estaba él. Llorando. Con un cartel arrugado en la mano.", ["sirena:lejos", "patrulla", "linterna:suave", "cam:pan"]],
+   ["padre_cartel", "La foto de Valeria. Una palabra: *DESAPARECIDA.*", ["stinger", "sirena:lejos", "patrulla", "cam:punch", "rotulo:*DESAPARECIDA*"]],
+   ["esposada", "«¡Papá!»", ["voz:nina", "piano", "patrulla", "cam:pull"]],
+   ["dark", "Ocho meses. Un parque. Un helado.", ["voz:fria", "piano", "cam:still"]],
+   ["esposada", "Ocho meses enseñándole a decirme *mamá.*", ["voz:fria", "piano", "patrulla", "cam:push"]],
+   ["esposada", "Mientras me ponían las esposas, Valeria se volteó y me dijo bajito:", ["piano", "patrulla", "cam:tilt"]],
+   ["esposada", "«No hice ruido… como tú me enseñaste.»", ["voz:nina", "mudo", "cam:foco", "rotulo:COMO TÚ ME *ENSEÑASTE*"]],
+   ["end", "Síguenos. La próxima historia también tiene una *mentira escondida.*", ["end", "stinger", "next:NUEVA HISTORIA PRONTO"]]
+  ]
+ }
+}

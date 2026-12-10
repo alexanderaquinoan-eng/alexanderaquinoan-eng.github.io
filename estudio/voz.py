@@ -47,6 +47,32 @@ async def _edge(texto, voz, rate, pitch, volume, ruta):
     await c.save(ruta)
 
 
+def comprimir_pausas(x, max_pausa=0.3, umbral_db=-38):
+    """Acorta los silencios internos de una frase a `max_pausa` segundos (con fundido corto)."""
+    if len(x) == 0 or max_pausa is None:
+        return x
+    win = int(0.01 * SR); n = len(x) // win
+    if n == 0:
+        return x
+    e = np.sqrt((x[:n * win].reshape(n, win) ** 2).mean(1))
+    quieto = e < e.max() * 10 ** (umbral_db / 20)
+    keep = np.ones(len(x), bool)
+    maxw = int(max_pausa / 0.01)
+    i = 0
+    while i < n:
+        if quieto[i]:
+            j = i
+            while j < n and quieto[j]: j += 1
+            if j - i > maxw and i > 0 and j < n:  # solo pausas internas
+                c0 = i + maxw // 2; c1 = j - (maxw - maxw // 2)
+                keep[c0 * win:c1 * win] = False
+            i = j
+        else:
+            i += 1
+    y = x[keep]
+    return y
+
+
 def personaje(seg):
     """Nombre del personaje del segmento (flag `voz:<personaje>`) o None (narradora)."""
     return next((f[4:] for f in seg.get("flags", ()) if f.startswith("voz:")), None)
@@ -78,6 +104,14 @@ def con_eco(seg, cfg):
     return seg["text"].startswith("«")
 
 
+def _pausas(clip, seg, cfg):
+    """Si la historia define voz.pausa_max, acorta las pausas largas (salvo flags `pasos` o `pausas_largas`)."""
+    pm = cfg.get("voz", {}).get("pausa_max")
+    if pm is None or {"pasos", "pausas_largas"} & set(seg.get("flags", ())):
+        return clip
+    return comprimir_pausas(clip, float(pm))
+
+
 def sintetizar(segmentos, cfg, modo, cache="voz_cache"):
     """Devuelve (lista de clips numpy o None por segmento, mensaje)."""
     n = len(segmentos)
@@ -87,7 +121,7 @@ def sintetizar(segmentos, cfg, modo, cache="voz_cache"):
         clips = []
         for i in range(n):
             fs = sorted(glob.glob(os.path.join(modo, f"{i + 1:02d}.*")))
-            clips.append(recortar_silencio(decodificar(fs[0])) if fs else None)
+            clips.append(_pausas(recortar_silencio(decodificar(fs[0])), segmentos[i], cfg) if fs else None)
         faltan = [i + 1 for i, c in enumerate(clips) if c is None]
         return clips, f"voz grabada de {modo}" + (f" (faltan segmentos {faltan})" if faltan else "")
     os.makedirs(cache, exist_ok=True)
@@ -105,7 +139,7 @@ def sintetizar(segmentos, cfg, modo, cache="voz_cache"):
             ruta = os.path.join(cache, clave + ".mp3")
             if not os.path.exists(ruta) or os.path.getsize(ruta) == 0:
                 asyncio.run(_edge(texto, voz, rate, pitch, vol, ruta))
-            clips.append(recortar_silencio(decodificar(ruta)))
+            clips.append(_pausas(recortar_silencio(decodificar(ruta)), s, cfg))
         return clips, "voz neuronal edge-tts"
     except Exception as e:  # sin red o servicio bloqueado: seguimos sin voz
         return [None] * n, f"VOZ NO DISPONIBLE ({type(e).__name__}: {str(e)[:120]}). Se generó sin voz."

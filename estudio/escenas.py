@@ -449,10 +449,15 @@ def mono(d, cx, cy, r, seed=2):
     """Moño desordenado de la mujer (arriba/atrás de la cabeza) con mechones sueltos."""
     rr = random.Random(seed)
     d.ellipse([cx - r, cy - r * 0.85, cx + r, cy + r * 0.85], fill=255)
-    for _ in range(7):
-        a = rr.uniform(0, 2 * math.pi)
-        x0, y0 = cx + r * 0.7 * math.cos(a), cy + r * 0.7 * math.sin(a)
-        d.line([(x0, y0), (x0 + r * 0.9 * math.cos(a), y0 + r * 0.9 * math.sin(a) + rr.uniform(-10, 10))], fill=255, width=max(3, int(r * 0.09)))
+    for _ in range(4):
+        a = rr.uniform(-math.pi, 0)
+        x0, y0 = cx + r * 0.8 * math.cos(a), cy + r * 0.7 * math.sin(a)
+        q = r * rr.uniform(0.3, 0.45)
+        d.ellipse([x0 - q, y0 - q * 0.7, x0 + q, y0 + q * 0.7], fill=255)   # bultos del moño desordenado
+    for _ in range(3):
+        a = rr.uniform(0.2, math.pi - 0.2)
+        x0, y0 = cx + r * 0.6 * math.cos(a), cy + r * 0.6 * math.sin(a)
+        d.line([(x0, y0), (x0 + r * 0.25 * math.cos(a), y0 + r * 0.9)], fill=255, width=max(3, int(r * 0.08)))  # mechón que cae
 
 
 def _paneles(d, x0, x1, gx0, gx1, y0=0, y1=H2):
@@ -719,8 +724,8 @@ def rendija_escalera():
     sombras = []
     for i in range(17):
         k = i / 4
-        sm = _sombra_hombre(0.75 + 0.13 * k)
-        sombras.append((sm, int(560 - 55 * k - sm.width / 2), int(1150 - 120 * k - sm.height * 0.62)))
+        sm = _sombra_hombre(0.45 + 0.1 * k)
+        sombras.append((sm, int(610 - 35 * k - sm.width / 2), int(1250 - sm.height)))
     base = img.copy()
     d = ImageDraw.Draw(img)
     _paneles(d, 0, W2, gx0, gx1)
@@ -812,14 +817,18 @@ def policia():
     b = capa(parts, (8, 9, 14))
     b.polygon([(cx - 110, 880), (cx + 110, 880), (cx + 300, 960), (cx + 330, H2), (cx - 330, H2), (cx - 300, 960)], fill=255)
     b.ellipse([cx - 85, 680, cx + 85, 880], fill=255)
-    b.polygon([(cx - 90, 720), (cx + 90, 720), (cx + 125, 625), (cx - 125, 625)], fill=255)  # gorra de plato
-    b.ellipse([cx - 128, 600, cx + 128, 650], fill=255)
-    b.polygon([(cx - 95, 712), (cx + 95, 712), (cx + 60, 745), (cx - 60, 745)], fill=255)  # visera
+    b.ellipse([cx - 150, 640, cx + 150, 700], fill=255)                     # plato de la gorra
+    b.rectangle([cx - 92, 668, cx + 92, 726], fill=255)                     # banda
+    b.chord([cx - 110, 700, cx + 110, 760], 0, 180, fill=255)               # visera
     b.rounded_rectangle([cx - 270, 980, cx - 200, 1080], 12, fill=255)  # radio al hombro
     b.line([(cx - 235, 980), (cx - 235, 900)], fill=255, width=8)
     b.polygon([(cx + 250, 1000), (cx + 330, 1020), (cx + 210, 1180), (cx + 120, 1140)], fill=255)  # brazo con linterna
     img, u = rellenar(img, parts)
-    return borde(img, u, None, (170, 170, 200), 6, 1.0, 3)
+    img = borde(img, u, None, (170, 170, 200), 6, 1.0, 3)
+    d = ImageDraw.Draw(img)
+    d.polygon([(cx - 150, 1010), (cx - 120, 990), (cx - 95, 1010), (cx - 105, 1050), (cx - 135, 1050)], fill=(150, 140, 90))  # placa
+    d.ellipse([cx - 14, 680, cx + 14, 708], fill=(150, 140, 90))  # escudo de la gorra
+    return img
 
 
 # ---------------- 10. El padre con el cartel DESAPARECIDA ----------------
@@ -918,18 +927,22 @@ def esposada():
     e = capa(parts, ESTRELLA_C)
     for (x, y) in ((fx - 160, 960), (fx - 60, 1080), (fx - 130, 1180)):
         estrella(e, x, y, 20, 255)
-    mx = 300  # mujer de rodillas, de perfil mirando a la derecha, manos atrás
+    mx, kz, yb = 360, 1.45, 2050  # mujer de rodillas en primer plano (más grande), de perfil, manos atrás
+    def T(x, y): return (mx + (x - mx) * kz, yb + (y - yb) * kz)
+    def P(pts): return [T(x, y) for x, y in pts]
     pl = capa(parts, (10, 10, 14))
-    pl.polygon([(mx - 120, 1820), (mx + 60, 1800), (mx + 250, 1900), (mx + 250, 1990), (mx + 40, 1990), (mx - 150, 1990)], fill=255)  # muslos y piernas
-    pl.polygon([(mx - 150, 1960), (mx + 250, 1950), (mx + 260, 2010), (mx - 230, 2010)], fill=255)
+    pl.polygon(P([(mx - 120, 1820), (mx + 60, 1800), (mx + 250, 1900), (mx + 250, 1990), (mx + 40, 1990), (mx - 150, 1990)]), fill=255)
+    pl.polygon(P([(mx - 150, 1960), (mx + 250, 1950), (mx + 260, 2010), (mx - 230, 2010)]), fill=255)
     m = capa(parts, SUETER)
-    m.polygon([(mx - 70, 1450), (mx + 70, 1440), (mx + 120, 1520), (mx + 110, 1700), (mx + 70, 1850), (mx - 150, 1860), (mx - 160, 1600), (mx - 120, 1500)], fill=255)
-    m.polygon([(mx - 120, 1520), (mx - 60, 1530), (mx - 150, 1760), (mx - 215, 1760)], fill=255)  # brazo hacia atrás
+    m.polygon(P([(mx - 70, 1450), (mx + 70, 1440), (mx + 120, 1520), (mx + 110, 1700), (mx + 70, 1850), (mx - 150, 1860), (mx - 160, 1600), (mx - 120, 1500)]), fill=255)
+    m.polygon(P([(mx - 120, 1520), (mx - 60, 1530), (mx - 150, 1760), (mx - 215, 1760)]), fill=255)  # brazo hacia atrás
     hm = capa(parts, PELO_M)
-    hm.ellipse([mx - 60, 1300, mx + 90, 1460], fill=255)
-    mono(hm, mx - 55, 1300, 48, seed=14)
+    x0, y0 = T(mx - 60, 1300); x1, y1 = T(mx + 90, 1460)
+    hm.ellipse([x0, y0, x1, y1], fill=255)
+    bx, by = T(mx - 55, 1300)
+    mono(hm, bx, by, 48 * kz, seed=14)
     fm = capa(parts, (90, 74, 72))
-    fm.polygon([(mx + 50, 1320), (mx + 95, 1370), (mx + 112, 1410), (mx + 96, 1420), (mx + 100, 1440), (mx + 80, 1462), (mx + 40, 1460)], fill=255)
+    fm.polygon(P([(mx + 50, 1320), (mx + 95, 1370), (mx + 112, 1410), (mx + 96, 1420), (mx + 100, 1440), (mx + 80, 1462), (mx + 40, 1460)]), fill=255)
     img, u = rellenar(img, parts)
     d = ImageDraw.Draw(img)
     d.ellipse([fx - 225, 790, fx - 199, 812], fill=(200, 205, 220)); d.ellipse([fx - 222, 794, fx - 208, 808], fill=(25, 18, 14))
@@ -938,9 +951,9 @@ def esposada():
     img = iluminar(img, mapa_luz(0.55, [(fx - 180, 820, 170, 150, 0.8)]))
     img = borde(img, u, None, (150, 155, 185), 6, 1.0, 3)
     d = ImageDraw.Draw(img)
-    for (x, y) in ((mx - 190, 1745), (mx - 175, 1795)):  # esposas
-        d.ellipse([x - 26, y - 18, x + 26, y + 18], outline=(185, 195, 215), width=7)
-    d.line([(mx - 188, 1760), (mx - 178, 1778)], fill=(185, 195, 215), width=5)
+    for (x, y) in (T(mx - 190, 1745), T(mx - 175, 1795)):  # esposas
+        d.ellipse([x - 36, y - 25, x + 36, y + 25], outline=(185, 195, 215), width=9)
+    d.line([T(mx - 188, 1760), T(mx - 178, 1778)], fill=(185, 195, 215), width=7)
     return img
 
 
@@ -1016,6 +1029,9 @@ def animar(nombre, base, extra, info):
 # foco de interés por escena (para el segundo encuadre de los segmentos largos)
 FOCO = {"rendija_ojos": (598, 905), "cocina": (540, 700), "pasillo_huida": (520, 1050), "closet_abrazo": (580, 1100),
         "celular_cara": (650, 1000), "rendija_escalera": (595, 900), "nina_cerca": (600, 900), "perilla": (560, 950),
-        "policia": (600, 900), "padre_cartel": (600, 1100), "esposada": (700, 1000), "clock": (594, 1000),
+        "policia": (600, 900), "padre_cartel": (600, 1100), "esposada": (700, 830), "clock": (594, 1000),
         "nursery": (500, 1200), "woman": (700, 1100), "hall": (594, 1020), "door": (600, 1100), "monitor": (594, 840),
         "candle": (600, 1000), "photo": (594, 1056), "phone": (594, 1000), "fridge": (550, 1000), "mirror": (594, 950), "crib": (594, 1000)}
+
+# de dónde sale la linterna en cada escena (coordenadas del lienzo) y cuánto barre
+LINTERNA = {"policia": ((780, 1150), 110), "padre_cartel": ((620, 1180), 160)}
