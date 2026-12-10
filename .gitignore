@@ -1,0 +1,5 @@
+estudio/voz_cache/
+estudio/salida/
+estudio/__pycache__/
+*.mp4.wav
+*.mp4.hoja.png
