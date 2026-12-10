@@ -13,6 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import escenas as S
 import voz as V
+import atmos as A
 
 ap = argparse.ArgumentParser()
 ap.add_argument("historia"); ap.add_argument("parte", type=int); ap.add_argument("salida")
@@ -394,6 +395,18 @@ def render_frame(fi):
         im = S.animar(name, base, extra, dict(ts=ts, p=p, tt=tt, flags=flags, pasos=s["pasos_t"], sombra=float(fval(flags, "sombra:", 0)), habla=s["habla"]))
     z, cx, cy, ang = camara(si, s, ts, p)
     fr, to_frame, sc = encuadre(im, z, cx, cy, ang)
+    # paralaje 2.5D: capas cercanas que se mueven más que el fondo (extra = {"capas": [(RGBA, profundidad), ...]})
+    if isinstance(extra, dict) and extra.get("capas"):
+        if "dof" in flags: fr = A.desenfocar(fr)
+        fr = fr.convert("RGBA")
+        for capa, prof in extra["capas"]:
+            k = 1 + 1.6 * prof
+            zl = 1 + (z - 1) * k + 0.02 * prof
+            cxl = S.W2 / 2 + (cx - S.W2 / 2) * k + 34 * prof * math.sin(tt * 0.55)
+            cyl = S.H2 / 2 + (cy - S.H2 / 2) * k + 12 * prof * math.sin(tt * 0.4)
+            lf, _, _ = encuadre(capa, zl, cxl, cyl, ang)
+            fr.alpha_composite(lf)
+        fr = fr.convert("RGB")
     # elementos dinámicos
     if name == "monitor" and extra is not None:
         d = ImageDraw.Draw(fr)
@@ -436,6 +449,8 @@ def render_frame(fi):
         x0, y0 = lx - 700, ly - 700
         ax0, ay0, ax1, ay1 = max(0, x0), max(0, y0), min(W, x0 + 1400), min(H, y0 + 1400)
         arr[ay0:ay1, ax0:ax1] += FLARE[ay0 - y0:ay1 - y0, ax0 - x0:ax1 - x0] * k
+    # atmósfera: niebla, polvo, lluvia, ceniza, brasas, rayos de luz, foco que falla, aberración
+    A.aplicar(arr, flags, tt, ts, rng, to_frame, fval)
     # recuerdo: película vieja (desvaído, tibio, parpadeo)
     if "recuerdo" in flags:
         g = arr.mean(2, keepdims=True)

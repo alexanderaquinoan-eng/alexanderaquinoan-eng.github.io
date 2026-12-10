@@ -160,3 +160,19 @@ Si una historia necesita escenas o sonidos nuevos, no toques `escenas.py` ni `re
    - `SONIDOS = {"nombre": funcion}` (opcional). Cada `funcion(SR, rng, dur)` devuelve un array numpy mono. Se usa con el flag `sfx:nombre` o `sfx:nombre@1.2` (segundos desde el inicio del segmento).
    - `FOCO = {...}` y `LINTERNA = {...}` (opcionales): se suman a los de `escenas.py`.
 3. En el JSON de la historia añade `"escenas_modulo": "escenas_<slug>"`.
+
+## Atmósfera y profundidad (`atmos.py`)
+Flags gratuitos que dan vida a cualquier escena (detalles en `atmos.py`):
+| Flag | Efecto |
+|---|---|
+| `niebla` / `niebla:0.7` | Niebla que se desliza. El número es la densidad. |
+| `polvo` | Motas de polvo flotando. |
+| `lluvia` / `lluvia:fuerte` | Lluvia. |
+| `ceniza` | Partículas que caen. |
+| `brasas` | Chispas que suben. |
+| `rayos:x,y` | Rayos de luz volumétricos desde un punto del lienzo. |
+| `dof` | Desenfoque del fondo cuando hay capas. |
+| `aberracion` | Aberración de lente. |
+| `luz_parpadea` | Foco que falla. |
+
+**Paralaje 2.5D:** la función de escena devuelve `(imagen, {"capas": [(RGBA_1188x2112, profundidad 0–1), ...]})`. Las capas cercanas (marcos de puerta, ramas, siluetas en primer plano, barrotes) se mueven más que el fondo y dan profundidad real. Úsalo en casi todas las escenas.
