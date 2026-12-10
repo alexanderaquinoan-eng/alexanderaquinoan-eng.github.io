@@ -5,6 +5,7 @@ Convierte una historia en una serie de videos verticales (1080x1920) con escenas
 ## Equipo de agentes (`.claude/agents/`)
 | Agente | Qué hace |
 |---|---|
+| `guionista-terror` | Crea historias originales de terror y paranormales (ideas, historias completas con plan de video, reescrituras). Comando: `/nueva-historia`. |
 | `director-creativo` | Adapta la historia: ganchos, ritmo, partes, escenas y efectos. Escribe el JSON, dibuja escenas nuevas y renderiza. |
 | `supervisor-video` | Revisa formato, ritmo, zonas seguras de TikTok, legibilidad del texto y el resultado del control de calidad. |
 | `supervisor-voz` | Revisa el guion hablado, la pronunciación, los parámetros de la voz, la calidad (volumen, saturación, velocidad) y la mezcla con la música. |
