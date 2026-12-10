@@ -21,6 +21,15 @@ ap.add_argument("--cuadros", type=int, default=1, help="en --preview: cuadros po
 ap.add_argument("--voz", default="no", help="no | auto | carpeta con 01.mp3, 02.mp3...")
 args = ap.parse_args()
 CFG = json.load(open(args.historia, encoding="utf-8"))
+# módulo propio de la historia (escenas, animación y sonidos nuevos) sin tocar escenas.py: ver README
+PLUG = None
+if CFG.get("escenas_modulo"):
+    import importlib
+    PLUG = importlib.import_module(CFG["escenas_modulo"])
+PLUG_ESC = getattr(PLUG, "ESCENAS", {}) if PLUG else {}
+PLUG_SFX = getattr(PLUG, "SONIDOS", {}) if PLUG else {}
+if PLUG:
+    S.FOCO.update(getattr(PLUG, "FOCO", {})); S.LINTERNA.update(getattr(PLUG, "LINTERNA", {}))
 PART, OUT, FAST = args.parte, args.salida, args.preview
 os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
 
@@ -274,6 +283,9 @@ def scene_img(name):
     elif name == "fridge": im = S.fridge()
     elif name == "mirror": im = S.mirror()
     elif name == "crib": im = S.crib()
+    elif base in PLUG_ESC:
+        r = PLUG_ESC[base](arg)
+        im, extra = r if isinstance(r, tuple) else (r, None)
     elif name in NUEVAS:
         r = getattr(S, name)()
         im, extra = r if isinstance(r, tuple) else (r, None)
@@ -376,6 +388,8 @@ def render_frame(fi):
         S.paste_chair(im, CHAIR, PIV, (985, 1640), ang)
     elif name.split(":")[0] == "clock":
         im = reloj(name.partition(":")[2], flags, ts, tt)
+    elif name.split(":")[0] in PLUG_ESC and hasattr(PLUG, "animar"):
+        im = PLUG.animar(name, base, extra, dict(ts=ts, p=p, tt=tt, flags=flags, pasos=s["pasos_t"], sombra=float(fval(flags, "sombra:", 0)), habla=s["habla"]))
     elif name.split(":")[0] in NUEVAS:  # elementos animados dentro de la escena
         im = S.animar(name, base, extra, dict(ts=ts, p=p, tt=tt, flags=flags, pasos=s["pasos_t"], sombra=float(fval(flags, "sombra:", 0)), habla=s["habla"]))
     z, cx, cy, ang = camara(si, s, ts, p)
@@ -676,6 +690,10 @@ for s in segs:
         for pt in s["pasos_t"]: add(t0 + pt - 0.03, paso_madera())
     if "chirrido" in f: add(t0 + 0.2, chirrido(dur - 0.2))
     if s["golpe_t"] is not None: add(t0 + s["golpe_t"], stinger())
+    for fl in f:  # sonidos propios de la historia: sfx:nombre o sfx:nombre@segundos
+        if fl.startswith("sfx:"):
+            nm, _, at = fl[4:].partition("@")
+            add(t0 + float(at or 0), np.asarray(PLUG_SFX[nm](SR, rng, dur), float))
 static = highpass(rng.normal(0, 1, N), 3000) * 0.05 * gate("static", 0.2)
 # respiración agitada (inhalar / exhalar rápido)
 respira = np.zeros(N)

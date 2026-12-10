@@ -150,3 +150,13 @@ El subtítulo aparece palabra por palabra al ritmo de la voz (se reparte la dura
 - **Audio:** volumen de −14 LUFS ±3, pico real por debajo de −1 dBFS y sin silencios de más de 2.5 s.
 - **Voz:** de 9 a 15 letras por segundo, sin saturación. Los números y las horas van escritos como se dicen.
 - **Peso:** menos de 250 MB por video (normalmente quedan entre 30 y 50 MB).
+
+## Módulo propio por historia (para trabajar varias historias en paralelo)
+Si una historia necesita escenas o sonidos nuevos, no toques `escenas.py` ni `render.py`. En su lugar:
+1. Crea `estudio/escenas_<slug>.py` (puede importar `escenas as S` y usar sus utilidades: `S.dark()`, `capa`, `rellenar`, `borde`, `mapa_luz`, `iluminar`, `rizos`, `mono`, `estrella`, `S.W2`, `S.H2`, `S.F`).
+2. Ese módulo define:
+   - `ESCENAS = {"nombre": funcion}`. Cada `funcion(arg="")` devuelve la imagen 1188x2112 o `(imagen, extra)`. `arg` es lo que va después de `:` en `nombre:arg`.
+   - `animar(nombre, base, extra, info)` (opcional): devuelve la imagen del cuadro. `info` tiene `ts`, `p`, `tt`, `flags`, `pasos`, `sombra` y `habla`.
+   - `SONIDOS = {"nombre": funcion}` (opcional). Cada `funcion(SR, rng, dur)` devuelve un array numpy mono. Se usa con el flag `sfx:nombre` o `sfx:nombre@1.2` (segundos desde el inicio del segmento).
+   - `FOCO = {...}` y `LINTERNA = {...}` (opcionales): se suman a los de `escenas.py`.
+3. En el JSON de la historia añade `"escenas_modulo": "escenas_<slug>"`.
