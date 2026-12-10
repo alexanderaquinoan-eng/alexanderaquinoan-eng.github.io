@@ -66,7 +66,7 @@ Campos opcionales (si faltan, todo funciona como antes):
 | `chair` | El cuarto enfocado en la mecedora. |
 | `crib` | Barrotes de la cuna y las manitas del bebé. |
 | `monitor` | Monitor de bebé con barras de sonido. |
-| `clock` / `clock:2:40` | Reloj rojo con "3:07" (o la hora que pongas después de `:`). |
+| `clock` / `clock:2:40` | Reloj rojo con "3:07" (o la hora que pongas después de `:`). Los dos puntos parpadean a 1 Hz; con `minuto` muestra el minuto anterior los primeros 0.3 s (2:39 → 2:40). |
 | `hall` | Pasillo con luz bajo la puerta. |
 | `door` | Puerta de cerca. |
 | `candle` / `candleout` / `photo` | Repisa con vela y foto (vela encendida, apagada o foto de cerca). |
@@ -79,17 +79,19 @@ Campos opcionales (si faltan, todo funciona como antes):
 Escenas de "No hagas ruido" (personajes fijos: **mujer** = moño desordenado + suéter gris grande; **Valeria** = rizos castaños + pijama amarilla con estrellas; **padre** = barba de días + chaqueta oscura). Casi todas tienen animación propia (`animar()` en `escenas.py`):
 | Escena | Qué muestra | Se mueve |
 |---|---|---|
-| `rendija_ojos` | Ojos de la mujer por la rendija del clóset. | La mirada salta de un lado a otro. |
-| `cocina` | Ventana rota con luna, vidrios en la barra. | Con `vidrio` caen vidrios del hueco; destellos. |
-| `pasillo_huida` | La mujer cargando a Valeria por el pasillo, contraluz de ventana. | (usa `shake` + `cam:pan`) |
-| `closet_abrazo` | Dentro del clóset: le tapa la boca a Valeria; línea de luz de la puerta. | (usa `respira`) |
-| `celular_cara` | Perfil iluminado por el celular con "911" marcado y el pulgar quieto. | Con `apagar` la pantalla se apaga. |
-| `rendija_escalera` | Por la rendija: escalera y la sombra del hombre en la pared. | La sombra sube un escalón por cada paso (`pasos`); `sombra:N` fija el escalón inicial (0–4). |
-| `nina_cerca` | Primer plano de Valeria llorando, el brazo de la mamá apretándola. | Lágrimas que resbalan. |
+| `rendija_ojos` | Ojos de la mujer por la rendija del clóset (iris chico: pánico). | La mirada salta, parpadea cada 3 s, la luz de la rendija tiembla ±8 %. |
+| `cocina` | Ventana rota con luna, vidrios en la barra, pestillo. | Con `vidrio`: caen vidrios y una mano enguantada entra por el hueco hacia el pestillo; destellos. |
+| `pasillo_huida` | La mujer (suéter con cintura) cargando a Valeria, que tiene la boca tapada; contraluz. | Piernas con ciclo de paso; la sombra del intruso entra desde abajo a la izquierda. |
+| `closet_abrazo` | Dentro del clóset: la mamá le tapa la boca a Valeria (ojos en y≈790). | Valeria parpadea cada 2.2 s; sombra de pies pasa por la línea de luz. |
+| `celular_cara` | Perfil iluminado por el celular con "911" marcado. | El pulgar tiembla; con `apagar`, media luz a la mitad y se apaga al 72 %. |
+| `rendija_escalera` | Por la rendija: escalera y la sombra proyectada (estirada) del hombre. | Sube un escalón por paso (`pasos`); `sombra:N` = escalón inicial; `sombra_avanza` = crece hasta tapar la rendija. |
+| `nina_cerca` | Primer plano de Valeria llorando, la manga gris de la mamá apretándola. | Lágrimas, labio que tiembla; con `mirar_frente` mira al frente al hablar. |
 | `perilla` | Macro de la perilla del clóset y la línea de luz de la puerta. | La perilla gira y la línea de luz se abre. |
-| `policia` | Puerta abierta, policía en contraluz con linterna. | (usa `patrulla` + `linterna`) |
-| `padre_cartel` | El padre con el cartel arrugado "DESAPARECIDA" y la foto de Valeria. | (usa `patrulla` + `linterna:suave`) |
-| `esposada` | La mujer de rodillas esposada; Valeria en brazos del padre la mira. | — |
+| `policia` | Policía en contraluz con la linterna a la altura del pecho. | Con `abrir`, las puertas del clóset se abren a los lados (primer 30 %). |
+| `padre_cartel` | El padre (barba de días, ojeras) con el cartel "DESAPARECIDA · VALERIA · 6 AÑOS". | (usa `patrulla` + `linterna:suave`; `cam:foco` va al título del cartel) |
+| `esposada` | La mujer de rodillas esposada; Valeria en brazos del padre, abrazada a su cuello. | Esposas con brillo rojo/azul; con `mirar`, Valeria pasa la mirada del padre a la mamá. |
+| `recuerdo_parque` | Recuerdo: Valeria de espaldas con vestido amarillo y helado, columpio al fondo. | Una mano con manga gris llega a su hombro; gota de helado en bucle. Úsala con `recuerdo`. |
+| `nina_calma` | Valeria serena sobre el hombro del padre, mirando a cámara. | Un solo parpadeo lento al final de la frase. |
 
 Utilidades para dibujar personajes nuevos: `capa()` + `rellenar()` (siluetas por partes), `borde()` (borde de luz del lado de la luz o contraluz), `mapa_luz()` + `iluminar()` (un solo foco), `rizos()`, `mono()`, `estrella()`. Registra la escena en `NUEVAS` de `render.py` (o en `scene_img()`), su punto de interés en `S.FOCO` y, si lleva linterna, su origen en `S.LINTERNA`.
 
@@ -123,10 +125,14 @@ Para una historia nueva, añade funciones en `escenas.py` y regístralas en `sce
 | `piano` | Piano triste (melodía original en Re menor). |
 | `patrulla` | Luces rojo/azul que se turnan sobre el cuadro (1.25 veces/s, sin estrobo). |
 | `linterna` / `linterna:suave` | Destello de linterna que barre desde la mano que la sostiene (ciega al entrar). |
-| `apagar` | La escena se apaga de golpe al 70 % del segmento (pantalla del celular). |
+| `apagar` | La escena baja a media luz a la mitad y se apaga de golpe al 72 % (pantalla del celular). |
+| `pausas_largas` | No acorta las pausas internas de la voz (aunque haya `voz.pausa_max`). |
+| `golpe_final` | Stinger justo al terminar la voz del segmento, destello de 2 cuadros y corte seco a negro. |
+| `recuerdo` | Look de película vieja: desvaído, tibio, grano fuerte y parpadeo. |
+| `minuto`, `abrir`, `sombra_avanza`, `mirar`, `mirar_frente` | Animaciones propias de escenas (ver la tabla de escenas). |
 
 ### Cámara (flag `cam:`)
-Cada segmento elige su movimiento: `cam:push` (acercamiento lento, por defecto), `cam:punch` (empujón rápido al arrancar: golpes y ganchos), `cam:pan` / `cam:pan:izq` (paneo lateral), `cam:tilt` (plano holandés, tensión), `cam:pull` (se aleja: revela), `cam:foco` (se acerca al punto de interés de la escena, `S.FOCO`) y `cam:still` (casi quieta: silencios).
+Cada segmento elige su movimiento: `cam:push` (acercamiento lento +10 %, por defecto), `cam:punch` (empujón rápido al arrancar: golpes y ganchos), `cam:slam` (arranca en zoom 1.15 y cae a 1.0 en 0.3 s: primer cuadro del gancho), `cam:pan` / `cam:pan:izq` (paneo lateral), `cam:tilt` (plano holandés, tensión, +10 % de zoom), `cam:pull` (se aleja: revela), `cam:foco` (se acerca al punto de interés de la escena, `S.FOCO`) y `cam:still` (casi quieta: silencios).
 Además, de forma automática:
 - Los segmentos de más de 3.4 s cambian a un segundo encuadre más cerrado a la mitad (corte), salvo `still`/`foco`.
 - `stinger`/`boom` añaden empujón + sacudida corta y un flash de 3 cuadros (blanco en `stinger`, negro en `boom`) con glitch.
@@ -134,7 +140,7 @@ Además, de forma automática:
 - Solo hay fundido desde negro al cambiar de escena si el segmento tiene `silence` o `mudo`; si no, corte seco.
 
 ### Texto cinético
-El subtítulo aparece palabra por palabra al ritmo de la voz (se reparte la duración del clip según las letras). Las palabras rojas entran con golpe (1.3→1 y un leve temblor de 0.35 s); el resto solo sube un poco al aparecer, sin temblor, para que siempre se lea. En `title`/`end` las palabras salen en ≤1 s para que el gancho se lea en 2 s.
+El subtítulo aparece palabra por palabra al ritmo de la voz (se reparte la duración del clip según las letras). La frase completa se acomoda antes de animar: cada palabra aparece en su posición final y cada línea está centrada según la frase completa, así que nada se corre de lado. Las palabras rojas entran con golpe: destello blanco y crecen desde su propio centro sin invadir a la vecina (máx. 1.3), con un temblor de ±2 px. El resto solo sube un poco al aparecer. Los susurros llevan contorno más grueso y una banda oscura semitransparente detrás. Los rótulos bajan solos el tamaño de letra para no pasar de x≈900 (máx. 2 líneas) y crecen como bloque desde su centro. En `title`/`end` las palabras salen en ≤1 s para que el gancho se lea en 2 s.
 
 ## Reglas de calidad (las que aplican los supervisores)
 - **Gancho:** se lee en los primeros 2 segundos.
