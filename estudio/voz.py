@@ -47,6 +47,37 @@ async def _edge(texto, voz, rate, pitch, volume, ruta):
     await c.save(ruta)
 
 
+def personaje(seg):
+    """Nombre del personaje del segmento (flag `voz:<personaje>`) o None (narradora)."""
+    return next((f[4:] for f in seg.get("flags", ()) if f.startswith("voz:")), None)
+
+
+def perfil_voz(seg, cfg):
+    """(voz, rate, pitch, volume) del segmento.
+
+    Orden: `voz.personajes[<personaje>]` si el segmento tiene `voz:<personaje>`;
+    si no, `voz.susurro` para textos que empiezan con «, y `voz.normal` para el resto.
+    Cada perfil puede traer su propia "voz"; si no, usa `voz.voz`.
+    """
+    v = cfg.get("voz", {})
+    pj = personaje(seg)
+    if pj is not None:
+        if pj not in v.get("personajes", {}):
+            raise KeyError(f"personaje de voz '{pj}' no está en voz.personajes")
+        p = v["personajes"][pj]
+    else:
+        p = v.get("susurro" if seg["text"].startswith("«") else "normal", {})
+    return (p.get("voz", v.get("voz", "es-MX-DaliaNeural")), p.get("rate", "-8%"), p.get("pitch", "-2Hz"), p.get("volume", "+0%"))
+
+
+def con_eco(seg, cfg):
+    """Los susurros llevan eco; un personaje solo si su perfil dice "eco": true."""
+    pj = personaje(seg)
+    if pj is not None:
+        return bool(cfg.get("voz", {}).get("personajes", {}).get(pj, {}).get("eco", False))
+    return seg["text"].startswith("«")
+
+
 def sintetizar(segmentos, cfg, modo, cache="voz_cache"):
     """Devuelve (lista de clips numpy o None por segmento, mensaje)."""
     n = len(segmentos)
@@ -61,13 +92,14 @@ def sintetizar(segmentos, cfg, modo, cache="voz_cache"):
         return clips, f"voz grabada de {modo}" + (f" (faltan segmentos {faltan})" if faltan else "")
     os.makedirs(cache, exist_ok=True)
     v = cfg.get("voz", {})
+    for s in segmentos:  # un personaje mal escrito es un error del JSON, no falta de red
+        pj = personaje(s)
+        if pj is not None and pj not in v.get("personajes", {}):
+            raise KeyError(f"personaje de voz '{pj}' no está en voz.personajes")
     clips = []
     try:
         for s in segmentos:
-            susurro = s["text"].startswith("«")
-            p = v.get("susurro" if susurro else "normal", {})
-            voz = p.get("voz", v.get("voz", "es-MX-DaliaNeural"))
-            rate, pitch, vol = p.get("rate", "-8%"), p.get("pitch", "-2Hz"), p.get("volume", "+0%")
+            voz, rate, pitch, vol = perfil_voz(s, cfg)
             texto = texto_hablado(s["text"], cfg.get("pronunciacion"))
             clave = hashlib.sha1(f"{voz}|{rate}|{pitch}|{vol}|{texto}".encode()).hexdigest()[:16]
             ruta = os.path.join(cache, clave + ".mp3")
