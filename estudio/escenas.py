@@ -557,6 +557,9 @@ def cocina():
 
 
 # ---------------- 3. Pasillo: la mujer huye con Valeria en brazos ----------------
+PAS_CX = 600
+
+
 def pasillo_huida():
     img = Image.new("RGB", (W2, H2), (4, 4, 7))
     d = ImageDraw.Draw(img)
@@ -574,34 +577,61 @@ def pasillo_huida():
     img = glow(img, lay, 60, 0.9)
     d = ImageDraw.Draw(img)
     d.line([(vx, dy0 + 40), (vx, dy1 - 120)], fill=(5, 5, 8), width=10)
-    # figuras
+    piso = img.copy()  # fondo sin figuras (las piernas se animan encima)
     parts = []
-    cx = 600
-    m = capa(parts, (6, 6, 9))  # piernas
-    m.polygon([(cx - 120, 1500), (cx - 20, 1500), (cx - 60, H2), (cx - 170, H2)], fill=255)
-    m.polygon([(cx + 10, 1500), (cx + 120, 1500), (cx + 190, 2000), (cx + 90, 2030)], fill=255)
-    s = capa(parts, SUETER)  # suéter grande
-    s.polygon([(cx - 95, 960), (cx + 95, 960), (cx + 230, 1030), (cx + 250, 1560), (cx - 250, 1560), (cx - 230, 1030)], fill=255)
-    s.polygon([(cx + 215, 1040), (cx + 300, 1300), (cx + 250, 1420), (cx + 170, 1300)], fill=255)
-    h = capa(parts, PELO_M)  # cabeza + moño
-    h.ellipse([cx - 72, 800, cx + 72, 975], fill=255)
-    mono(h, cx + 10, 775, 52)
-    r = capa(parts, RIZOS)  # cabeza de Valeria en el hombro
-    rizos(r, cx - 150, 1010, 70, seed=3)
-    p = capa(parts, AMARILLO)  # pijama amarilla
-    p.polygon([(cx - 210, 1060), (cx - 80, 1050), (cx + 130, 1250), (cx + 200, 1420), (cx + 120, 1470), (cx - 40, 1330), (cx - 200, 1200)], fill=255)
-    a = capa(parts, SUETER)  # brazo de la mujer sosteniéndola
-    a.polygon([(cx - 240, 1240), (cx + 150, 1300), (cx + 160, 1380), (cx - 230, 1330)], fill=255)
+    cx = PAS_CX
+    s = capa(parts, SUETER)  # suéter grande: cintura y ruedo ondulado, inclinada hacia delante (hombros caídos)
+    hem = [(cx + 230 - k * 23, 1500 + 18 * math.sin(k * 0.9)) for k in range(21)]
+    s.polygon([(cx - 90, 975), (cx + 90, 975), (cx + 240, 1050), (cx + 250, 1180), (cx + 185, 1320), (cx + 230, 1490)] + hem +
+              [(cx - 230, 1490), (cx - 185, 1320), (cx - 250, 1180), (cx - 240, 1050)], fill=255)
+    s.polygon([(cx + 225, 1060), (cx + 300, 1300), (cx + 250, 1420), (cx + 170, 1300)], fill=255)
+    h = capa(parts, PELO_M)  # cabeza adelantada y un poco baja
+    h.ellipse([cx - 70, 860, cx + 70, 1025], fill=255)
+    mono(h, cx + 10, 845, 50)
+    r = capa(parts, RIZOS)  # Valeria en el hombro, mirando a cámara
+    rizos(r, cx - 175, 1000, 72, seed=3)
+    f = capa(parts, PIEL)
+    f.ellipse([cx - 228, 985, cx - 118, 1105], fill=255)
+    p = capa(parts, AMARILLO)
+    p.polygon([(cx - 235, 1090), (cx - 100, 1080), (cx + 110, 1230), (cx + 150, 1300), (cx + 60, 1340), (cx - 120, 1250), (cx - 225, 1175)], fill=255)
+    p.polygon([(cx + 70, 1290), (cx + 130, 1290), (cx + 175, 1470), (cx + 125, 1480)], fill=255)    # piernas colgando
+    p.polygon([(cx + 120, 1280), (cx + 175, 1280), (cx + 235, 1440), (cx + 185, 1455)], fill=255)
+    pie = capa(parts, PIEL)
+    pie.ellipse([cx + 118, 1465, cx + 182, 1505], fill=255); pie.ellipse([cx + 180, 1440, cx + 244, 1480], fill=255)
+    a = capa(parts, SUETER)  # brazo que la sostiene
+    a.polygon([(cx - 240, 1260), (cx + 150, 1310), (cx + 160, 1385), (cx - 230, 1335)], fill=255)
+    m = capa(parts, (92, 74, 72))  # mano de la mamá tapándole la boca
+    m.ellipse([cx - 240, 1048, cx - 150, 1102], fill=255)
+    for k in range(4):
+        m.rounded_rectangle([cx - 200, 1050 + k * 13, cx - 110, 1062 + k * 13], 6, fill=255)
+    cu = capa(parts, SUETER)
+    cu.polygon([(cx - 250, 1040), (cx - 215, 1035), (cx - 205, 1115), (cx - 245, 1120)], fill=255)
     e = capa(parts, ESTRELLA_C)
-    for (x, y) in ((cx - 120, 1130), (cx + 20, 1210), (cx + 140, 1350), (cx - 40, 1450 - 200)):
+    for (x, y) in ((cx - 120, 1150), (cx + 20, 1230), (cx + 130, 1400)):
         estrella(e, x, y, 18, 255)
     img, u = rellenar(img, parts)
+    d = ImageDraw.Draw(img)
+    d.ellipse([cx - 205, 1022, cx - 171, 1050], fill=(205, 208, 222))  # un ojo muy abierto
+    d.ellipse([cx - 196, 1028, cx - 178, 1046], fill=(25, 16, 12))
+    d.ellipse([cx - 193, 1030, cx - 187, 1036], fill=(240, 240, 255))
+    for k in range(1, 4):
+        d.line([(cx - 200, 1050 + k * 13), (cx - 120, 1050 + k * 13)], fill=(70, 55, 54), width=2)
     img = iluminar(img, mapa_luz(0.55, [(vx, 700, 500, 700, 0.6)]))
     img = borde(img, u, None, (120, 150, 215), 6, 1.0, 3)
-    return img.filter(ImageFilter.GaussianBlur(0.8))
+    img = img.filter(ImageFilter.GaussianBlur(0.8))
+    # sombra alargada del intruso (entra desde abajo a la izquierda, se anima)
+    sm = Image.new("L", (700, 1500), 0)
+    sd = ImageDraw.Draw(sm)
+    sd.polygon([(0, 1500), (260, 1500), (620, 200), (560, 120), (500, 160), (430, 120), (380, 200)], fill=200)
+    sd.ellipse([470, 0, 600, 170], fill=200)
+    return img, dict(piso=piso, sombra=sm.filter(ImageFilter.GaussianBlur(14)))
 
 
 # ---------------- 4. Dentro del clóset: le tapa la boca ----------------
+CL_OJOS = ((550, 790), (650, 790))
+CL_LINEA = 1066
+
+
 def closet_abrazo():
     img = vgrad(W2, H2, (6, 6, 10), (3, 3, 5))
     d = ImageDraw.Draw(img)
@@ -612,52 +642,62 @@ def closet_abrazo():
         w = rr.randint(60, 110)
         d.polygon([(x - w, 380), (x + w, 380), (x + w + 20, 380 + rr.randint(380, 700)), (x - w - 20, 380 + rr.randint(380, 700))], fill=(10, 10, 15))
     parts = []
-    cx = 560
-    s = capa(parts, SUETER)
-    s.polygon([(cx - 120, 900), (cx + 120, 900), (cx + 330, 1000), (cx + 380, H2), (cx - 380, H2), (cx - 330, 1000)], fill=255)
+    cx = 580
+    s = capa(parts, SUETER)  # la mamá agachada detrás, abrazándola
+    s.polygon([(cx - 330, 720), (cx - 140, 690), (cx + 120, 760), (cx + 360, 900), (cx + 400, H2), (cx - 420, H2), (cx - 420, 900)], fill=255)
     h = capa(parts, PELO_M)
-    h.ellipse([cx - 95, 640, cx + 95, 880], fill=255)
-    mono(h, cx - 10, 600, 62)
+    h.ellipse([cx - 300, 470, cx - 110, 700], fill=255)
+    mono(h, cx - 260, 455, 60)
+    fm = capa(parts, (110, 90, 86))  # perfil de la mamá mirando a la puerta
+    fm.polygon([(cx - 150, 500), (cx - 105, 540), (cx - 92, 590), (cx - 70, 620), (cx - 95, 640), (cx - 100, 690), (cx - 150, 700)], fill=255)
     p = capa(parts, AMARILLO)
-    p.polygon([(cx - 210, 1240), (cx + 210, 1240), (cx + 260, H2), (cx - 260, H2)], fill=255)
+    p.polygon([(cx - 200, 940), (cx + 210, 940), (cx + 270, H2), (cx - 270, H2)], fill=255)
     r = capa(parts, RIZOS)
-    rizos(r, cx + 10, 1050, 150, seed=4)
-    c = capa(parts, PIEL)  # cara de Valeria
-    c.ellipse([cx - 105, 990, cx + 125, 1260], fill=255)
-    m = capa(parts, (130, 104, 98))  # mano de la mamá sobre la boca: palma a la izquierda, dedos hacia la derecha
-    m.ellipse([cx - 175, 1110, cx - 40, 1250], fill=255)
-    for k, L in enumerate((150, 175, 165, 130)):
-        m.rounded_rectangle([cx - 90, 1128 + k * 27, cx - 90 + L, 1152 + k * 27], 12, fill=255)
-    a = capa(parts, SUETER)  # antebrazo
-    a.polygon([(cx - 380, 1250), (cx - 140, 1150), (cx - 130, 1225), (cx - 360, 1360)], fill=255)
+    rizos(r, cx + 10, 750, 150, seed=4)
+    c = capa(parts, PIEL)
+    c.ellipse([cx - 105, 690, cx + 125, 960], fill=255)
     e = capa(parts, ESTRELLA_C)
-    for (x, y) in ((cx - 120, 1420), (cx + 90, 1520), (cx - 30, 1700), (cx + 170, 1800)):
+    for (x, y) in ((cx - 120, 1120), (cx + 90, 1220), (cx - 30, 1400), (cx + 170, 1500)):
         estrella(e, x, y, 24, 255)
     img, u = rellenar(img, parts)
+    # mano de la mamá (fría, oscura) sobre la boca con puño de suéter: capa aparte con su propio borde de luz
+    mp = []
+    cu = capa(mp, SUETER)
+    cu.rounded_rectangle([cx - 300, 820, cx - 160, 935], 30, fill=255)
+    m = capa(mp, (92, 74, 72))
+    m.ellipse([cx - 190, 820, cx - 60, 935], fill=255)
+    for k, L in enumerate((165, 190, 180, 140)):
+        m.rounded_rectangle([cx - 110, 832 + k * 24, cx - 110 + L, 853 + k * 24], 10, fill=255)
+    img, um = rellenar(img, mp)
     d = ImageDraw.Draw(img)
-    for ex in (cx - 30, cx + 70):  # ojos muy abiertos de Valeria
-        d.ellipse([ex - 30, 1070, ex + 30, 1110], fill=(190, 192, 205))
-        d.ellipse([ex - 4, 1074, ex + 26, 1106], fill=(30, 20, 15))
-        d.ellipse([ex + 8, 1078, ex + 16, 1086], fill=(240, 240, 255))
     for k in range(1, 4):
-        d.line([(cx - 60, 1128 + k * 27), (cx + 50, 1128 + k * 27)], fill=(85, 66, 62), width=3)
-    d.ellipse([cx + 52, 752, cx + 74, 768], fill=(200, 205, 225))  # ojo de la mamá mirando a la puerta
-    d.ellipse([cx + 62, 754, cx + 74, 766], fill=(20, 16, 16))
-    img = iluminar(img, mapa_luz(0.16, [(cx + 120, 1000, 120, 900, 1.0)]))
+        d.line([(cx - 100, 832 + k * 24), (cx + 40, 832 + k * 24)], fill=(55, 42, 41), width=3)
+    for ex, ey in CL_OJOS:  # ojos muy abiertos de Valeria
+        d.ellipse([ex - 30, ey - 20, ex + 30, ey + 20], fill=(190, 192, 205))
+        d.ellipse([ex - 4, ey - 16, ex + 26, ey + 16], fill=(30, 20, 15))
+        d.ellipse([ex + 8, ey - 12, ex + 16, ey - 4], fill=(240, 240, 255))
+    d.ellipse([cx - 100, 575, cx - 82, 589], fill=(200, 205, 225)); d.ellipse([cx - 92, 577, cx - 82, 587], fill=(20, 16, 16))
+    img = iluminar(img, mapa_luz(0.16, [(cx + 100, 800, 150, 900, 1.0)]))
     lay = Image.new("RGB", (W2, H2), 0)
-    ImageDraw.Draw(lay).rectangle([1060, 0, 1072, H2], fill=(120, 145, 200))
+    ImageDraw.Draw(lay).rectangle([CL_LINEA - 6, 0, CL_LINEA + 6, H2], fill=(120, 145, 200))
     img = glow(ImageChops.add(img, lay), lay, 30, 0.8)
-    return borde(img, u, (1, 0), (120, 150, 210), 6, 0.9, 3)
+    img = borde(img, u, (1, 0), (120, 150, 210), 6, 0.9, 3)
+    img = borde(img, um, (1, -0.3), (140, 165, 220), 5, 1.2, 2)
+    piel = img.getpixel((CL_OJOS[1][0], CL_OJOS[1][1] - 45))
+    return img, dict(piel=piel)
 
 
 # ---------------- 5. Cara iluminada por el celular (911 sin llamar) ----------------
+CEL = (640, 700, 980, 1350)
+
+
 def celular_cara():
     img = Image.new("RGB", (W2, H2), (2, 2, 4))
     parts = []
-    cx, cy = 430, 740
+    cx, cy = 400, 520
     s = capa(parts, SUETER)
-    s.polygon([(cx - 330, 1020), (cx + 60, 940), (cx + 200, 1060), (cx + 300, 1400), (cx + 280, H2), (cx - 400, H2)], fill=255)
-    s.polygon([(cx + 140, 1100), (cx + 420, 1130), (cx + 470, 1210), (cx + 180, 1260)], fill=255)  # brazo hacia el celular
+    s.polygon([(cx - 330, 800), (cx + 60, 720), (cx + 200, 840), (cx + 300, 1180), (cx + 280, H2), (cx - 400, H2)], fill=255)
+    s.polygon([(cx + 160, 900), (cx + 330, 1180), (cx + 380, 1300), (cx + 280, 1330), (cx + 150, 1080)], fill=255)  # brazo hacia el celular
     h = capa(parts, PELO_M)
     h.ellipse([cx - 160, cy - 160, cx + 110, cy + 150], fill=255)
     mono(h, cx - 130, cy - 150, 68, seed=6)
@@ -670,8 +710,7 @@ def celular_cara():
     d.polygon([(cx + 55, cy - 22), (cx + 90, cy - 30), (cx + 98, cy - 16), (cx + 70, cy - 8)], fill=(20, 18, 22))
     d.ellipse([cx + 84, cy - 24, cx + 92, cy - 16], fill=(240, 245, 255))
     d.line([(cx + 52, cy - 50), (cx + 100, cy - 58)], fill=(30, 24, 26), width=8)
-    # celular
-    px0, py0, px1, py1 = 640, 1130, 980, 1780
+    px0, py0, px1, py1 = CEL
     ph = Image.new("RGBA", (px1 - px0, py1 - py0), (0, 0, 0, 0))
     pd = ImageDraw.Draw(ph)
     pd.rounded_rectangle([0, 0, px1 - px0 - 1, py1 - py0 - 1], 40, fill=(10, 10, 12, 255))
@@ -681,16 +720,19 @@ def celular_cara():
         x, y = 75 + (i % 3) * 95, 230 + (i // 3) * 95
         pd.ellipse([x - 36, y - 36, x + 36, y + 36], fill=(170, 182, 200))
     pd.ellipse([(px1 - px0) // 2 - 50, 520, (px1 - px0) // 2 + 50, 620], fill=(40, 190, 80))
-    ph = ph.rotate(14, resample=Image.BICUBIC, expand=True)
-    img.paste(ph, (px0 - 40, py0 - 40), ph)
+    ph = ph.rotate(8, resample=Image.BICUBIC, expand=True)
+    img.paste(ph, (px0 - 30, py0 - 25), ph)
     d = ImageDraw.Draw(img)
-    d.ellipse([735, 1290, 845, 1420], fill=(120, 98, 94))  # pulgar quieto sobre "llamar"
-    d.polygon([(700, 1380), (845, 1370), (880, 1620), (660, 1660)], fill=(110, 90, 86))
-    img = iluminar(img, mapa_luz(0.1, [(800, 1300, 420, 520, 1.25)]))
+    d.polygon([(690, 1180), (900, 1150), (960, 1330), (700, 1380)], fill=(100, 82, 78))  # mano que sostiene
+    img = iluminar(img, mapa_luz(0.1, [(810, 1000, 420, 520, 1.25)]))
     lay = Image.new("RGB", (W2, H2), 0)
-    ImageDraw.Draw(lay).ellipse([620, 1080, 1000, 1700], fill=(40, 55, 80))
+    ImageDraw.Draw(lay).ellipse([620, 650, 1000, 1400], fill=(40, 55, 80))
     img = glow(img, lay, 120, 1.0)
-    return borde(img, u, (1, 1), (150, 175, 220), 7, 1.0, 3)
+    img = borde(img, u, (1, 1), (150, 175, 220), 7, 1.0, 3)
+    pulgar = Image.new("RGBA", (130, 200), (0, 0, 0, 0))   # el pulgar se dibuja aparte para que tiemble
+    pg = ImageDraw.Draw(pulgar)
+    pg.rounded_rectangle([20, 0, 110, 200], 45, fill=(150, 124, 118, 255), outline=(190, 205, 235, 255), width=3)
+    return img, dict(pulgar=pulgar, pos=(735, 1150))
 
 
 # ---------------- 6. Por la rendija: la escalera y la sombra del hombre ----------------
@@ -698,13 +740,16 @@ ESC_GAP = (380, 810)
 
 
 def _sombra_hombre(escala):
-    w, h = int(300 * escala), int(1000 * escala)
+    """Sombra proyectada en la pared: estirada hacia arriba e inclinada."""
+    s = escala
+    sh = 0.22
+    w, h = int((300 + 1000 * sh) * s) + 20, int(1000 * 1.3 * s) + 20
     m = Image.new("L", (w, h), 0)
     d = ImageDraw.Draw(m)
-    s = escala
-    d.ellipse([110 * s, 0, 200 * s, 120 * s], fill=255)
-    d.polygon([(60 * s, 150 * s), (250 * s, 150 * s), (280 * s, 560 * s), (230 * s, 600 * s), (210 * s, 980 * s), (150 * s, 1000 * s),
-               (130 * s, 640 * s), (90 * s, 1000 * s), (40 * s, 980 * s), (60 * s, 600 * s), (20 * s, 560 * s)], fill=255)
+    def P(x, y): return (10 + (x + (1000 - y) * sh) * s, 10 + y * 1.3 * s)
+    d.polygon([P(*q) for q in ((60, 150), (250, 150), (280, 560), (230, 600), (210, 980), (150, 1000), (130, 640), (90, 1000), (40, 980), (60, 600), (20, 560))], fill=255)
+    d.polygon([P(*q) for q in ((105, 0), (205, 0), (210, 130), (100, 130))], fill=255)
+    d.ellipse([P(100, 0)[0] - 10, P(100, 0)[1], P(215, 0)[0] + 10, P(215, 130)[1]], fill=255)
     return m.filter(ImageFilter.GaussianBlur(6 * s))
 
 
@@ -715,33 +760,33 @@ def rendija_escalera():
     ImageDraw.Draw(lay).polygon([(420, 380), (820, 300), (840, 1180), (440, 1240)], fill=(55, 72, 115))
     img = ImageChops.add(img, lay.filter(ImageFilter.GaussianBlur(25)))
     d = ImageDraw.Draw(img)
-    # escalones subiendo de abajo-izquierda a arriba-derecha
     for k in range(9):
         y = 1900 - k * 120; x = 300 + k * 70
         d.polygon([(0, y), (x, y), (x, y + 120), (0, y + 120)], fill=(8, 9, 14))
-        d.line([(0, y), (x, y)], fill=(60, 75, 115), width=4)
-    d.line([(300, 1900), (860, 940)], fill=(5, 5, 8), width=16)  # pasamanos
+        d.line([(0, y), (x, y)], fill=(85, 105, 160), width=6)
+        d.line([(x, y), (x, y + 120)], fill=(40, 50, 80), width=4)
+    d.line([(300, 1900), (860, 940)], fill=(5, 5, 8), width=16)
     sombras = []
-    for i in range(17):
+    for i in range(25):
         k = i / 4
-        sm = _sombra_hombre(0.45 + 0.1 * k)
-        sombras.append((sm, int(610 - 35 * k - sm.width / 2), int(1250 - sm.height)))
+        sm = _sombra_hombre(0.7 + 0.15 * k)
+        sombras.append((sm, int(560 + 15 * k - sm.width / 2), int(1260 - sm.height)))
     base = img.copy()
     d = ImageDraw.Draw(img)
     _paneles(d, 0, W2, gx0, gx1)
     img = _borde_rendija(img, gx0, gx1, 900, 700)
-    marco = img
-    return marco, dict(sombras=sombras, fondo=base, gap=(gx0, gx1))
+    return img, dict(sombras=sombras, fondo=base, gap=(gx0, gx1))
 
 
 # ---------------- 7. Primer plano de Valeria con lágrimas ----------------
 LAGRIMAS = ((500, 920), (700, 920))
+NC_C = (600, 900)
 
 
 def nina_cerca():
     img = vgrad(W2, H2, (5, 5, 9), (3, 3, 6))
     parts = []
-    cx, cy = 600, 900
+    cx, cy = NC_C
     r = capa(parts, RIZOS)
     rizos(r, cx, cy - 40, 300, seed=7, abajo=0.55)
     p = capa(parts, AMARILLO)
@@ -753,30 +798,297 @@ def nina_cerca():
     e = capa(parts, ESTRELLA_C)
     for (x, y) in ((cx - 240, 1500), (cx + 60, 1560), (cx + 280, 1470), (cx - 100, 1760), (cx + 220, 1800)):
         estrella(e, x, y, 30, 255)
-    b = capa(parts, SUETER)  # brazo de la mamá apretándola
-    b.rounded_rectangle([-80, 1610, cx + 330, 1800], 90, fill=255)
-    h2 = capa(parts, (120, 96, 90))
-    h2.ellipse([cx + 260, 1600, cx + 420, 1760], fill=255)
-    for k in range(4):
-        h2.rounded_rectangle([cx + 360, 1610 + k * 34, cx + 450, 1640 + k * 34], 14, fill=255)
     img, u = rellenar(img, parts)
     d = ImageDraw.Draw(img)
-    for ex, ey in LAGRIMAS:  # ojos llorosos mirando a la puerta (derecha)
+    for ex, ey in LAGRIMAS:  # blancos de los ojos (el iris se anima)
         pts = [(ex + 75 * math.cos(a), ey - 20 + 42 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40)]
         d.polygon(pts, fill=(205, 208, 222))
-        d.ellipse([ex + 5, ey - 58, ex + 75, ey + 18], fill=(70, 45, 28))
-        d.ellipse([ex + 24, ey - 40, ex + 56, ey], fill=(8, 6, 6))
-        d.ellipse([ex + 44, ey - 46, ex + 60, ey - 30], fill=(250, 250, 255))
         d.line(pts[20:40] + [pts[0]], fill=(30, 20, 18), width=8)
-        d.line([(ex - 70, ey + 26), (ex + 70, ey + 26)], fill=(170, 190, 225), width=5)  # borde húmedo
-        sg = 1 if ex < 600 else -1  # extremo interior más alto: cejas tristes
+        d.line([(ex - 70, ey + 26), (ex + 70, ey + 26)], fill=(170, 190, 225), width=5)
+        sg = 1 if ex < 600 else -1
         d.line([(ex - 65 * sg, ey - 108), (ex, ey - 122), (ex + 60 * sg, ey - 145)], fill=(60, 40, 28), width=14)
-    d.arc([cx - 70, cy + 140, cx + 70, cy + 210], 200, 340, fill=(90, 50, 50), width=8)
-    img = iluminar(img, mapa_luz(0.2, [(cx + 260, 950, 260, 1100, 1.0)]))
+    mapa = mapa_luz(0.2, [(cx + 260, 950, 260, 1100, 1.0)])
+    img = iluminar(img, mapa)
     lay = Image.new("RGB", (W2, H2), 0)
     ImageDraw.Draw(lay).rectangle([1110, 0, 1122, H2], fill=(120, 145, 200))
     img = glow(ImageChops.add(img, lay), lay, 30, 0.8)
-    return borde(img, u, (1, 0), (130, 160, 220), 7, 1.0, 3)
+    img = borde(img, u, (1, 0), (130, 160, 220), 7, 1.0, 3)
+    # manga de suéter gris de la mamá apretándola, con pliegues y borde de luz fuerte
+    bp = []
+    b = capa(bp, (58, 60, 68))
+    b.rounded_rectangle([-80, 1610, cx + 330, 1800], 90, fill=255)
+    hm = capa(bp, (112, 90, 84))
+    hm.ellipse([cx + 260, 1600, cx + 420, 1760], fill=255)
+    for k in range(4):
+        hm.rounded_rectangle([cx + 360, 1610 + k * 34, cx + 450, 1640 + k * 34], 14, fill=255)
+    img, ub = rellenar(img, bp)
+    d = ImageDraw.Draw(img)
+    for x in (120, 260, 420, 560):
+        d.arc([x - 60, 1640, x + 60, 1780], 250, 300, fill=(32, 33, 40), width=6)
+    d.rounded_rectangle([cx + 230, 1615, cx + 290, 1795], 20, fill=(48, 50, 58))   # puño
+    img = borde(img, ub, (1, -1), (150, 175, 230), 8, 1.5, 3)
+    fac = [float(mapa[ey - 20, ex]) for ex, ey in LAGRIMAS]
+    return img, dict(fac=fac, fac_boca=float(mapa[cy + 175, cx]))
+
+
+# ---------------- 9. Puerta abierta: policía en contraluz ----------------
+def policia():
+    img = vgrad(W2, H2, (14, 14, 22), (5, 5, 8))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 190, H2], fill=(3, 3, 5)); d.rectangle([1000, 0, W2, H2], fill=(3, 3, 5))
+    for x in (40, 120, 1050, 1130):
+        d.polygon([(x - 50, 0), (x + 50, 0), (x + 70, 700), (x - 70, 700)], fill=(6, 6, 9))
+    parts = []
+    cx = 600
+    b = capa(parts, (8, 9, 14))
+    b.polygon([(cx - 110, 880), (cx + 110, 880), (cx + 300, 960), (cx + 330, H2), (cx - 330, H2), (cx - 300, 960)], fill=255)
+    b.ellipse([cx - 85, 680, cx + 85, 880], fill=255)
+    b.ellipse([cx - 150, 640, cx + 150, 700], fill=255)
+    b.rectangle([cx - 92, 668, cx + 92, 726], fill=255)
+    b.chord([cx - 110, 700, cx + 110, 760], 0, 180, fill=255)
+    b.rounded_rectangle([cx - 270, 980, cx - 200, 1080], 12, fill=255)
+    b.line([(cx - 235, 980), (cx - 235, 900)], fill=255, width=8)
+    b.polygon([(cx + 230, 960), (cx + 300, 990), (810, 905), (790, 845)], fill=255)   # brazo a la altura del pecho
+    b.rounded_rectangle([770, 835, 840, 895], 14, fill=255)                             # linterna
+    img, u = rellenar(img, parts)
+    img = borde(img, u, None, (170, 170, 200), 6, 1.0, 3)
+    d = ImageDraw.Draw(img)
+    d.polygon([(cx - 150, 1010), (cx - 120, 990), (cx - 95, 1010), (cx - 105, 1050), (cx - 135, 1050)], fill=(150, 140, 90))
+    d.ellipse([cx - 14, 680, cx + 14, 708], fill=(150, 140, 90))
+    # puertas del clóset en primer plano (se abren con el flag `abrir`)
+    puerta = Image.new("RGB", (W2 // 2 + 20, H2), (9, 9, 13))
+    pd = ImageDraw.Draw(puerta)
+    for y in range(0, H2, 54):
+        pd.polygon([(0, y), (puerta.width, y), (puerta.width, y + 30), (0, y + 38)], fill=(4, 4, 7))
+        pd.line([(0, y + 38), (puerta.width, y + 30)], fill=(19, 21, 29), width=3)
+    return img, dict(puerta=puerta)
+
+
+# ---------------- 10. El padre con el cartel DESAPARECIDA ----------------
+# ---------------- 10. El padre con el cartel DESAPARECIDA ----------------
+def _foto_valeria(w, h):
+    im = Image.new("RGB", (w, h), (70, 78, 92))
+    parts = []
+    r = capa(parts, RIZOS)
+    rizos(r, w // 2, int(h * 0.42), int(w * 0.26), seed=11)
+    p = capa(parts, (225, 180, 40))
+    p.ellipse([w * 0.1, h * 0.72, w * 0.9, h * 1.3], fill=255)
+    f = capa(parts, (200, 160, 140))
+    f.ellipse([w * 0.31, h * 0.3, w * 0.69, h * 0.72], fill=255)
+    big = Image.new("RGB", (W2, H2), (70, 78, 92)); big.paste(im, (0, 0))
+    big, _ = rellenar(big, parts)
+    im = big.crop((0, 0, w, h))
+    d = ImageDraw.Draw(im)
+    estrella(d, w * 0.38, h * 0.88, w * 0.05, (255, 240, 150))
+    d.ellipse([w * 0.40, h * 0.46, w * 0.45, h * 0.51], fill=(30, 20, 15)); d.ellipse([w * 0.55, h * 0.46, w * 0.60, h * 0.51], fill=(30, 20, 15))
+    d.arc([w * 0.42, h * 0.52, w * 0.58, h * 0.64], 20, 160, fill=(120, 50, 50), width=4)
+    return im
+
+
+
+def padre_cartel():
+    img = vgrad(W2, H2, (12, 12, 20), (5, 5, 8))
+    parts = []
+    cx = 690
+    j = capa(parts, CHAQUETA)
+    j.polygon([(cx - 120, 860), (cx + 120, 860), (cx + 330, 950), (cx + 380, H2), (cx - 380, H2), (cx - 330, 950)], fill=255)
+    c = capa(parts, (120, 96, 88))
+    c.ellipse([cx - 92, 620, cx + 92, 870], fill=255)
+    h = capa(parts, (14, 12, 12))
+    h.chord([cx - 96, 600, cx + 96, 760], 180, 360, fill=255)
+    for k in range(7):
+        h.polygon([(cx - 90 + k * 28, 640), (cx - 70 + k * 28, 588 + (k % 2) * 14), (cx - 52 + k * 28, 640)], fill=255)
+    bb = capa(parts, (70, 56, 50))  # barba de días, clara (no pasamontañas)
+    bb.chord([cx - 92, 700, cx + 92, 875], 15, 165, fill=255)
+    po = capa(parts, (6, 6, 9))
+    po.ellipse([-260, 820, 330, 2300], fill=255)
+    img, u = rellenar(img, parts)
+    d = ImageDraw.Draw(img)
+    rr = random.Random(31)
+    for _ in range(260):  # punteado de la barba
+        a = rr.uniform(0.3, math.pi - 0.3); rad = rr.uniform(0.55, 1.0)
+        x, y = cx + 88 * rad * math.cos(a), 787 + 85 * rad * math.sin(a)
+        d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(46, 36, 33))
+    d.rectangle([cx - 34, 812, cx + 34, 832], fill=(105, 84, 78))  # piel alrededor de la boca
+    for ex in (cx - 40, cx + 40):
+        d.ellipse([ex - 22, 728, ex + 22, 752], fill=(25, 18, 18))
+        d.ellipse([ex - 4, 734, ex + 6, 744], fill=(220, 225, 240))
+        d.arc([ex - 28, 746, ex + 28, 780], 15, 165, fill=(70, 48, 56), width=8)  # ojeras marcadas
+    d.line([(cx - 64, 712), (cx - 16, 700)], fill=(30, 22, 20), width=7); d.line([(cx + 16, 700), (cx + 64, 712)], fill=(30, 22, 20), width=7)
+    d.line([(cx - 36, 758), (cx - 40, 800)], fill=(170, 195, 230), width=3)
+    d.arc([cx - 30, 812, cx + 30, 842], 200, 340, fill=(40, 26, 26), width=6)
+    d.polygon([(cx - 60, 860), (cx, 930), (cx + 60, 860), (cx, 880)], fill=(4, 4, 6))
+    pw, phh = 520, 660
+    cart = Image.new("RGB", (pw, phh), (205, 200, 188))
+    cd = ImageDraw.Draw(cart)
+    cd.text((pw // 2, 70), "DESAPARECIDA", font=font("DejaVuSans-Bold.ttf", 56), fill=(185, 20, 20), anchor="mm")
+    cd.text((pw // 2, 135), "VALERIA · 6 AÑOS", font=font("DejaVuSans-Bold.ttf", 36), fill=(30, 30, 30), anchor="mm")
+    cart.paste(_foto_valeria(240, 265), (140, 175))
+    for k in range(4):
+        cd.rectangle([60, 475 + k * 34, pw - 60 - k * 50, 492 + k * 34], fill=(120, 118, 112))
+    rr = random.Random(12)
+    for _ in range(9):
+        x0, y0 = rr.randint(0, pw), rr.randint(0, phh)
+        x1, y1 = rr.randint(0, pw), rr.randint(0, phh)
+        cd.line([(x0, y0), (x1, y1)], fill=(160, 155, 145), width=3)
+        cd.line([(x0 + 3, y0 + 3), (x1 + 3, y1 + 3)], fill=(230, 226, 215), width=2)
+    cart = cart.convert("RGBA").rotate(-5, resample=Image.BICUBIC, expand=True)
+    img.paste(cart, (cx - 320, 920), cart)
+    d = ImageDraw.Draw(img)
+    for (x, y) in ((cx - 330, 1250), (cx + 200, 1230)):
+        d.rounded_rectangle([x, y, x + 80, y + 120], 30, fill=(105, 84, 78))
+    img = iluminar(img, mapa_luz(0.22, [(cx - 60, 1220, 420, 420, 0.95), (cx, 760, 220, 200, 0.55)]))
+    return borde(img, u, (-1, -0.3), (140, 150, 190), 6, 0.9, 3)
+
+
+# ---------------- 11. La mujer esposada; Valeria mira atrás desde los brazos del padre ----------------
+ESP_FX = 870
+ESP_OJOS = ((ESP_FX - 212, 871), (ESP_FX - 162, 871))
+ESP_M = (470, 1.35, 2050)
+
+
+def _esp_T(x, y):
+    mx, kz, yb = ESP_M
+    return (mx + (x - mx) * kz, yb + (y - yb) * kz)
+
+
+def esposada():
+    img = vgrad(W2, H2, (8, 8, 14), (4, 4, 7))
+    lay = Image.new("RGB", (W2, H2), 0)
+    ImageDraw.Draw(lay).rectangle([660, 420, 1060, 1700], fill=(95, 100, 125))
+    img = glow(ImageChops.add(img, lay), lay, 90, 0.7)
+    d = ImageDraw.Draw(img)
+    d.rectangle([640, 400, 680, 1720], fill=(4, 4, 6)); d.rectangle([1040, 400, 1080, 1720], fill=(4, 4, 6))
+    d.rectangle([0, 1700, W2, H2], fill=(6, 6, 9))
+    parts = []
+    fx = ESP_FX
+    j = capa(parts, CHAQUETA)
+    j.polygon([(fx - 100, 760), (fx + 100, 760), (fx + 230, 840), (fx + 250, 1720), (fx - 250, 1720), (fx - 230, 840)], fill=255)
+    j.ellipse([fx - 85, 560, fx + 85, 770], fill=255)
+    bb = capa(parts, (20, 16, 15))
+    bb.chord([fx - 85, 600, fx + 85, 780], 10, 170, fill=255)
+    pj = capa(parts, AMARILLO)  # Valeria: cuerpo, brazo al cuello del padre, piernas colgando
+    pj.polygon([(fx - 240, 950), (fx - 60, 930), (fx + 10, 1180), (fx - 40, 1290), (fx - 210, 1260)], fill=255)
+    pj.polygon([(fx - 120, 950), (fx - 90, 905), (fx - 10, 850), (fx + 15, 885), (fx - 60, 985)], fill=255)  # brazo que rodea el cuello
+    pj.polygon([(fx - 200, 1250), (fx - 140, 1250), (fx - 150, 1430), (fx - 200, 1430)], fill=255)
+    pj.polygon([(fx - 120, 1260), (fx - 60, 1260), (fx - 70, 1410), (fx - 120, 1410)], fill=255)
+    pe = capa(parts, PIEL)
+    pe.ellipse([fx - 215, 1420, fx - 140, 1460], fill=255); pe.ellipse([fx - 135, 1400, fx - 60, 1440], fill=255)
+    ab = capa(parts, CHAQUETA)  # brazo del padre cruzado debajo de ella
+    ab.rounded_rectangle([fx - 260, 1200, fx + 90, 1290], 40, fill=255)
+    r = capa(parts, RIZOS)
+    rizos(r, fx - 160, 850, 95, seed=13)
+    c = capa(parts, PIEL)
+    c.ellipse([fx - 250, 810, fx - 110, 960], fill=255)
+    e = capa(parts, ESTRELLA_C)
+    for (x, y) in ((fx - 160, 1030), (fx - 60, 1130), (fx - 140, 1210)):
+        estrella(e, x, y, 20, 255)
+    mx, kz, yb = ESP_M
+    T = _esp_T
+    def P(pts): return [T(x, y) for x, y in pts]
+    pl = capa(parts, (10, 10, 14))
+    pl.polygon(P([(mx - 120, 1820), (mx + 60, 1800), (mx + 250, 1900), (mx + 250, 1990), (mx + 40, 1990), (mx - 150, 1990)]), fill=255)
+    pl.polygon(P([(mx - 150, 1960), (mx + 250, 1950), (mx + 260, 2010), (mx - 230, 2010)]), fill=255)
+    m = capa(parts, SUETER)
+    m.polygon(P([(mx - 70, 1450), (mx + 70, 1440), (mx + 120, 1520), (mx + 110, 1700), (mx + 70, 1850), (mx - 150, 1860), (mx - 160, 1600), (mx - 120, 1500)]), fill=255)
+    m.polygon(P([(mx - 120, 1520), (mx - 60, 1530), (mx - 150, 1760), (mx - 215, 1760)]), fill=255)
+    hm = capa(parts, PELO_M)
+    x0, y0 = T(mx - 60, 1300); x1, y1 = T(mx + 90, 1460)
+    hm.ellipse([x0, y0, x1, y1], fill=255)
+    bx, by = T(mx - 55, 1300)
+    mono(hm, bx, by, 48 * kz, seed=14)
+    fm = capa(parts, (90, 74, 72))
+    fm.polygon(P([(mx + 50, 1320), (mx + 95, 1370), (mx + 112, 1410), (mx + 96, 1420), (mx + 100, 1440), (mx + 80, 1462), (mx + 40, 1460)]), fill=255)
+    img, u = rellenar(img, parts)
+    d = ImageDraw.Draw(img)
+    for ex, ey in ESP_OJOS:
+        d.ellipse([ex - 14, ey - 12, ex + 14, ey + 12], fill=(200, 205, 220))
+    d.arc([fx - 205, 910, fx - 155, 938], 200, 340, fill=(90, 50, 50), width=4)
+    img = iluminar(img, mapa_luz(0.55, [(fx - 180, 890, 170, 150, 0.8)]))
+    img = borde(img, u, None, (150, 155, 185), 6, 1.0, 3)
+    d = ImageDraw.Draw(img)
+    esposas = [T(mx - 190, 1745), T(mx - 175, 1795)]
+    for (x, y) in esposas:
+        d.ellipse([x - 44, y - 30, x + 44, y + 30], outline=(185, 195, 215), width=10)
+    d.line([T(mx - 188, 1760), T(mx - 178, 1778)], fill=(185, 195, 215), width=8)
+    return img, dict(esposas=esposas)
+
+
+# ---------------- 12. Recuerdo: el parque y el helado (8 meses antes) ----------------
+def recuerdo_parque():
+    img = vgrad(W2, H2, (150, 158, 170), (105, 108, 112))
+    lay = Image.new("RGB", (W2, H2), 0)
+    ImageDraw.Draw(lay).ellipse([820, 220, 1060, 460], fill=(70, 50, 25))  # sol tibio (único foco)
+    img = glow(ImageChops.add(img, lay), lay, 160, 1.0)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 1000, W2, H2], fill=(92, 98, 92))
+    for x in range(-40, W2, 70):  # pasto
+        d.line([(x, 1000), (x + 20, 980)], fill=(84, 90, 84), width=4)
+    c = (52, 56, 64)  # columpio en silueta al fondo
+    d.line([(120, 980), (230, 420)], fill=c, width=16); d.line([(340, 980), (230, 420)], fill=c, width=16)
+    d.line([(230, 420), (560, 420)], fill=c, width=14)
+    d.line([(460, 980), (560, 420)], fill=c, width=16)
+    d.line([(330, 425), (330, 760)], fill=c, width=4); d.line([(420, 425), (420, 760)], fill=c, width=4)
+    d.rectangle([315, 760, 435, 778], fill=c)
+    parts = []
+    cx = 600  # Valeria de espaldas
+    v = capa(parts, (170, 145, 72))
+    v.polygon([(cx - 95, 640), (cx + 95, 640), (cx + 150, 980), (cx - 150, 980)], fill=255)
+    pi = capa(parts, (150, 125, 110))
+    pi.rectangle([cx - 60, 975, cx - 25, 1060], fill=255); pi.rectangle([cx + 25, 975, cx + 60, 1060], fill=255)
+    pi.polygon([(cx + 85, 660), (cx + 115, 650), (cx + 175, 580), (cx + 150, 565)], fill=255)  # brazo con el helado
+    r = capa(parts, (82, 60, 44))
+    rizos(r, cx, 580, 78, seed=21, abajo=0.9)
+    img, u = rellenar(img, parts)
+    d = ImageDraw.Draw(img)
+    for x, y in ((cx - 60, 760), (cx + 40, 850), (cx - 20, 930)):
+        estrella(d, x, y, 14, (210, 190, 120))
+    d.polygon([(cx + 150, 560), (cx + 190, 560), (cx + 170, 610)], fill=(170, 130, 80))  # cono
+    d.ellipse([cx + 140, 505, cx + 200, 565], fill=(225, 190, 195))  # bola de helado
+    img = borde(img, u, (1, -1), (230, 205, 160), 5, 0.8, 3)
+    mano = Image.new("RGBA", (520, 120), (0, 0, 0, 0))  # mano de mujer con manga de suéter gris (entra por la izquierda)
+    md = ImageDraw.Draw(mano)
+    md.rounded_rectangle([0, 20, 380, 110], 40, fill=(95, 97, 105, 255))
+    md.ellipse([350, 10, 470, 110], fill=(165, 140, 128, 255))
+    for k in range(4):
+        md.rounded_rectangle([430, 14 + k * 22, 515, 32 + k * 22], 9, fill=(165, 140, 128, 255))
+    return img, dict(mano=mano, hombro=(cx - 60, 700), gota=(cx + 170, 565))
+
+
+# ---------------- 13. Valeria tranquila, sobre el hombro del padre ----------------
+CALMA_OJOS = ((520, 860), (680, 860))
+
+
+def nina_calma():
+    img = vgrad(W2, H2, (10, 10, 16), (4, 4, 7))
+    parts = []
+    cx, cy = 600, 880
+    j = capa(parts, CHAQUETA)  # hombro del padre en primer plano
+    j.ellipse([-200, 1150, 1400, 2600], fill=255)
+    r = capa(parts, RIZOS)
+    rizos(r, cx, cy - 40, 250, seed=7, abajo=0.5)
+    p = capa(parts, AMARILLO)
+    p.ellipse([cx - 300, 1120, cx + 300, 1400], fill=255)
+    f = capa(parts, PIEL)
+    f.ellipse([cx - 185, cy - 190, cx + 185, cy + 210], fill=255)
+    f.rectangle([cx - 70, cy + 150, cx + 70, cy + 280], fill=255)
+    e = capa(parts, ESTRELLA_C)
+    estrella(e, cx - 150, 1230, 24, 255); estrella(e, cx + 140, 1260, 24, 255)
+    img, u = rellenar(img, parts)
+    d = ImageDraw.Draw(img)
+    for ex, ey in CALMA_OJOS:  # mirada a cámara, serena (sin lágrimas)
+        pts = [(ex + 58 * math.cos(a), ey + 26 * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40)]
+        d.polygon(pts, fill=(205, 208, 222))
+        d.ellipse([ex - 24, ey - 24, ex + 24, ey + 24], fill=(70, 45, 28))
+        d.ellipse([ex - 11, ey - 11, ex + 11, ey + 11], fill=(8, 6, 6))
+        d.ellipse([ex - 18, ey - 18, ex - 8, ey - 8], fill=(250, 250, 255))
+        d.line([(ex - 60, ey - 6), (ex - 30, ey - 24), (ex + 30, ey - 24), (ex + 60, ey - 6)], fill=(30, 20, 18), width=9)  # párpado relajado
+        d.line([(ex - 50, ey - 75), (ex + 50, ey - 78)], fill=(60, 40, 28), width=12)  # cejas rectas, tranquilas
+    d.line([(cx - 55, cy + 125), (cx + 20, cy + 128), (cx + 60, cy + 116)], fill=(110, 55, 55), width=7)  # media sonrisa apenas
+    img = iluminar(img, mapa_luz(0.42, [(cx, cy, 300, 320, 0.7)]))
+    img = borde(img, u, None, (150, 150, 190), 6, 1.0, 3)
+    piel = img.getpixel((cx, cy - 120))
+    return img, dict(piel=piel)
 
 
 # ---------------- 8. Macro de la perilla con línea de luz ----------------
@@ -805,177 +1117,60 @@ def perilla():
     return img, dict(perilla=k, centro=(cx, cy))
 
 
-# ---------------- 9. Puerta abierta: policía en contraluz ----------------
-def policia():
-    img = vgrad(W2, H2, (14, 14, 22), (5, 5, 8))
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, 190, H2], fill=(3, 3, 5)); d.rectangle([1000, 0, W2, H2], fill=(3, 3, 5))
-    for x in (40, 120, 1050, 1130):
-        d.polygon([(x - 50, 0), (x + 50, 0), (x + 70, 700), (x - 70, 700)], fill=(6, 6, 9))
-    parts = []
-    cx = 600
-    b = capa(parts, (8, 9, 14))
-    b.polygon([(cx - 110, 880), (cx + 110, 880), (cx + 300, 960), (cx + 330, H2), (cx - 330, H2), (cx - 300, 960)], fill=255)
-    b.ellipse([cx - 85, 680, cx + 85, 880], fill=255)
-    b.ellipse([cx - 150, 640, cx + 150, 700], fill=255)                     # plato de la gorra
-    b.rectangle([cx - 92, 668, cx + 92, 726], fill=255)                     # banda
-    b.chord([cx - 110, 700, cx + 110, 760], 0, 180, fill=255)               # visera
-    b.rounded_rectangle([cx - 270, 980, cx - 200, 1080], 12, fill=255)  # radio al hombro
-    b.line([(cx - 235, 980), (cx - 235, 900)], fill=255, width=8)
-    b.polygon([(cx + 250, 1000), (cx + 330, 1020), (cx + 210, 1180), (cx + 120, 1140)], fill=255)  # brazo con linterna
-    img, u = rellenar(img, parts)
-    img = borde(img, u, None, (170, 170, 200), 6, 1.0, 3)
-    d = ImageDraw.Draw(img)
-    d.polygon([(cx - 150, 1010), (cx - 120, 990), (cx - 95, 1010), (cx - 105, 1050), (cx - 135, 1050)], fill=(150, 140, 90))  # placa
-    d.ellipse([cx - 14, 680, cx + 14, 708], fill=(150, 140, 90))  # escudo de la gorra
-    return img
-
-
-# ---------------- 10. El padre con el cartel DESAPARECIDA ----------------
-def _foto_valeria(w, h):
-    im = Image.new("RGB", (w, h), (70, 78, 92))
-    parts = []
-    r = capa(parts, RIZOS)
-    rizos(r, w // 2, int(h * 0.42), int(w * 0.26), seed=11)
-    p = capa(parts, (225, 180, 40))
-    p.ellipse([w * 0.1, h * 0.72, w * 0.9, h * 1.3], fill=255)
-    f = capa(parts, (200, 160, 140))
-    f.ellipse([w * 0.31, h * 0.3, w * 0.69, h * 0.72], fill=255)
-    big = Image.new("RGB", (W2, H2), (70, 78, 92)); big.paste(im, (0, 0))
-    big, _ = rellenar(big, parts)
-    im = big.crop((0, 0, w, h))
-    d = ImageDraw.Draw(im)
-    estrella(d, w * 0.38, h * 0.88, w * 0.05, (255, 240, 150))
-    d.ellipse([w * 0.40, h * 0.46, w * 0.45, h * 0.51], fill=(30, 20, 15)); d.ellipse([w * 0.55, h * 0.46, w * 0.60, h * 0.51], fill=(30, 20, 15))
-    d.arc([w * 0.42, h * 0.52, w * 0.58, h * 0.64], 20, 160, fill=(120, 50, 50), width=4)
-    return im
-
-
-def padre_cartel():
-    img = vgrad(W2, H2, (12, 12, 20), (5, 5, 8))
-    parts = []
-    cx = 690
-    j = capa(parts, CHAQUETA)
-    j.polygon([(cx - 120, 860), (cx + 120, 860), (cx + 330, 950), (cx + 380, H2), (cx - 380, H2), (cx - 330, 950)], fill=255)
-    c = capa(parts, (120, 96, 88))
-    c.ellipse([cx - 92, 620, cx + 92, 870], fill=255)
-    h = capa(parts, (14, 12, 12))  # pelo corto, despeinado
-    h.chord([cx - 96, 600, cx + 96, 760], 180, 360, fill=255)
-    for k in range(7):
-        h.polygon([(cx - 90 + k * 28, 640), (cx - 70 + k * 28, 588 + (k % 2) * 14), (cx - 52 + k * 28, 640)], fill=255)
-    bb = capa(parts, (64, 50, 46))  # barba de días
-    bb.chord([cx - 92, 680, cx + 92, 875], 15, 165, fill=255)
-    po = capa(parts, (6, 6, 9))  # hombro del policía en primer plano
-    po.ellipse([-260, 820, 330, 2300], fill=255)
-    img, u = rellenar(img, parts)
-    d = ImageDraw.Draw(img)
-    for ex in (cx - 40, cx + 40):
-        d.ellipse([ex - 22, 728, ex + 22, 752], fill=(25, 18, 18))
-        d.ellipse([ex - 4, 734, ex + 6, 744], fill=(220, 225, 240))
-        d.arc([ex - 26, 748, ex + 26, 772], 10, 170, fill=(60, 45, 45), width=5)  # ojeras
-    d.line([(cx - 64, 712), (cx - 16, 700)], fill=(30, 22, 20), width=7); d.line([(cx + 16, 700), (cx + 64, 712)], fill=(30, 22, 20), width=7)  # cejas de pena
-    d.line([(cx - 36, 758), (cx - 40, 800)], fill=(170, 195, 230), width=3)  # lágrima
-    d.arc([cx - 30, 818, cx + 30, 848], 200, 340, fill=(40, 26, 26), width=6)  # boca quebrada
-    d.polygon([(cx - 60, 860), (cx, 930), (cx + 60, 860), (cx, 880)], fill=(4, 4, 6))  # cuello de la chaqueta
-    # cartel arrugado
-    pw, phh = 520, 660
-    cart = Image.new("RGB", (pw, phh), (205, 200, 188))
-    cd = ImageDraw.Draw(cart)
-    cd.text((pw // 2, 70), "DESAPARECIDA", font=font("DejaVuSans-Bold.ttf", 56), fill=(185, 20, 20), anchor="mm")
-    cart.paste(_foto_valeria(300, 330), (110, 130))
-    cd.text((pw // 2, 500), "VALERIA · 6 AÑOS", font=font("DejaVuSans-Bold.ttf", 34), fill=(30, 30, 30), anchor="mm")
-    for k in range(3):
-        cd.rectangle([60, 545 + k * 28, pw - 60 - k * 60, 560 + k * 28], fill=(120, 118, 112))
-    rr = random.Random(12)
-    for _ in range(9):
-        x0, y0 = rr.randint(0, pw), rr.randint(0, phh)
-        x1, y1 = rr.randint(0, pw), rr.randint(0, phh)
-        cd.line([(x0, y0), (x1, y1)], fill=(160, 155, 145), width=3)
-        cd.line([(x0 + 3, y0 + 3), (x1 + 3, y1 + 3)], fill=(230, 226, 215), width=2)
-    cart = cart.convert("RGBA").rotate(-5, resample=Image.BICUBIC, expand=True)
-    img.paste(cart, (cx - 320, 920), cart)
-    d = ImageDraw.Draw(img)
-    for (x, y) in ((cx - 330, 1250), (cx + 200, 1230)):  # manos
-        d.rounded_rectangle([x, y, x + 80, y + 120], 30, fill=(105, 84, 78))
-    img = iluminar(img, mapa_luz(0.22, [(cx - 60, 1220, 420, 420, 0.95), (cx, 760, 220, 200, 0.5)]))
-    return borde(img, u, (-1, -0.3), (140, 150, 190), 6, 0.9, 3)
-
-
-# ---------------- 11. La mujer esposada; Valeria mira atrás desde los brazos del padre ----------------
-def esposada():
-    img = vgrad(W2, H2, (8, 8, 14), (4, 4, 7))
-    d = ImageDraw.Draw(img)
-    lay = Image.new("RGB", (W2, H2), 0)
-    ImageDraw.Draw(lay).rectangle([660, 420, 1060, 1700], fill=(95, 100, 125))  # puerta con luz detrás
-    img = glow(ImageChops.add(img, lay), lay, 90, 0.7)
-    d = ImageDraw.Draw(img)
-    d.rectangle([640, 400, 680, 1720], fill=(4, 4, 6)); d.rectangle([1040, 400, 1080, 1720], fill=(4, 4, 6))
-    d.rectangle([0, 1700, W2, H2], fill=(6, 6, 9))
-    parts = []
-    fx = 870
-    j = capa(parts, CHAQUETA)  # padre
-    j.polygon([(fx - 100, 760), (fx + 100, 760), (fx + 230, 840), (fx + 250, 1720), (fx - 250, 1720), (fx - 230, 840)], fill=255)
-    j.ellipse([fx - 85, 560, fx + 85, 770], fill=255)
-    bb = capa(parts, (20, 16, 15))
-    bb.chord([fx - 85, 600, fx + 85, 780], 10, 170, fill=255)
-    pj = capa(parts, AMARILLO)  # Valeria en brazos (hombro izquierdo del padre)
-    pj.polygon([(fx - 230, 880), (fx - 40, 860), (fx + 40, 1150), (fx - 10, 1300), (fx - 200, 1250)], fill=255)
-    r = capa(parts, RIZOS)
-    rizos(r, fx - 160, 780, 95, seed=13)
-    c = capa(parts, PIEL)
-    c.ellipse([fx - 250, 740, fx - 110, 890], fill=255)
-    e = capa(parts, ESTRELLA_C)
-    for (x, y) in ((fx - 160, 960), (fx - 60, 1080), (fx - 130, 1180)):
-        estrella(e, x, y, 20, 255)
-    mx, kz, yb = 360, 1.45, 2050  # mujer de rodillas en primer plano (más grande), de perfil, manos atrás
-    def T(x, y): return (mx + (x - mx) * kz, yb + (y - yb) * kz)
-    def P(pts): return [T(x, y) for x, y in pts]
-    pl = capa(parts, (10, 10, 14))
-    pl.polygon(P([(mx - 120, 1820), (mx + 60, 1800), (mx + 250, 1900), (mx + 250, 1990), (mx + 40, 1990), (mx - 150, 1990)]), fill=255)
-    pl.polygon(P([(mx - 150, 1960), (mx + 250, 1950), (mx + 260, 2010), (mx - 230, 2010)]), fill=255)
-    m = capa(parts, SUETER)
-    m.polygon(P([(mx - 70, 1450), (mx + 70, 1440), (mx + 120, 1520), (mx + 110, 1700), (mx + 70, 1850), (mx - 150, 1860), (mx - 160, 1600), (mx - 120, 1500)]), fill=255)
-    m.polygon(P([(mx - 120, 1520), (mx - 60, 1530), (mx - 150, 1760), (mx - 215, 1760)]), fill=255)  # brazo hacia atrás
-    hm = capa(parts, PELO_M)
-    x0, y0 = T(mx - 60, 1300); x1, y1 = T(mx + 90, 1460)
-    hm.ellipse([x0, y0, x1, y1], fill=255)
-    bx, by = T(mx - 55, 1300)
-    mono(hm, bx, by, 48 * kz, seed=14)
-    fm = capa(parts, (90, 74, 72))
-    fm.polygon(P([(mx + 50, 1320), (mx + 95, 1370), (mx + 112, 1410), (mx + 96, 1420), (mx + 100, 1440), (mx + 80, 1462), (mx + 40, 1460)]), fill=255)
-    img, u = rellenar(img, parts)
-    d = ImageDraw.Draw(img)
-    d.ellipse([fx - 225, 790, fx - 199, 812], fill=(200, 205, 220)); d.ellipse([fx - 222, 794, fx - 208, 808], fill=(25, 18, 14))
-    d.ellipse([fx - 175, 790, fx - 149, 812], fill=(200, 205, 220)); d.ellipse([fx - 172, 794, fx - 158, 808], fill=(25, 18, 14))
-    d.arc([fx - 205, 840, fx - 155, 868], 200, 340, fill=(90, 50, 50), width=4)
-    img = iluminar(img, mapa_luz(0.55, [(fx - 180, 820, 170, 150, 0.8)]))
-    img = borde(img, u, None, (150, 155, 185), 6, 1.0, 3)
-    d = ImageDraw.Draw(img)
-    for (x, y) in (T(mx - 190, 1745), T(mx - 175, 1795)):  # esposas
-        d.ellipse([x - 36, y - 25, x + 36, y + 25], outline=(185, 195, 215), width=9)
-    d.line([T(mx - 188, 1760), T(mx - 178, 1778)], fill=(185, 195, 215), width=7)
-    return img
-
 
 # =====================================================================
 #  Animación dentro de la escena (se llama en cada cuadro, sobre el lienzo grande)
-#  info: dict(ts, p, tt, flags, pasos=[tiempos de pasos dentro del segmento])
+#  info: dict(ts, p, tt, flags, pasos=[tiempos de pasos], sombra=N, habla=(inicio, duración de la voz))
 # =====================================================================
+_MANO_GUANTE = None
+
+
+def _mano_guante():
+    """Mano enguantada en silueta con borde azul (entra por el hueco del vidrio)."""
+    global _MANO_GUANTE
+    if _MANO_GUANTE is None:
+        m = Image.new("L", (300, 300), 0)
+        d = ImageDraw.Draw(m)
+        d.polygon([(0, 0), (70, 0), (190, 150), (150, 190)], fill=255)  # antebrazo
+        d.ellipse([140, 130, 240, 230], fill=255)                       # palma
+        for k, (dx, dy) in enumerate(((60, 20), (70, 45), (62, 70), (45, 88))):
+            d.line([(200, 160 + k * 14), (200 + dx, 160 + k * 14 + dy)], fill=255, width=24)
+        rim = ImageChops.subtract(m.filter(ImageFilter.MaxFilter(7)), m)
+        out = Image.new("RGBA", (300, 300), (0, 0, 0, 0))
+        out.paste((110, 140, 210, 255), (0, 0), rim)
+        out.paste((5, 5, 9, 255), (0, 0), m)
+        _MANO_GUANTE = out.resize((210, 210), Image.LANCZOS)
+    return _MANO_GUANTE
+
+
+def _ease(x):
+    x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
+
+
 def animar(nombre, base, extra, info):
     ts, p, tt, flags = info["ts"], info["p"], info["tt"], info["flags"]
+    h0, hd = info.get("habla", (0.0, 1.0))
     if nombre == "rendija_ojos":
         im = base.copy(); d = ImageDraw.Draw(im)
-        dx = 22 * math.tanh(4 * math.sin(tt * 2.3))  # la mirada salta de un lado a otro
+        dx = 20 * math.tanh(4 * math.sin(tt * 2.3))   # la mirada salta de un lado a otro (pánico: blanco arriba y abajo)
+        parpado = (tt % 3.0) < 0.14
         for ex, ey in OJOS:
-            d.ellipse([ex + dx - 27, ey - 25, ex + dx + 27, ey + 29], fill=(28, 22, 20))
-            d.ellipse([ex + dx - 12, ey - 10, ex + dx + 12, ey + 14], fill=(3, 3, 4))
-            d.ellipse([ex + dx - 12, ey - 14, ex + dx - 2, ey - 4], fill=(235, 240, 255))
+            if parpado:
+                pts = [(ex + 64 * math.cos(a), ey + (32 if math.sin(a) > 0 else 42) * math.sin(a)) for a in np.linspace(0, 2 * math.pi, 40)]
+                d.polygon(pts, fill=(130, 108, 102)); d.line([(ex - 62, ey + 4), (ex + 62, ey + 4)], fill=(20, 14, 16), width=6)
+                continue
+            d.ellipse([ex + dx - 20, ey - 20, ex + dx + 20, ey + 20], fill=(28, 22, 20))
+            d.ellipse([ex + dx - 9, ey - 9, ex + dx + 9, ey + 9], fill=(3, 3, 4))
+            d.ellipse([ex + dx - 10, ey - 12, ex + dx - 2, ey - 4], fill=(235, 240, 255))
+        k = 1 + 0.08 * math.sin(tt * 13.7) * math.sin(tt * 5.1)   # la luz de la rendija tiembla ±8 %
+        a = np.asarray(im.crop((420, 0, 770, H2)), np.float32) * k
+        im.paste(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)), (420, 0))
         return im
     if nombre == "cocina" and extra:
         im = base.copy(); d = ImageDraw.Draw(im)
         hx, hy = extra["hueco"]
         rr = random.Random(21)
-        if "vidrio" in flags:  # vidrios cayendo del hueco
+        if "vidrio" in flags:
             for i in range(30):
                 t0 = rr.uniform(0, 0.25); vx = rr.uniform(-260, 260); s = rr.uniform(6, 18)
                 x0, y0 = hx + rr.uniform(-80, 80), hy + rr.uniform(-60, 60)
@@ -984,54 +1179,146 @@ def animar(nombre, base, extra, info):
                 y = min(1070, y0 + 2600 * t * t); x = x0 + vx * min(t, math.sqrt(max(0, (1070 - y0) / 2600)))
                 a = t * rr.uniform(8, 20)
                 d.polygon([(x + s * math.cos(a + k * 2.1), y + s * math.sin(a + k * 2.1)) for k in range(3)], fill=(170, 190, 235))
-        for i, (x, y) in enumerate(extra["vidrios"]):  # destellos
+            # una mano enguantada entra despacio por el hueco hacia el pestillo
+            q = _ease((p - 0.25) / 0.75)
+            if q > 0:   # solo se ve dentro de la ventana
+                mg = _mano_guante()
+                sx, sy = hx - 300, hy - 260
+                tx, ty = 600 - 205, 795 - 190
+                win = im.crop((324, 404, 876, 956))
+                win.paste(mg, (int(sx + (tx - sx) * q) - 324, int(sy + (ty - sy) * q) - 404), mg)
+                im.paste(win, (324, 404))
+        d.rectangle([580, 785, 622, 812], fill=(70, 80, 105))   # pestillo
+        for i, (x, y) in enumerate(extra["vidrios"]):
             b = math.sin(tt * (3 + i % 5) + i * 1.7)
             if b > 0.75:
                 L = 6 + 22 * (b - 0.75) * 4
                 d.line([(x - L, y), (x + L, y)], fill=(230, 240, 255), width=3); d.line([(x, y - L), (x, y + L)], fill=(230, 240, 255), width=3)
         return im
+    if nombre == "pasillo_huida" and extra:
+        im = base.copy(); d = ImageDraw.Draw(im)
+        ph = 2 * math.pi * 1.8 * tt   # ciclo de paso: muslo y pantorrilla
+        for side, off in ((-1, 0.0), (1, math.pi)):
+            hipx, hipy = PAS_CX + side * 75, 1490
+            kx, ky = hipx + 70 * math.sin(ph + off), hipy + 270
+            fx, fy = kx + 55 * math.sin(ph + off - 1.2), ky + 300 - 30 * max(0, math.sin(ph + off))
+            for w, c in ((112, (90, 115, 170)), (100, (6, 6, 9))):
+                d.line([(hipx, hipy), (kx, ky), (fx, fy)], fill=c, width=w, joint="curve")
+        sm = extra["sombra"]
+        im.paste((2, 2, 4), (int(-420 + 620 * _ease(p)), H2 - sm.height + 300), sm)   # sombra del intruso, desde abajo a la izquierda
+        return im
+    if nombre == "closet_abrazo" and extra:
+        im = base.copy(); d = ImageDraw.Draw(im)
+        if (tt % 2.2) < 0.13:   # Valeria parpadea
+            for ex, ey in CL_OJOS:
+                d.ellipse([ex - 32, ey - 22, ex + 32, ey + 22], fill=extra["piel"])
+                d.line([(ex - 30, ey + 4), (ex + 30, ey + 4)], fill=(30, 20, 18), width=5)
+        u = (tt % 3.4) / 0.9   # sombra de pies que pasa por la línea de luz de la puerta
+        if u < 1:
+            for k in range(2):
+                yc = 1250 + 900 * (u - 0.25 * k)
+                d.rectangle([CL_LINEA - 22, yc - 110, CL_LINEA + 22, yc + 110], fill=(4, 4, 7))
+        return im
+    if nombre == "celular_cara" and extra:
+        im = base.copy()
+        pg = extra["pulgar"]; x, y = extra["pos"]
+        im.paste(pg, (int(x + 4 * math.sin(tt * 37)), int(y + 4 * math.sin(tt * 29 + 1))), pg)   # el pulgar tiembla
+        return im
     if nombre == "rendija_escalera" and extra:
         im = extra["fondo"].copy()
         pasos = info.get("pasos", [])
-        n = float(info.get("sombra", 0))       # escalón donde empieza la sombra (flag sombra:N)
+        n = float(info.get("sombra", 0))
         k = sum(1 for t in pasos if ts >= t)
-        if k:                                   # cada paso la sube un escalón, con 0.25 s de avance suave
+        if k:
             n += k - 1 + min(1.0, (ts - pasos[k - 1]) / 0.25)
-        idx = int(round(min(4, max(0, n)) * 4))
+        if "sombra_avanza" in flags:     # sigue creciendo hasta tapar la rendija
+            n += 3 * _ease(p)
+        idx = int(round(min(6, max(0, n)) * 4))
         sm, sx, sy = extra["sombras"][idx]
         gx0, gx1 = extra["gap"]
-        im.paste((4, 5, 9), (sx, sy, sx + sm.width, sy + sm.height), sm)
-        im.paste(base.crop((0, 0, gx0 + 1, H2)), (0, 0))         # los paneles del clóset quedan encima
+        im.paste((4, 5, 9), (sx, sy), sm)
+        im.paste(base.crop((0, 0, gx0 + 1, H2)), (0, 0))
         im.paste(base.crop((gx1, 0, W2, H2)), (gx1, 0))
         return im
-    if nombre == "nina_cerca":
+    if nombre == "nina_cerca" and extra:
         im = base.copy(); d = ImageDraw.Draw(im)
-        for i, (ex, ey) in enumerate(LAGRIMAS):  # lágrima que resbala
+        dx = 30
+        if "mirar_frente" in flags:   # al decir "Mamá" mira al frente
+            dx = 30 * (1 - _ease((ts - h0) / 0.25))
+        for (ex, ey), f in zip(LAGRIMAS, extra["fac"]):
+            c = lambda col: tuple(int(v * f) for v in col)
+            d.ellipse([ex + dx - 35, ey - 58, ex + dx + 35, ey + 12], fill=c((70, 45, 28)))
+            d.ellipse([ex + dx - 16, ey - 40, ex + dx + 16, ey - 8], fill=(8, 6, 6))
+            d.ellipse([ex + dx + 2, ey - 46, ex + dx + 18, ey - 30], fill=(250, 250, 255))
+        for i, (ex, ey) in enumerate(LAGRIMAS):
             t = ((tt + i * 1.1) % 2.6) / 2.6
             y = ey + 30 + t * 260
             d.ellipse([ex - 10 - i * 20, y - 14, ex + 4 - i * 20, y + 10], fill=(185, 205, 240))
+        cx, cy = NC_C; fb = extra["fac_boca"]
+        j = 3 * math.sin(tt * 55)   # el labio inferior tiembla
+        d.arc([cx - 70, cy + 140, cx + 70, cy + 210], 200, 340, fill=tuple(int(v * fb) for v in (90, 50, 50)), width=8)
+        d.arc([cx - 45, cy + 196 + j, cx + 45, cy + 226 + j], 200, 340, fill=tuple(int(v * fb) for v in (120, 70, 70)), width=6)
         return im
     if nombre == "perilla" and extra:
         im = base.copy()
-        e = p * p * (3 - 2 * p)
+        e = _ease(p)
         k = extra["perilla"].rotate(-80 * e + 2 * math.sin(tt * 40) * e, resample=Image.BICUBIC)
         cx, cy = extra["centro"]
         im.paste(k, (cx - 280, cy - 280), k)
         d = ImageDraw.Draw(im)
-        d.ellipse([cx - 190, cy - 180, cx - 90, cy - 110], fill=(200, 175, 120))  # brillo fijo
+        d.ellipse([cx - 190, cy - 180, cx - 90, cy - 110], fill=(200, 175, 120))
         w = 4 + 40 * e
-        d.rectangle([170 - w / 2, 0, 170 + w / 2, H2], fill=(150, 170, 220))  # línea de luz que se abre
+        d.rectangle([170 - w / 2, 0, 170 + w / 2, H2], fill=(150, 170, 220))
         d.rectangle([170 - w / 6, 0, 170 + w / 6, H2], fill=(235, 240, 255))
+        return im
+    if nombre == "policia" and extra:
+        if "abrir" not in flags: return base
+        im = base.copy()
+        o = _ease(p / 0.3)   # las puertas del clóset se abren a los lados
+        pu = extra["puerta"]
+        im.paste(pu, (int(-pu.width * o) - 20, 0)); im.paste(pu, (int(W2 // 2 - 20 + pu.width * o) + 20, 0))
+        return im
+    if nombre == "esposada" and extra:
+        im = base.copy(); d = ImageDraw.Draw(im)
+        q = _ease((p - 0.35) / 0.25) if "mirar" in flags else 0.0   # la mirada pasa del padre a la mamá
+        dx, dy = 6 - 13 * q, -2 + 7 * q
+        for ex, ey in ESP_OJOS:
+            d.ellipse([ex + dx - 8, ey + dy - 8, ex + dx + 8, ey + dy + 8], fill=(20, 14, 10))
+            d.ellipse([ex + dx - 5, ey + dy - 6, ex + dx - 1, ey + dy - 2], fill=(240, 240, 255))
+        w = math.sin(2 * math.pi * 1.25 * tt)   # brillo rojo/azul en las esposas, al ritmo de la patrulla
+        col = (255, 70, 70) if w > 0 else (90, 130, 255)
+        for (x, y) in extra["esposas"]:
+            d.arc([x - 44, y - 30, x + 44, y + 30], 200, 320, fill=col, width=5)
+        return im
+    if nombre == "recuerdo_parque" and extra:
+        im = base.copy(); d = ImageDraw.Draw(im)
+        mn = extra["mano"]; hx, hy = extra["hombro"]
+        q = _ease(p / 0.6)
+        im.paste(mn, (int(-mn.width + (hx - 500 + mn.width) * q), hy - 60), mn)
+        gx, gy = extra["gota"]
+        t = (tt % 1.2)
+        y = gy + 20 + 500 * t * t
+        if y < 990: d.ellipse([gx - 7, y - 10, gx + 7, y + 10], fill=(225, 190, 195))   # gota que cae en bucle
+        return im
+    if nombre == "nina_calma" and extra:
+        tb = h0 + hd - 0.55   # un solo parpadeo lento al decir "enseñaste"
+        f = math.sin(math.pi * (ts - tb) / 0.5) if 0 <= ts - tb <= 0.5 else 0.0
+        if f <= 0: return base
+        im = base.copy(); d = ImageDraw.Draw(im)
+        for ex, ey in CALMA_OJOS:
+            d.rectangle([ex - 62, ey - 32, ex + 62, ey - 32 + 62 * f], fill=extra["piel"])
+            d.line([(ex - 60, ey - 32 + 62 * f), (ex + 60, ey - 32 + 62 * f)], fill=(30, 20, 18), width=8)
         return im
     return base
 
 
-# foco de interés por escena (para el segundo encuadre de los segmentos largos)
-FOCO = {"rendija_ojos": (598, 905), "cocina": (540, 700), "pasillo_huida": (520, 1050), "closet_abrazo": (580, 1100),
-        "celular_cara": (650, 1000), "rendija_escalera": (595, 900), "nina_cerca": (600, 900), "perilla": (560, 950),
-        "policia": (600, 900), "padre_cartel": (600, 1100), "esposada": (700, 830), "clock": (594, 1000),
+# foco de interés por escena (segundo encuadre de los segmentos largos y cam:foco)
+FOCO = {"rendija_ojos": (598, 905), "cocina": (560, 740), "pasillo_huida": (520, 1050), "closet_abrazo": (580, 820),
+        "celular_cara": (640, 820), "rendija_escalera": (595, 900), "nina_cerca": (600, 900), "perilla": (560, 950),
+        "policia": (600, 900), "padre_cartel": (650, 1010), "esposada": (690, 880), "recuerdo_parque": (600, 650),
+        "nina_calma": (600, 820), "clock": (594, 1000),
         "nursery": (500, 1200), "woman": (700, 1100), "hall": (594, 1020), "door": (600, 1100), "monitor": (594, 840),
         "candle": (600, 1000), "photo": (594, 1056), "phone": (594, 1000), "fridge": (550, 1000), "mirror": (594, 950), "crib": (594, 1000)}
 
 # de dónde sale la linterna en cada escena (coordenadas del lienzo) y cuánto barre
-LINTERNA = {"policia": ((780, 1150), 110), "padre_cartel": ((620, 1180), 160)}
+LINTERNA = {"policia": ((805, 865), 110), "padre_cartel": ((620, 1180), 160)}

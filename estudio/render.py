@@ -67,6 +67,10 @@ for s, clip in zip(segs, clips):
     if clip is not None:
         dur = max(RITMO.get("min", 2.0) if "end" not in flags else 5.5, s["voz_t"] + len(clip) / SR + COLA)
     if "stinger" in flags: dur += 0.8
+    s["golpe_t"] = None
+    if "golpe_final" in flags:   # susto justo al terminar la última palabra + corte seco a negro
+        s["golpe_t"] = s["voz_t"] + (len(clip) / SR if clip is not None else 0.06 * len(plain))
+        dur = s["golpe_t"] + 0.9
     s.update(t0=t, dur=dur, clip=clip)
     # duración hablada (para repartir las palabras en pantalla al ritmo de la voz)
     s["habla"] = (s["voz_t"], len(clip) / SR) if clip is not None else (0.12 + float(fval(flags, "pausa:", 0)), min(dur * 0.6, len(plain) * 0.055))
@@ -95,7 +99,8 @@ RED = (235, 30, 30)
 
 
 def maquetar(text, f, base, maxw=860, stroke=7):
-    """Parte el texto en palabras ya dibujadas (sprites) con su posición dentro del bloque."""
+    """Acomoda la frase COMPLETA antes de animar: cada palabra (sprite) tiene su posición final fija,
+    y cada línea se centra según la frase completa (no según lo que ya apareció)."""
     text = re.sub(r"\*([,.;:!?…]+)", r"\1*", text)
     words = []
     for i, part in enumerate(re.split(r"\*", text)):
@@ -118,9 +123,35 @@ def maquetar(text, f, base, maxw=860, stroke=7):
         for wd, red, wl in ln:
             im = Image.new("RGBA", (int(wl) + 2 * pad, lh + 2 * pad), (0, 0, 0, 0))
             ImageDraw.Draw(im).text((pad, pad), wd, font=f, fill=RED if red else base, stroke_width=stroke, stroke_fill=(0, 0, 0))
-            out.append(dict(im=im, arr=np.asarray(im).astype(np.float32), x=int(x) - pad, y=20 + li * lh - pad, red=red, n=len(wd)))
+            w = dict(im=im, arr=np.asarray(im).astype(np.float32), x=int(x) - pad, y=20 + li * lh - pad, red=red, n=len(wd),
+                     # cuánto puede crecer desde su centro sin invadir a la vecina (máx. 90 % del espacio a cada lado)
+                     scmax=1 + 1.8 * 0.9 * sp / max(wl, 1), linea=li, x0=x, x1=x + wl)
+            if red:  # versión blanca para el destello del golpe
+                iw = Image.new("RGBA", im.size, (0, 0, 0, 0))
+                ImageDraw.Draw(iw).text((pad, pad), wd, font=f, fill=(255, 255, 255), stroke_width=stroke, stroke_fill=(0, 0, 0))
+                w["imw"] = iw
+            out.append(w)
             x += wl + sp
     return out, lh * len(lines) + 40
+
+
+def maquetar_rotulo(text, maxw=780, max_lineas=2):
+    """Rótulo grande: baja el tamaño de letra hasta que quepa (x <= ~900) en `max_lineas` líneas."""
+    for size in range(112, 55, -4):
+        f = ImageFont.truetype(FB, size)
+        words, h = maquetar(text, f, (255, 255, 255), maxw=maxw, stroke=9)
+        if max(w["x1"] for w in words) <= 510 + maxw / 2 + 2 and len({w["linea"] for w in words}) <= max_lineas:
+            return words
+    return words
+
+
+def banda(words, alpha=120):
+    """Banda oscura semitransparente detrás de un bloque de texto (susurros)."""
+    x0 = min(w["x0"] for w in words) - 28; x1 = max(w["x1"] for w in words) + 28
+    y0 = min(w["y"] for w in words); y1 = max(w["y"] + w["im"].height for w in words)
+    im = Image.new("RGBA", (int(x1 - x0), int(y1 - y0)), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle([0, 0, im.width - 1, im.height - 1], 28, fill=(0, 0, 0, alpha))
+    return dict(arr=np.asarray(im).astype(np.float32), x=int(x0), y=int(y0))
 
 
 def tiempos_palabras(words, inicio, largo, rapido=False):
@@ -136,13 +167,14 @@ for i, s in enumerate(segs):
     fl = s["flags"]
     whisper = s["text"].startswith("«")
     f = WHISPER if whisper else (BIG if ("title" in fl or "end" in fl) else BOLD)
-    s["words"], _ = maquetar(s["text"], f, (200, 215, 235) if whisper else (255, 255, 255))
+    s["words"], _ = maquetar(s["text"], f, (200, 215, 235) if whisper else (255, 255, 255), stroke=10 if whisper else 7)
     tiempos_palabras(s["words"], s["habla"][0], s["habla"][1], rapido="title" in fl or "end" in fl)
     s["whisper"] = whisper
+    s["banda"] = banda(s["words"]) if whisper else None
     rot = fval(fl, "rotulo:")
     s["rot"] = None
     if rot:
-        rw, _ = maquetar(rot, ROT, (255, 255, 255), maxw=900, stroke=9)
+        rw = maquetar_rotulo(rot)
         prev = fval(segs[i - 1]["flags"], "rotulo:") if i else None
         if "pasos" in fl:                     # cada palabra entra con su paso
             for k, w in enumerate(rw): w["t"] = s["pasos_t"][min(k, len(s["pasos_t"]) - 1)]
@@ -162,25 +194,36 @@ def blit(frame, rgba, x, y, a):
     region[:] = region * (1 - al) + src[..., :3] * al
 
 
-def dibujar_palabras(out, words, ybase, ts, golpe=1.0, impacto=False):
-    """Cada palabra aparece en su tiempo. Rojas (o rótulos): entran grandes (1.3→1) con un leve temblor."""
+def dibujar_palabras(out, words, ybase, ts, impacto=False, banda_=None):
+    """Cada palabra aparece en su posición final y su tiempo. Las rojas (y los rótulos) entran con golpe:
+    destello blanco y crecen desde su propio centro (sin invadir a la vecina), con un temblor de ±2 px."""
+    if banda_ is not None and words:
+        dt0 = ts - words[0]["t"]
+        if dt0 >= 0: blit(out, banda_["arr"], banda_["x"], ybase + banda_["y"], min(1.0, dt0 / 0.2))
     for w in words:
         dt = ts - w["t"]
         if dt < 0: continue
         a = min(1.0, dt / 0.1)
         x, y = w["x"], ybase + w["y"]
         arr = w["arr"]
-        if (w["red"] or impacto) and dt < 0.35:
+        if (w["red"] or impacto) and dt < 0.3:
+            src = w["imw"] if (w["red"] and dt < 0.12) else w["im"]
             k = max(0.0, 1 - dt / 0.2)
-            sc = 1 + (0.6 if impacto else 0.3) * golpe * k * k
-            if sc > 1.01:
-                im = w["im"].resize((int(w["im"].width * sc), int(w["im"].height * sc)), Image.BILINEAR)
+            top = 1.5 if impacto else min(1.3, w["scmax"])
+            sc = 1 + (top - 1) * k * k
+            if sc > 1.01 or src is not w["im"]:
+                im = src.resize((int(src.width * sc), int(src.height * sc)), Image.BILINEAR) if sc > 1.01 else src
                 arr = np.asarray(im).astype(np.float32)
-                x -= (im.width - w["im"].width) // 2; y -= (im.height - w["im"].height) // 2
-            j = 4 * (1 - dt / 0.35)
+                x -= (im.width - src.width) // 2; y -= (im.height - src.height) // 2
+                if impacto:  # el rótulo crece como bloque desde su centro: las palabras se separan, no se pisan
+                    bx = (w["x"] + src.width / 2 - 510) * (sc - 1)
+                    yc = (min(v["y"] for v in words) + max(v["y"] + v["im"].height for v in words)) / 2
+                    by = (w["y"] + src.height / 2 - yc) * (sc - 1)
+                    x += int(bx); y += int(by)
+            j = 2 * (1 - dt / 0.3)
             x += int(rng.normal(0, j)); y += int(rng.normal(0, j))
         elif not (w["red"] or impacto):
-            y += int(10 * max(0.0, 1 - dt / 0.12))      # sube un poquito al entrar
+            y += int(10 * max(0.0, 1 - dt / 0.12))      # sube un poquito al entrar (sin moverse de lado)
         blit(out, arr, x, y, a)
 
 
@@ -197,7 +240,19 @@ CIERRE = CFG.get("cierre", "SÍGUEME")
 cache = {}
 CHAIR, PIV = S.chair_layer(1.15)
 NUEVAS = ("rendija_ojos", "cocina", "pasillo_huida", "closet_abrazo", "celular_cara", "rendija_escalera",
-          "nina_cerca", "perilla", "policia", "padre_cartel", "esposada")
+          "nina_cerca", "perilla", "policia", "padre_cartel", "esposada", "recuerdo_parque", "nina_calma")
+
+
+def reloj(hora, flags, ts, tt):
+    """Reloj vivo: los dos puntos parpadean a 1 Hz; con `minuto` muestra el minuto anterior los primeros 0.3 s."""
+    h = hora or "3:07"
+    if "minuto" in flags and ts < 0.3:
+        hh, mm = h.split(":"); m = int(hh) * 60 + int(mm) - 1
+        h = f"{m // 60}:{m % 60:02d}"
+    if (tt % 1.0) >= 0.5: h = h.replace(":", " ")
+    k = "clock|" + h
+    if k not in cache: cache[k] = (S.clock(h), None)
+    return cache[k][0]
 
 
 def scene_img(name):
@@ -260,13 +315,14 @@ def camara(si, s, ts, p):
     if mov == "camzoom":
         z = 1.0 + 0.35 * p
         cx, cy = 985 - (985 - S.W2 / 2) * (1 - p), 1450 - (1450 - S.H2 / 2) * (1 - p)
-    elif mov == "push": z = 1.0 + 0.07 * p                                  # acercamiento lento (por defecto)
+    elif mov == "push": z = 1.0 + 0.10 * p                                  # acercamiento lento (por defecto): +10 %
+    elif mov == "slam": z = 1.0 + 0.15 * max(0.0, 1 - ts / 0.3) ** 2 + 0.08 * p   # arranca en 1.15 y cae a 1.0 en 0.3 s (golpe de entrada)
     elif mov == "pull": z = 1.18 - 0.16 * p                                 # se aleja: revela
     elif mov == "punch": z = 1.0 + 0.16 * (1 - math.exp(-ts * 9)) + 0.04 * p  # empujón rápido al arrancar
     elif mov in ("pan", "pan:izq"):                                         # paneo lateral
         z = 1.12; cx += (1 if mov == "pan" else -1) * (-60 + 120 * p)
     elif mov == "tilt":                                                     # plano holandés en la tensión
-        z = 1.12 + 0.05 * p; ang = -2.6 + 0.5 * math.sin(ts * 1.1)
+        z = 1.12 + 0.10 * p; ang = -2.6 + 0.5 * math.sin(ts * 1.1)
     elif mov == "foco":                                                     # se acerca al punto de interés de la escena
         fx, fy = S.FOCO.get(name.split(":")[0], (cx, cy)); e = p * p * (3 - 2 * p)
         z = 1.04 + 0.4 * e; cx, cy = cx + (fx - cx) * e, cy + (fy - cy) * e
@@ -318,8 +374,10 @@ def render_frame(fi):
         im = base.copy()
         ang = chair_angle(ts) if rocking else 0.0
         S.paste_chair(im, CHAIR, PIV, (985, 1640), ang)
+    elif name.split(":")[0] == "clock":
+        im = reloj(name.partition(":")[2], flags, ts, tt)
     elif name.split(":")[0] in NUEVAS:  # elementos animados dentro de la escena
-        im = S.animar(name, base, extra, dict(ts=ts, p=p, tt=tt, flags=flags, pasos=s["pasos_t"], sombra=float(fval(flags, "sombra:", 0))))
+        im = S.animar(name, base, extra, dict(ts=ts, p=p, tt=tt, flags=flags, pasos=s["pasos_t"], sombra=float(fval(flags, "sombra:", 0)), habla=s["habla"]))
     z, cx, cy, ang = camara(si, s, ts, p)
     fr, to_frame, sc = encuadre(im, z, cx, cy, ang)
     # elementos dinámicos
@@ -346,7 +404,7 @@ def render_frame(fi):
         flick *= 1 + 0.12 * math.exp(-ph * 9) + 0.07 * math.exp(-max(0, ph - 0.22) * 9) * (ph > 0.22)
     if "latido" in flags: flick *= 1 + 0.25 * math.exp(-abs(ts - 0.35) * 8)
     if "apagar" in flags:                                                                      # la pantalla se apaga
-        flick *= 1.0 if p < 0.66 else (0.45 if p < 0.70 else 0.1)
+        flick *= 1.0 if p < 0.45 else (0.5 if p < 0.72 else 0.08)   # baja a media luz a mitad y luego se apaga
     arr *= flick
     # luces de patrulla rojo/azul alternando
     if "patrulla" in flags:
@@ -364,10 +422,14 @@ def render_frame(fi):
         x0, y0 = lx - 700, ly - 700
         ax0, ay0, ax1, ay1 = max(0, x0), max(0, y0), min(W, x0 + 1400), min(H, y0 + 1400)
         arr[ay0:ay1, ax0:ax1] += FLARE[ay0 - y0:ay1 - y0, ax0 - x0:ax1 - x0] * k
+    # recuerdo: película vieja (desvaído, tibio, parpadeo)
+    if "recuerdo" in flags:
+        g = arr.mean(2, keepdims=True)
+        arr = (arr * 0.35 + g * 0.65) * np.array([1.08, 1.0, 0.86], np.float32) * (0.9 + 0.12 * rng.random())
     # grano
     gn = GRAIN[fi % 6]
     gn = np.repeat(np.repeat(gn, 2, 0), 2, 1)[..., None]
-    arr += gn * (16 if name in ("cam", "camzoom", "monitor") else 8)
+    arr += gn * (16 if name in ("cam", "camzoom", "monitor") else (22 if "recuerdo" in flags else 8))
     arr *= VIG
     # transición de susto: flash (blanco en stinger, negro en boom) + glitch corto
     if ("stinger" in flags or "boom" in flags) and ts < 0.3:
@@ -376,6 +438,9 @@ def render_frame(fi):
             arr[yb:yb + hb] = np.roll(arr[yb:yb + hb], rng.integers(-60, 60), 1)
         arr[..., 0] = np.roll(arr[..., 0], 12, 1)
         if ts < 0.1: arr = arr * 0.3 + 170 if "stinger" in flags else arr * 0.12
+    # golpe final: destello de 2 cuadros y corte seco a negro
+    if s["golpe_t"] is not None and ts >= s["golpe_t"]:
+        arr = arr * 0.2 + 200 if ts < s["golpe_t"] + 0.067 else arr * 0
     # fundido desde negro solo donde hay silencio; si no, corte seco
     if si > 0 and segs[si - 1]["scene"] != name and ({"silence", "mudo"} & flags):
         arr *= min(1.0, ts / 0.35)
@@ -391,12 +456,13 @@ def render_frame(fi):
         d.line([(950, 300), (1030, 300)], fill="white", width=4); d.line([(1030, 300), (1030, 380)], fill="white", width=4)
         out = np.asarray(o).astype(np.float32)
     # texto palabra por palabra
-    if "sin_texto" not in flags:
+    negro = s["golpe_t"] is not None and ts >= s["golpe_t"] + 0.067
+    if "sin_texto" not in flags and not negro:
         ycap = 1080 if "end" not in flags else 560
         if "title" in flags: ycap = 820
         ycap = YCAP.get(name.split(":")[0], ycap)
-        dibujar_palabras(out, s["words"], ycap, ts)
-    if s["rot"]:
+        dibujar_palabras(out, s["words"], ycap, ts, banda_=s["banda"])
+    if s["rot"] and not negro:
         dibujar_palabras(out, s["rot"], 820 if "sin_texto" in flags else 345, ts, impacto=True)
     if "end" in flags:
         nxt = fval(flags, "next:", "")
@@ -609,6 +675,7 @@ for s in segs:
     if "pasos" in f:
         for pt in s["pasos_t"]: add(t0 + pt - 0.03, paso_madera())
     if "chirrido" in f: add(t0 + 0.2, chirrido(dur - 0.2))
+    if s["golpe_t"] is not None: add(t0 + s["golpe_t"], stinger())
 static = highpass(rng.normal(0, 1, N), 3000) * 0.05 * gate("static", 0.2)
 # respiración agitada (inhalar / exhalar rápido)
 respira = np.zeros(N)
