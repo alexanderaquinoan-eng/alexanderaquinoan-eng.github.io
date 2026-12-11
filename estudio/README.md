@@ -176,3 +176,12 @@ Flags gratuitos que dan vida a cualquier escena (detalles en `atmos.py`):
 | `luz_parpadea` | Foco que falla. |
 
 **Paralaje 2.5D:** la función de escena devuelve `(imagen, {"capas": [(RGBA_1188x2112, profundidad 0–1), ...]})`. Las capas cercanas (marcos de puerta, ramas, siluetas en primer plano, barrotes) se mueven más que el fondo y dan profundidad real. Úsalo en casi todas las escenas.
+
+## Motor 3D (prueba, estilo muñecos de juguete)
+Blender como módulo de Python (`pip install bpy` en un venv con Python 3.13; render Cycles por CPU).
+- `motor3d/kit.py`: materiales, primitivas y la clase `Toy` (muñeco con cabeza, ojos con párpados, boca que habla, brazos y cuello animables).
+- `motor3d/silba_lejos.py`: escenario y planos de cámara de "Silba lejos". Usa los tiempos del `.reporte.json` y el `.wav` de una vista previa de `render.py`.
+  `python silba_lejos.py --reporte ../salida/silba-lejos/prev1.reporte.json --wav ../salida/silba-lejos/prev1.wav --salida ../salida/silba-lejos-3d/cuadros --fps 24 --res 432 --muestras 6`
+  (`--solo 1,9,21` renderiza un cuadro por segmento para revisar encuadres).
+- `motor3d/montar.py`: escala a 1080x1920, brillo, niebla y polvo (`atmos.py`), subtítulos karaoke arriba y audio normalizado.
+  `python3 motor3d/montar.py historias/silba-lejos.json salida/silba-lejos/prev1 salida/silba-lejos-3d/cuadros 24 ../videos_terror/silba-lejos-3d.mp4`
