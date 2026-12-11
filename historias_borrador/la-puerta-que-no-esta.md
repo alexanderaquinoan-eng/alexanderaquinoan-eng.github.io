@@ -1,98 +1,136 @@
 # "La puerta que no está en los planos"
-Casa que recuerda (mudanza / futuro) · 80–86 s · 1 parte (video único)
+Casa que recuerda / secreto de familia · 84–89 s · 1 parte (video único)
 
 ## Historia
-La casa nueva tiene una puerta que no aparece en los planos… y está cerrada por dentro.
+La casa donde crecí tiene una puerta que no está en los planos… y solo se abre desde adentro.
 
-La encontré el día de la mudanza. Al fondo del pasillo. Pintada del mismo blanco que la pared.
+Cuando le conté a mi mamá, se quedó callada. Como diez segundos. Y me dijo: «Pon el ropero otra vez. Y si tocan… no contestes.»
 
-Mi hija Sofi ya la había dibujado. En el camión. Antes de llegar.
+Nos vendió la casa en agosto. Barata. Se fue al rancho y ya.
 
-Esa noche, Andrés, mi esposo, la abrió con un desarmador.
+La puerta estaba detrás de su ropero. Joel, mi esposo, lo movió para pintar. Chiquita. Color crema. Sin perilla. Nada de este lado.
 
-Adentro no había polvo. Ni una telaraña. Como si alguien limpiara todos los días.
+Esa noche tocaron. Tres veces. Bajito. Desde adentro.
 
-Solo una mesita… y una caja de dibujos.
+Joel la abrió con una barreta.
 
-Eran de mis hijos. La letra chueca de Sofi. Los cohetes de Mateo.
+Adentro hay un cuartito. Un catre tendido. Una cobija de cuadros. Una cubeta. Y en la pared… rayitas. De cinco en cinco. Cientos.
 
-Pero tenían fechas. 2028. 2031. 2035.
+Y fotos mías, con cinta. Mi primera comunión. Mi boda. Abajo, con pluma: «Mi hermanita.»
 
-En todos estábamos los cuatro, de la mano, frente a esta casa. Los niños cada vez más altos.
+Yo no tengo hermanas.
 
-Y yo… cada vez más clara. Como si el crayón ya no quisiera pintarme.
+Y me acordé. De niña, mi mamá servía un plato de más. Para las ánimas, decía… y lo subía. Y los toquidos de noche eran los tubos.
 
-El último es de 2037. Sofi ya escribe bonito.
+Mi mamá tuvo otra hija. Y la escondió de mí treinta años.
 
-Papá. Mateo. Sofi.
+El cuarto estaba vacío. Mi mamá ya no me contesta.
 
-Tres.
+Y mi hijo de cuatro años ya toca así. Tres veces. Bajito.
 
-Y en una esquina, chiquita… esta puerta. Cerrada.
+Le pregunté quién le enseñó.
 
-Abajo dice: "Mamá sigue ahí adentro. Ya no nos abre."
+«La señora. Dice que ella también vive aquí… nomás se cambió de cuarto.»
 
-Tapamos la puerta con un ropero.
+Síguenos. Y si en tu casa hay una pared que suena hueca… no toques.
 
-Pero anoche oí el cerrojo. Desde adentro.
-
-Y luego, desde el pasillo, la voz de Sofi:
-
-"Mamá… ¿por qué ya no abres?"
-
-Síguenos. La próxima historia… también empieza con una mudanza.
+(≈229 palabras)
 
 ## Pistas del giro
-- **"Cerrada por dentro"** (gancho): nadie de la familia entró nunca, pero el cerrojo está echado desde adentro. Al final se entiende: quien lo echa es la mamá… la del futuro, y ahora también la de ahora.
-- **Sofi dibujó la puerta antes de llegar** (frase 3): la niña ya conoce el cuarto porque, en su futuro, lo va a dibujar muchas veces.
-- **"Adentro no había polvo… como si alguien limpiara todos los días"** (frase 5): alguien vive ahí. Es ella.
-- **"Yo… cada vez más clara"** (frase 10): antes del dibujo de los tres, la mamá ya se va borrando de los dibujos; no es que se muera, es que se va apartando hacia el cuarto.
-- **"Ya no nos abre"** en el último dibujo y **"¿por qué ya no abres?"** al final: la misma frase cierra el círculo. El futuro ya empezó.
+- **"Solo se abre desde adentro" / "Nada de este lado"** (gancho y párrafo 4): la puerta no está hecha para que alguien entre, sino para que quien está adentro decida. Alguien vivía ahí, no era un cuarto olvidado.
+- **"Si tocan… no contestes"** (párrafo 2): la mamá no pregunta qué puerta es ni se sorprende. Sabe que hay alguien que toca.
+- **"Nos vendió la casa en agosto. Barata. Se fue… y ya"** (párrafo 3): la mamá huyó de la casa y dejó el problema adentro. Por eso ahora no contesta el teléfono.
+- **El plato "para las ánimas" que subía y "los toquidos eran los tubos"** (penúltimo bloque): son los dos detalles de la infancia que, en voz alta, se ven claros. Alguien comía arriba todos los días y tocaba de noche desde siempre.
+- **Frase que conecta todo:** "Mi mamá tuvo otra hija. Y la escondió de mí treinta años." Las rayitas son los días; las fotos con "Mi hermanita" son la vida de la narradora vista desde ese cuarto.
+- **Pregunta sin respuesta:** el cuarto estaba vacío… pero la noche anterior tocaron desde adentro. ¿A dónde se fue? ¿Está viva? "Se cambió de cuarto" quiere decir que sigue en la casa, y nadie sabe en cuál.
 
 ## Plan de video
 ### Ficha
-- Duración: 80–86 s, un solo video.
-- Tono: inquietud doméstica que se va enfriando; nada de sustos baratos hasta el cerrojo final.
-- Paleta: blanco hueso de casa recién pintada, cajas de cartón ocre, luz cálida de foco pelón; el cuarto secreto en blanco frío casi azul. Rojo solo en las fechas y en el cerrojo.
-- Ambiente: casa de dos pisos en una colonia nueva, recién mudados, cajas por todos lados, pasillo largo con un foco.
+- **Duración:** 84–89 s, un solo video.
+- **Tono:** testimonio en voz baja, como alguien que todavía no se lo ha contado a nadie. Lo doméstico (ropero, cobija, cubeta) pesa más que cualquier susto. Solo hay un golpe fuerte: los tres toquidos.
+- **Paleta:** crema y café de casa vieja de los noventa, foco amarillo de 60 W, mosaico de pasillo color terracota. El cuartito en gris frío. El rojo solo en la cobija de cuadros (roja y negra) y en las rayitas de la pared (pluma roja en las fotos no; las rayitas, de lápiz gris).
+- **Ambiente:** casa de dos pisos en una colonia popular, con barandal de herrería, ropero de madera oscura con espejo, cajas de la mudanza a medio abrir y botes de pintura en el pasillo.
 
 ### Personajes (siempre iguales)
-- **Mamá (narradora, Lorena):** 34 años, pelo negro lacio recogido con pinza de carey, sudadera verde olivo con las mangas arremangadas, curita en el dedo índice (de las cajas).
-- **Andrés (esposo):** 36 años, lentes de armazón negro, barba corta, camiseta azul marino con polvo blanco en el hombro.
-- **Sofi:** 6 años, fleco recto y dos coletas, pijama morada con conejos, siempre trae un crayón rojo.
-- **Mateo:** 9 años, pelo corto parado, playera naranja de cohete, tenis con agujetas sueltas.
-- **Sofi en los dibujos del futuro:** solo aparece como trazo de crayón; su letra pasa de chueca (2028) a bonita y cursiva (2037).
+- **Narradora, Lorena:** 34 años, pelo negro lacio recogido con pinza de carey, sudadera verde olivo con las mangas arremangadas, curita en el dedo índice. Manchas de pintura crema en las manos.
+- **Joel (esposo):** 36 años, lentes de armazón negro, barba corta, camiseta azul marino con polvo blanco en el hombro. Siempre trae la barreta o una brocha.
+- **Toño (hijo):** 4 años, pelo cortito de casquete, pijama de dinosaurios verde, calcetines disparejos. Siempre se le ve de espaldas o a la altura de la pared, con el puño levantado.
+- **Doña Irma (la mamá):** 60 y tantos, chongo bajo canoso, suéter de botones color vino, rosario en la muñeca. Solo aparece en una foto vieja y en la pantalla del celular como contacto "Mamá".
+- **La hermana:** nunca se ve. Solo existe en: los nudillos que tocan (sonido), la letra de pluma "Mi hermanita" y la cobija. En la última escena, una sombra sin forma clara detrás de una puerta que no es la del cuartito.
 
 ### Escenas
-1. 0:00–0:05 · Gancho. Narración: "La casa nueva tiene una puerta que no aparece en los planos… y está cerrada por dentro." Visual: pared blanca del pasillo; el contorno de una puerta casi invisible, del mismo color; en primer plano, un cerrojo por el lado equivocado (por el de adentro, visto a través de la rendija). Texto en pantalla: "NO ESTÁ EN LOS *PLANOS*". Sonido: golpe grave + silencio de casa vacía.
-2. 0:05–0:12 · Mudanza. Narración: "La encontré el día de la mudanza… del mismo blanco que la pared." Visual: cajas de cartón en el pasillo, la mamá de espaldas con la sudadera olivo; al fondo, el marco apenas se nota. Texto: "Día de la mudanza". Sonido: eco de pasos en casa vacía, cinta canela despegándose.
-3. 0:12–0:18 · El dibujo del camión. Narración: "Mi hija Sofi ya la había dibujado. En el camión. Antes de llegar." Visual: hoja sobre la rodilla de Sofi en el asiento del camión de mudanza; crayón rojo; una puerta dibujada al final de un pasillo. Texto: "Antes de *llegar*". Sonido: motor del camión, crayón raspando.
-4. 0:18–0:24 · El desarmador. Narración: "Esa noche, Andrés, mi esposo, la abrió con un desarmador." Visual: manos de Andrés en la ranura, polvo blanco cayendo; foco pelón balanceándose. Sonido: metal raspando, clic seco.
-5. 0:24–0:32 · El cuarto limpio. Narración: "Adentro no había polvo… Solo una mesita… y una caja de dibujos." Visual: cuarto chico, blanco azulado, impecable; mesita de madera y caja de zapatos al centro. Texto: "Ni una telaraña". Sonido: zumbido bajo, silencio que "pesa".
-6. 0:32–0:39 · Las fechas. Narración: "Eran de mis hijos… Pero tenían fechas. 2028. 2031. 2035." Visual: dibujos que se van apilando en abanico; cada fecha en crayón rojo aparece con un golpe. Texto: rótulos "2028" · "2031" · "2035". Sonido: tres golpes graves, uno por fecha.
-7. 0:39–0:47 · La familia que crece. Narración: "En todos estábamos los cuatro, de la mano… Los niños cada vez más altos." Visual: transición entre tres dibujos; las figuras de los niños crecen, la casa siempre igual. Sonido: cajita de música desafinada (opcional), muy baja.
-8. 0:47–0:53 · La mamá que se borra. Narración: "Y yo… cada vez más clara. Como si el crayón ya no quisiera pintarme." Visual: macro de la figura de la mamá en tres dibujos, cada vez más tenue, en el último casi solo el contorno. Texto: "cada vez más *clara*". Sonido: latido.
-9. 0:53–1:00 · El último dibujo. Narración: "El último es de 2037. Sofi ya escribe bonito. Papá. Mateo. Sofi. Tres." Visual: dibujo con letra cursiva; tres figuras y sus nombres; cámara se detiene en el hueco donde estaba la mamá. Texto: rótulo "*TRES*". Sonido: mudo, solo voz.
-10. 1:00–1:08 · La puerta en la esquina. Narración: "Y en una esquina, chiquita… esta puerta. Cerrada. Abajo dice: 'Mamá sigue ahí adentro. Ya no nos abre.'" Visual: zoom a la esquina del dibujo: puerta blanca con cerrojo rojo; la frase en letra cursiva. Texto: "Mamá sigue ahí *adentro*". Sonido: stinger suave, tono agudo sostenido.
-11. 1:08–1:14 · El ropero. Narración: "Tapamos la puerta con un ropero. Pero anoche oí el cerrojo. Desde adentro." Visual: el pasillo de noche, ropero tapando el marco; la línea de luz por abajo. Texto: "Desde *adentro*". Sonido: arrastre de mueble, después un clic metálico seco con eco.
-12. 1:14–1:21 · Sofi. Narración: "Y luego, desde el pasillo, la voz de Sofi: 'Mamá… ¿por qué ya no abres?'" Visual: primero el cuarto blanco por dentro, punto de vista de alguien sentado en la mesita mirando la puerta; bajo la puerta, la sombra de unos pies chiquitos con pijama morada. Texto: "¿por qué ya no *abres*?" Sonido: golpecitos de nudillos, voz de niña, corte seco a negro.
-13. 1:21–1:26 · Cierre. Narración: "Síguenos. La próxima historia… también empieza con una mudanza." Visual: pantalla final. Texto: "SÍGUEME". Sonido: el clic del cerrojo una vez más.
+1. 0:00–0:05 · Gancho. Narración: "La casa donde crecí tiene una puerta que no está en los planos… y solo se abre desde adentro." Visual: pared crema del pasillo; el contorno de una puerta chiquita, sin perilla, apenas marcado por la pintura. Texto en pantalla: "SOLO SE ABRE DESDE *ADENTRO*". Sonido: golpe grave y silencio de casa vacía, con el refri zumbando abajo.
+2. 0:05–0:12 · La llamada. Narración: "Cuando le conté a mi mamá… «Vuelve a poner el ropero. Y si tocan… no contestes.»" Visual: celular en la mano de Lorena, llamada con "Mamá" y el cronómetro avanzando 00:09… 00:10… 00:11 sin que nadie hable. Texto: "«Si tocan… no *contestes*»". Sonido: línea abierta, respiración lejana de la mamá.
+3. 0:12–0:17 · La venta. Narración: "Nos vendió la casa en agosto. Barata. Se fue con mi tía al rancho y ya." Visual: escritura de compraventa sobre la mesa con una taza de café; las llaves con un llavero de la Virgen. Texto: "Agosto". Sonido: cucharita contra la taza.
+4. 0:17–0:26 · El ropero. Narración: "La puerta estaba detrás del ropero… Nada de este lado." Visual: Joel arrastrando el ropero; detrás, la puerta chiquita, lisa. Macro: donde iría la perilla, solo pintura. Texto: "Nada de este *lado*". Sonido: arrastre del mueble sobre mosaico.
+5. 0:26–0:31 · Los toquidos. Narración: "Esa noche tocaron. Tres veces. Bajito. Desde adentro." Visual: pasillo de noche con el foco apagado; la puerta pequeña con luz de la luna del tragaluz. Texto: rótulo "1… 2… 3…". Sonido: tres toquidos de nudillo, secos, sincronizados con el rótulo; después nada.
+6. 0:31–0:35 · La barreta. Narración: "Al otro día Joel la abrió con una barreta." Visual: la barreta en la rendija, astillas de pintura crema cayendo. Sonido: madera que cede con un crujido largo.
+7. 0:35–0:44 · El cuartito. Narración: "Adentro hay un cuartito… Y en la pared… rayitas. De cinco en cinco. Cientos." Visual: cuarto de dos por dos: catre tendido con cobija de cuadros, cubeta de plástico, y la cámara sube por una pared llena de rayitas de lápiz en grupos de cinco. Texto: "*Cientos*". Sonido: zumbido bajo, polvo, silencio.
+8. 0:44–0:53 · Las fotos. Narración: "Y fotos mías, pegadas con cinta… «Mi hermanita.»" Visual: tres fotos de Lorena (niña de primera comunión, graduación, boda) con cinta amarillenta; debajo de cada una, en pluma azul: "Mi hermanita". Texto: "«Mi *hermanita*»". Sonido: cinta que se despega sola un poco.
+9. 0:53–0:56 · Negación. Narración: "Yo no tengo hermanas." Visual: Lorena de espaldas en el marco de la puertita, inmóvil. Texto: sin subtítulo, rótulo "NO TENGO HERMANAS". Sonido: mudo.
+10. 0:56–1:05 · El recuerdo. Narración: "Y me acordé… un plato de más… para las ánimas… y lo subía. Y los toquidos… eran los tubos." Visual (look de película vieja): la mamá joven subiendo la escalera con un plato de frijoles tapado con una servilleta; la niña Lorena mirando desde la mesa. Texto: "para las *ánimas*". Sonido: piano triste muy bajo, tres toquidos lejanos dentro del recuerdo.
+11. 1:05–1:11 · La conexión. Narración: "Mi mamá tuvo otra hija. Y la escondió de mí treinta años." Visual: el plato en el piso del pasillo de arriba, frente al ropero, en el recuerdo; corte al presente, mismo encuadre, vacío. Texto: "*Treinta* años". Sonido: latido grave único.
+12. 1:11–1:19 · El vacío. Narración: "El cuarto estaba vacío. Volvimos a poner el ropero. Mi mamá ya no me contesta el teléfono." Visual: el catre tendido, la cobija doblada perfecto; corte al celular con "Mamá · 14 llamadas perdidas". Texto: "*Vacío*". Sonido: tono de llamada que nadie contesta.
+13. 1:19–1:24 · Toño. Narración: "Y mi hijo de cuatro años ya aprendió a tocar así. Tres veces. Bajito." Visual: Toño de espaldas con su pijama de dinosaurios, tocando con el puño la pared del pasillo (no el ropero: otra pared). Sonido: tres toquidos chiquitos.
+14. 1:24–1:31 · La respuesta. Narración: "Le pregunté quién le enseñó. «La señora. Dice que ella también vive aquí… nomás se cambió de cuarto.»" Visual: plano largo del pasillo de noche con todas las puertas cerradas; bajo una de ellas (no la del ropero), la luz se corta un instante, como si alguien pasara. Texto: "se cambió de *cuarto*". Sonido: mudo, luego un solo toquido, muy lejano.
+15. 1:31–1:36 · Cierre. Narración: "Síguenos. Y si en tu casa hay una pared que suena hueca… no toques." Visual: pantalla final sobre una pared crema. Texto: "SÍGUEME". Sonido: un toquido. Corte a negro.
 
 ### Voz en off
-- **Narradora (mamá):** mujer de 30 y tantos, tono íntimo y cansado, como quien lo cuenta en la cocina a medianoche. Ritmo pausado en las fechas; las palabras "Tres" y "Desde adentro" casi en susurro.
-- **Lectura del dibujo** ("Mamá sigue ahí adentro. Ya no nos abre."): la misma narradora, pero en susurro con eco, más lenta.
-- **Sofi:** voz femenina con el tono subido (niña de 6), suave, sin llanto; pregunta de verdad, no da miedo ella: da miedo la situación.
+- **Narradora (Lorena):** mujer de 30 y tantos, voz baja y cansada, como si lo contara sentada en las escaleras de esa misma casa. Nada de voz de locutor: frases que se arrastran un poco, respiraciones audibles, alguna palabra que se le corta.
+- **Dirección línea por línea:**
+  - "La casa donde crecí tiene una puerta que no está en los planos…" → tono normal, casi plano. Pausa de 1 s. "…y solo se abre desde adentro." → más bajo, como si le diera pena decirlo.
+  - "Se quedó callada. No sé, como diez segundos." → con un titubeo real en "No sé", como quien calcula.
+  - "«Vuelve a poner el ropero. Y si tocan… no contestes.»" → imitando a la mamá sin exagerar: voz más seca y más grave; pausa de 1 s antes de "no contestes".
+  - "Se fue con mi tía al rancho y ya." → con un poco de resentimiento en "y ya".
+  - "Esa noche tocaron. Tres veces. Bajito. Desde adentro." → susurro; cada frase separada por medio segundo. Que se oigan los toquidos entre "Tres veces" y "Bajito".
+  - "Cientos." → se le va el aire; casi no se oye.
+  - "«Mi hermanita.»" → leído despacio, como quien lee algo escrito a mano. Pausa de 1 s después.
+  - "Yo no tengo hermanas." → firme, a la defensiva, como si alguien se lo discutiera.
+  - "Decía que era para las ánimas… y lo subía." → se quiebra en "lo subía": la voz sube de tono y se rompe, porque lo entiende mientras lo dice.
+  - "Mi mamá tuvo otra hija. Y la escondió de mí treinta años." → despacio, sin llorar, con la garganta cerrada. Pausa de 1 s después.
+  - "Mi mamá ya no me contesta el teléfono." → muy bajo, cansado.
+  - "«La señora. Dice que ella también vive aquí…»" → la narradora repite lo que dijo el niño con su propia voz, sin imitar a un niño, más lento. Pausa de 1 s. "…nomás se cambió de cuarto." → susurro casi sin voz.
+  - CTA → normal y bajo, sin entusiasmo: "Síguenos." Pausa breve. "Y si en tu casa hay una pared que suena hueca… no toques."
+- **Otras voces:** ninguna. La mamá y el niño se oyen solo a través de la narradora (como en un testimonio real, ella los cita).
 
 ### Prompts para imágenes o clips
-1. EN: Vertical 9:16, a freshly painted white hallway in a new two-story house, cardboard boxes stacked, a single bare bulb, at the end a door painted the exact same white as the wall, almost invisible, eerie quiet, soft cinematic light, muted palette with a hint of red. / ES: Vertical 9:16, pasillo blanco recién pintado en una casa nueva de dos pisos, cajas de cartón apiladas, un foco pelón, al fondo una puerta pintada del mismo blanco que la pared, casi invisible, silencio inquietante, luz cinematográfica suave, paleta apagada con un toque de rojo.
-2. EN: Child's drawing on a sheet on a little girl's knee inside a moving truck, red crayon, a long hallway with a door at the end, girl with straight bangs and two pigtails in purple bunny pajamas, warm dusk light. / ES: Dibujo infantil sobre la rodilla de una niña dentro de un camión de mudanza, crayón rojo, un pasillo largo con una puerta al fondo, niña de fleco recto y dos coletas con pijama morada de conejos, luz cálida de atardecer.
-3. EN: A tiny secret room, spotless, cold bluish white walls, no dust, a small wooden table with a shoebox full of children's drawings, unsettling stillness, single overhead light. / ES: Cuarto secreto pequeño, impecable, paredes blanco frío azulado, sin polvo, una mesita de madera con una caja de zapatos llena de dibujos infantiles, quietud inquietante, una sola luz cenital.
-4. EN: Close-up of a crayon family drawing in front of a house, four stick figures holding hands, the mother figure faded almost to an outline, date "2035" in red crayon in the corner. / ES: Primer plano de un dibujo de crayón de una familia frente a una casa, cuatro figuras de la mano, la figura de la mamá desvanecida casi hasta el contorno, fecha "2035" en crayón rojo en la esquina.
-5. EN: Final drawing in neat cursive handwriting, only three figures labeled "Papá, Mateo, Sofi", a small white door with a red bolt drawn in the corner, caption below in cursive. / ES: Último dibujo con letra cursiva bonita, solo tres figuras con los nombres "Papá, Mateo, Sofi", una pequeña puerta blanca con cerrojo rojo dibujada en la esquina, una frase en cursiva abajo.
-6. EN: Night hallway, an old wooden wardrobe pushed against a wall where a door hides, a thin line of light under it, shadow of small feet on the other side. / ES: Pasillo de noche, un ropero viejo de madera empujado contra la pared donde se esconde una puerta, una línea delgada de luz por debajo, sombra de unos pies pequeños del otro lado.
-7. EN: POV from inside the white room, looking at the closed door from a small table, the shadow of a child's feet under the door, cold light, deep silence. / ES: Punto de vista desde dentro del cuarto blanco, mirando la puerta cerrada desde una mesita, la sombra de los pies de una niña bajo la puerta, luz fría, silencio profundo.
+1. EN: Vertical 9:16, cream-painted upstairs hallway of an old 90s Mexican two-story house, terracotta tile floor, a small flush door with no handle and no lock, barely visible in the wall paint, bare yellow bulb, quiet and heavy atmosphere, cinematic, muted palette. / ES: Vertical 9:16, pasillo de arriba de una casa mexicana vieja de dos pisos pintado color crema, piso de mosaico terracota, una puerta chiquita sin perilla ni chapa, casi invisible en la pintura, foco amarillo pelón, ambiente pesado y quieto, cinematográfico, paleta apagada.
+2. EN: A man with black-framed glasses and a navy t-shirt dusted with white pushing a heavy dark wooden wardrobe with a mirror away from a wall, revealing a small hidden door, paint cans on the floor, warm bulb light. / ES: Hombre con lentes de armazón negro y camiseta azul marino con polvo blanco empujando un ropero pesado de madera oscura con espejo, descubriendo una puerta chiquita escondida, botes de pintura en el piso, luz cálida de foco.
+3. EN: Tiny two-by-two-meter hidden room, a neatly made cot with a red and black checkered blanket, a plastic bucket, a gray wall covered floor to ceiling with pencil tally marks in groups of five, cold gray light, no people, deeply unsettling stillness. / ES: Cuarto escondido de dos por dos, un catre bien tendido con cobija de cuadros roja y negra, una cubeta de plástico, una pared gris cubierta de piso a techo con rayitas de lápiz en grupos de cinco, luz gris fría, sin personas, quietud muy inquietante.
+4. EN: Three old family photos taped to a wall with yellowed tape: a girl in a white first communion dress, a graduation photo, a wedding photo, the same woman in all, handwritten in blue pen under each "Mi hermanita". / ES: Tres fotos familiares viejas pegadas en la pared con cinta amarillenta: una niña con vestido blanco de primera comunión, una foto de graduación, una de boda, la misma mujer en las tres, debajo de cada una escrito con pluma azul "Mi hermanita".
+5. EN: Faded 90s film look, a young mother with a low bun and a wine-colored cardigan carrying a covered plate of beans up the stairs at night, a little girl watching from the dinner table, warm grain, nostalgic and wrong. / ES: Look de película de los noventa, una mamá joven con chongo bajo y suéter vino subiendo la escalera de noche con un plato de frijoles tapado, una niña mirando desde la mesa, grano cálido, nostálgico y perturbador.
+6. EN: A four-year-old boy in green dinosaur pajamas and mismatched socks seen from behind, knocking softly with his small fist on a hallway wall at night, dim bulb, long shadows. / ES: Niño de cuatro años con pijama verde de dinosaurios y calcetines disparejos, visto de espaldas, tocando bajito con el puño en la pared del pasillo de noche, foco tenue, sombras largas.
+7. EN: Long night shot of a hallway with several closed doors, the light under one of them briefly interrupted as if someone passed inside, no figure visible, silence. / ES: Plano largo de noche de un pasillo con varias puertas cerradas, la luz bajo una de ellas se interrumpe un instante como si alguien pasara adentro, ninguna figura visible, silencio.
 
 ## Para el estudio
-- **Reutilizables de `estudio/README.md`:** `hall` (pasillo con luz bajo la puerta: escenas 2 y 11), `door` (puerta de cerca: gancho y escena 4), `perilla` (macro con la línea de luz, sirve para el cerrojo con `abrir` invertido o como inserto en la escena 11), `dark` (susurro del dibujo), `end` (cierre, `cierre: "SÍGUEME"`). Efectos útiles: `boom` en el gancho, `latido` en la escena 8, `rotulo:TRES` + `mudo` en la 9, `golpe_final` en la pregunta de Sofi, `pausa:1.0` antes de "Tres".
-- **Escenas nuevas a dibujar:** `pared_puerta` (puerta blanca casi invisible en la pared, cerrojo), `camion_dibujo` (rodilla de Sofi con la hoja y el crayón rojo), `cuarto_blanco` (cuarto limpio con mesita y caja; variante `cuarto_pov` mirando la puerta con sombra de pies bajo ella), `dibujo_familia` (con variante por año: `dibujo_familia:2028`, `:2031`, `:2035`, la mamá cada vez más tenue), `dibujo_final` (tres figuras, letra cursiva, puertita en la esquina; `S.FOCO` en la puertita), `ropero` (ropero contra la pared con línea de luz).
-- **Pronunciaciones:** 2028 = "dos mil veintiocho"; 2031 = "dos mil treinta y uno"; 2035 = "dos mil treinta y cinco"; 2037 = "dos mil treinta y siete". "Sofi" = SÓ-fi. "Andrés" con acento en la e. "Desarmador" completo, sin comerse la d final.
+- **Reutilizables de `estudio/escenas_la_puerta.py` y `estudio/README.md`:**
+  - `pared_puerta` (gancho y escena 4; quitarle el cerrojo visible del lado de afuera: "sin perilla, sin chapa").
+  - `ropero` (escenas 4 y 12).
+  - `desarmador` como base para la barreta (escena 6; cambiar la herramienta).
+  - `cuarto_blanco` como base del cuartito (cambiar a gris frío, quitar la mesita y poner catre, cubeta y rayitas).
+  - `mudanza` para la escena 3 (cajas al fondo) y `hall` para el pasillo de noche (escenas 5 y 14).
+  - `phone` para las llamadas perdidas, `photo` + `recuerdo` para el plato de las ánimas, `dark` y `end`.
+  - Se dejan de usar: `camion_dibujo`, `caja_dibujos`, `dibujo_familia`, `mama_clara`, `dibujo_final`, `dibujo_esquina`.
+- **Escenas nuevas a dibujar:**
+  - `llamada_mama`: celular con "Mamá" y cronómetro corriendo.
+  - `escritura`: escritura, taza y llavero de la Virgen.
+  - `rayitas`: pared con grupos de cinco (paneo vertical con `cam:tilt` o `cam:pull`).
+  - `fotos_hermanita`: tres fotos con cinta y la leyenda en pluma.
+  - `plato_animas`: recuerdo de la mamá en la escalera, con variante `plato_animas:vacio` para el presente.
+  - `nino_toca`: Toño de espaldas tocando la pared.
+  - `pasillo_puertas`: pasillo con varias puertas y la luz que se corta bajo una (animación: la luz baja al 0 % de 40 % a 55 % del segmento).
+- **Efectos sugeridos:** `title` + `cam:slam` en el gancho. `pasos` + `rotulo:1... 2... 3...` en los toquidos (cambiar el sonido de paso por toquido si el módulo lo permite: `sfx:toquido`). `mudo` + `sin_texto` en "Yo no tengo hermanas". `recuerdo` + `piano` en las ánimas. `latido` en "treinta años". `pausa:1.0` antes de "nomás se cambió de cuarto". `golpe_final` suave (sin stinger: solo corte a negro) en el cierre.
+- **Pronunciaciones:**
+  - "treinta años" completo, sin comerse la "s".
+  - "ánimas" → "Á-ni-mas", acento claro.
+  - "barreta" → "ba-RRE-ta".
+  - "nomás" → "no-MÁS", una sola palabra.
+  - "Joel" → "Jo-ÉL".
+- **Nota de originalidad:** ya no hay dibujos del futuro ni mamá que desaparece (eso se parecía a "3:07"). Ahora el miedo viene de la familia: una hermana escondida y una madre que huye.
+
+## Cambios
+- **Giro nuevo y más turbio:** antes eran dibujos del futuro con la mamá que se borra; era poético pero vago. Ahora es un secreto de familia que se entiende en una frase: "Mi mamá tuvo otra hija y la escondió de mí treinta años". El miedo es que tu familia no sea quien crees.
+- **Regla en los primeros 10 s:** "Si tocan… no contestes" llega en la segunda frase. El espectador sabe desde el principio que hay alguien adentro y que la mamá lo sabe.
+- **Detalles banales en lugar de imágenes literarias:** catre, cobija de cuadros, cubeta, rayitas de cinco en cinco, el plato "para las ánimas" y "eran los tubos". Son cosas que cualquiera recuerda de su infancia y que hacen creíble el testimonio.
+- **Tres escaladas claras:** los toquidos desde adentro, el cuarto con fotos de su vida y el hijo que aprende a tocar igual. Cada una es peor y trae un detalle nuevo.
+- **Final de ausencia y pregunta abierta:** el cuarto está vacío, la mamá no contesta y "se cambió de cuarto". No hay susto; queda la duda de dónde está y desde cuándo escucha.
