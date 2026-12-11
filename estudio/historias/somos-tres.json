@@ -1,0 +1,347 @@
+{
+ "titulo": "Somos tres",
+ "escenas_modulo": "escenas_somos_tres",
+ "voz": {
+  "voz": "es-MX-DaliaNeural",
+  "pausa_max": 0.22,
+  "normal": {
+   "rate": "+2%",
+   "pitch": "-2Hz",
+   "volume": "-5%"
+  },
+  "susurro": {
+   "rate": "-15%",
+   "pitch": "-8Hz",
+   "volume": "-15%"
+  },
+  "personajes": {
+   "bocina": {
+    "voz": "es-US-PalomaNeural",
+    "rate": "+4%",
+    "pitch": "+8Hz"
+   },
+   "andres": {
+    "voz": "es-MX-JorgeNeural",
+    "rate": "-18%",
+    "pitch": "-10Hz",
+    "volume": "-10%",
+    "eco": true
+   }
+  }
+ },
+ "ritmo": {
+  "entrada": 0.08,
+  "cola": 0.2,
+  "min": 1.6
+ },
+ "pronunciacion": {
+  "11:14": "once catorce",
+  "app": "ap",
+  "«Cuatro.»": "Cuatro."
+ },
+ "etiquetas": {
+  "1": "HISTORIA COMPLETA"
+ },
+ "cierre": "SÍGUENOS",
+ "partes": {
+  "1": [
+   [
+    "bocina:sala",
+    "Le pregunté a la bocina cuántas personas había en la casa.",
+    [
+     "title",
+     "cam:slam",
+     "sfx:activa",
+     "escucha",
+     "polvo",
+     "rotulo:SOMOS *TRES*"
+    ]
+   ],
+   [
+    "bocina:cerca",
+    "«Cuatro.»",
+    [
+     "voz:bocina",
+     "cam:punch",
+     "pausa:0.3",
+     "rotulo:SOMOS *TRES*"
+    ]
+   ],
+   [
+    "bocina:sala",
+    "Somos *tres*.",
+    [
+     "boom",
+     "cam:pull",
+     "polvo",
+     "rotulo:SOMOS *TRES*"
+    ]
+   ],
+   [
+    "pasillo_casa",
+    "Mi hijo Mateo dormía. Andrés, mi esposo, se estaba bañando.",
+    [
+     "cam:push",
+     "sfx:regadera",
+     "niebla:0.35",
+     "rayos:640,840"
+    ]
+   ],
+   [
+    "bocina:cerca",
+    "—¿Quiénes? —le pregunté.",
+    [
+     "cam:still",
+     "escucha",
+     "sfx:activa"
+    ]
+   ],
+   [
+    "bocina:cerca",
+    "«Lucía. Mateo. Andrés.»",
+    [
+     "voz:bocina",
+     "nombres",
+     "cam:push",
+     "sfx:bip@0.2"
+    ]
+   ],
+   [
+    "bocina:cerca",
+    "«Y un invitado *desconocido*.»",
+    [
+     "voz:bocina",
+     "invitado",
+     "cam:punch",
+     "boom",
+     "sfx:bip_alto@0.9",
+     "rotulo:UN *INVITADO*"
+    ]
+   ],
+   [
+    "busqueda:closet",
+    "Revisé los clósets,",
+    [
+     "descalzos",
+     "shake",
+     "cam:pan",
+     "sfx:closet@0.2",
+     "polvo"
+    ]
+   ],
+   [
+    "busqueda:cama",
+    "debajo de las camas,",
+    [
+     "descalzos",
+     "shake",
+     "cam:pan:izq",
+     "polvo"
+    ]
+   ],
+   [
+    "busqueda:cochera",
+    "la cochera. *Nadie*.",
+    [
+     "shake",
+     "cam:punch",
+     "sfx:cortina@0.1",
+     "polvo"
+    ]
+   ],
+   [
+    "bano_vapor",
+    "Andrés se rio desde el baño.",
+    [
+     "cam:push",
+     "sfx:regadera",
+     "niebla:0.4"
+    ]
+   ],
+   [
+    "bano_vapor",
+    "Dijo que la bocina andaba fallando desde el *martes*.",
+    [
+     "cam:foco",
+     "sfx:regadera",
+     "niebla:0.4",
+     "heart",
+     "rotulo:DESDE EL *MARTES*"
+    ]
+   ],
+   [
+    "puerta_lluvia",
+    "El martes. El día que volvió de la carretera tres horas *tarde*,",
+    [
+     "recuerdo",
+     "lluvia:fuerte",
+     "trueno",
+     "sfx:lluvia",
+     "sfx:trueno@0.9",
+     "cam:push"
+    ]
+   ],
+   [
+    "puerta_lluvia",
+    "empapado, diciendo que se le había ponchado una llanta.",
+    [
+     "recuerdo",
+     "lluvia:fuerte",
+     "sfx:lluvia",
+     "cam:foco"
+    ]
+   ],
+   [
+    "cafe_bocina",
+    "Desde el martes, la bocina ya no le dice «Buenos días, Andrés».",
+    [
+     "cam:pan",
+     "polvo"
+    ]
+   ],
+   [
+    "cafe_bocina",
+    "«Buenos días.»",
+    [
+     "voz:bocina",
+     "cam:foco",
+     "sfx:activa"
+    ]
+   ],
+   [
+    "bano_vapor",
+    "Desde el martes, no canta en la regadera.",
+    [
+     "cam:still",
+     "mudo",
+     "sfx:regadera"
+    ]
+   ],
+   [
+    "cama_almohadas",
+    "Y esa noche me preguntó, riéndose, cuál era *su lado* de la cama.",
+    [
+     "cam:push",
+     "silence",
+     "rotulo:¿CUÁL ES *SU LADO*?"
+    ]
+   ],
+   [
+    "app_historial",
+    "Abrí el historial de la app.",
+    [
+     "cam:slam",
+     "dof"
+    ]
+   ],
+   [
+    "app_historial",
+    "Martes, 11:14 de la noche:",
+    [
+     "cam:foco",
+     "dof",
+     "latido",
+     "rotulo:11:14 · *INVITADO*"
+    ]
+   ],
+   [
+    "app_historial",
+    "«Voz no reconocida. Registrada como *invitado*.»",
+    [
+     "voz:bocina",
+     "cam:foco",
+     "dof",
+     "heart",
+     "rotulo:11:14 · *INVITADO*"
+    ]
+   ],
+   [
+    "app_historial",
+    "Cada orden que ha dado Andrés desde entonces… *invitado*.",
+    [
+     "scroll",
+     "sfx:scroll",
+     "cam:push",
+     "dof",
+     "heart"
+    ]
+   ],
+   [
+    "celular_buro",
+    "Su celular sí está en la casa. Por eso la bocina lo cuenta.",
+    [
+     "cam:push",
+     "silence"
+    ]
+   ],
+   [
+    "celular_buro",
+    "Pero la voz que lo usa… yo *nunca* la había oído.",
+    [
+     "cam:foco",
+     "boom",
+     "rotulo:NUNCA LA HABÍA *OÍDO*"
+    ]
+   ],
+   [
+    "cama_cenital",
+    "Ahora estoy acostada. Él está a mi lado, con los ojos cerrados.",
+    [
+     "cam:still",
+     "mudo",
+     "respira"
+    ]
+   ],
+   [
+    "cama_cenital",
+    "Sin abrirlos, susurra:",
+    [
+     "cam:foco",
+     "mudo",
+     "respira"
+    ]
+   ],
+   [
+    "cama_cenital",
+    "«Amor… dile a la bocina que se *apague*.»",
+    [
+     "voz:andres",
+     "mudo",
+     "cam:foco",
+     "shake"
+    ]
+   ],
+   [
+    "bocina:buro",
+    "La luz azul se enciende *sola*.",
+    [
+     "silence",
+     "sola",
+     "cam:punch",
+     "sfx:activa@0.6",
+     "pausa:0.4"
+    ]
+   ],
+   [
+    "cama_cenital",
+    "«Lo siento, invitado. No tienes *permiso*.»",
+    [
+     "voz:bocina",
+     "abrir_ojos",
+     "cam:punch",
+     "sfx:niega",
+     "golpe_final"
+    ]
+   ],
+   [
+    "fin_bocina",
+    "Síguenos. Y esta noche, pregúntale a tu casa cuántos son.",
+    [
+     "end",
+     "next:¿CUÁNTOS SON EN TU CASA?",
+     "sfx:activa@3.6"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,358 @@
+{
+ "titulo": "Audio de mañana",
+ "escenas_modulo": "escenas_audio_de_manana",
+ "voz": {
+  "voz": "es-MX-DaliaNeural",
+  "pausa_max": 0.22,
+  "normal": {
+   "rate": "+2%",
+   "pitch": "-2Hz",
+   "volume": "-5%"
+  },
+  "susurro": {
+   "rate": "-15%",
+   "pitch": "-8Hz",
+   "volume": "-15%"
+  },
+  "personajes": {
+   "tomas": {
+    "voz": "es-MX-JorgeNeural",
+    "rate": "-4%",
+    "pitch": "+6Hz"
+   },
+   "dani_futuro": {
+    "voz": "es-MX-DaliaNeural",
+    "rate": "-16%",
+    "pitch": "-12Hz",
+    "volume": "-10%",
+    "eco": true
+   }
+  }
+ },
+ "ritmo": {
+  "entrada": 0.08,
+  "cola": 0.2,
+  "min": 1.6
+ },
+ "pronunciacion": {
+  "11:52": "once cincuenta y dos",
+  "11:51": "once cincuenta y uno",
+  "11:30": "once y media",
+  "11 de diciembre": "once de diciembre",
+  "Hoy es 10": "Hoy es diez",
+  "tac… tac…": "tac... tac...",
+  "WhatsApp": "guatsap"
+ },
+ "etiquetas": {
+  "1": "HISTORIA COMPLETA"
+ },
+ "cierre": "SÍGUENOS",
+ "partes": {
+  "1": [
+   [
+    "chat_audio:1",
+    "Mi hermano me mandó un audio a las *11:52*…",
+    [
+     "title",
+     "cam:slam",
+     "sfx:notif",
+     "dof",
+     "rotulo:GRABADO *MAÑANA*"
+    ]
+   ],
+   [
+    "chat_audio:1",
+    "…y WhatsApp dice que lo grabó *mañana*.",
+    [
+     "title",
+     "boom",
+     "cam:foco",
+     "dof",
+     "rotulo:GRABADO *MAÑANA*"
+    ]
+   ],
+   [
+    "chat_fecha",
+    "Fecha: *11 de diciembre*. Hoy es 10.",
+    [
+     "cam:punch",
+     "dof"
+    ]
+   ],
+   [
+    "dani_cara",
+    "Le doy play. Es Tomás, con viento de fondo…",
+    [
+     "cam:push",
+     "dof",
+     "polvo",
+     "audio",
+     "sfx:viento"
+    ]
+   ],
+   [
+    "dani_cara",
+    "…y un *tac… tac…* metálico.",
+    [
+     "cam:foco",
+     "dof",
+     "audio",
+     "mudo",
+     "sfx:tactac@0.5"
+    ]
+   ],
+   [
+    "chat_audio:1",
+    "«Dani, mañana no me dejes ir por la avenida.»",
+    [
+     "voz:tomas",
+     "prog:0,0.5",
+     "cam:push",
+     "dof",
+     "sfx:viento"
+    ]
+   ],
+   [
+    "chat_audio:1",
+    "«Mándame por el *puente*. Prométemelo.»",
+    [
+     "voz:tomas",
+     "prog:0.5,1",
+     "cam:foco",
+     "dof",
+     "heart",
+     "rotulo:MÁNDAME POR EL *PUENTE*"
+    ]
+   ],
+   [
+    "galeria_foto",
+    "Tomás nunca me dice *Dani*. Me dice flaca.",
+    [
+     "cam:pan",
+     "dof",
+     "silence"
+    ]
+   ],
+   [
+    "dani_cara",
+    "Pero se oía *asustado*.",
+    [
+     "cam:tilt",
+     "dof",
+     "mirada_fija"
+    ]
+   ],
+   [
+    "tomas_dormido",
+    "Voy a su cuarto. Está dormido.",
+    [
+     "cam:push",
+     "mudo",
+     "sfx:respira_tomas",
+     "polvo"
+    ]
+   ],
+   [
+    "tomas_dormido",
+    "No ha grabado *nada*.",
+    [
+     "cam:foco",
+     "mudo",
+     "sfx:respira_tomas",
+     "rotulo:NO HA GRABADO *NADA*"
+    ]
+   ],
+   [
+    "puente_dia",
+    "Al otro día lo convenzo. Se va a trabajar por el puente.",
+    [
+     "cam:pan",
+     "niebla:0.4",
+     "sfx:motor"
+    ]
+   ],
+   [
+    "puente_dia",
+    "No pasa *nada*.",
+    [
+     "cam:pull",
+     "niebla:0.4"
+    ]
+   ],
+   [
+    "reloj:11:52",
+    "A las *11:52* llega otro audio.",
+    [
+     "cam:punch",
+     "minuto",
+     "sfx:vibra@0.45",
+     "silence"
+    ]
+   ],
+   [
+    "chat_audio:2",
+    "Fecha: *mañana*, otra vez.",
+    [
+     "cam:slam",
+     "dof",
+     "boom",
+     "sfx:notif"
+    ]
+   ],
+   [
+    "chat_audio:2",
+    "«No me dejes salir temprano. A las once y media.»",
+    [
+     "voz:tomas",
+     "prog:0,0.6",
+     "cam:push",
+     "dof",
+     "sfx:viento",
+     "sfx:tac@1.2"
+    ]
+   ],
+   [
+    "chat_audio:2",
+    "«Ni un minuto *antes*.»",
+    [
+     "voz:tomas",
+     "prog:0.6,1",
+     "cam:foco",
+     "dof",
+     "sfx:tac@0.3",
+     "rotulo:NI UN MINUTO *ANTES*"
+    ]
+   ],
+   [
+    "llaves",
+    "Le escondo las llaves de la moto.",
+    [
+     "cam:push",
+     "heart"
+    ]
+   ],
+   [
+    "tomas_casco",
+    "Sale a las *11:30*, enojado.",
+    [
+     "cam:pull",
+     "sfx:portazo@1.6"
+    ]
+   ],
+   [
+    "dani_cara:pasillo",
+    "Y entonces lo entiendo.",
+    [
+     "cam:still",
+     "dof",
+     "silence",
+     "mirada_fija"
+    ]
+   ],
+   [
+    "dani_cara:pasillo",
+    "Si hubiera salido temprano, habría cruzado el puente a las once.",
+    [
+     "cam:foco",
+     "dof",
+     "heart",
+     "mirada_fija"
+    ]
+   ],
+   [
+    "onda_roja",
+    "Los audios no lo están salvando… lo están *acomodando*.",
+    [
+     "cam:punch",
+     "boom",
+     "aberracion",
+     "rotulo:LO ESTÁN *ACOMODANDO*"
+    ]
+   ],
+   [
+    "puente_noche",
+    "Por el puente. A las 11:30. Para llegar justo a las *11:52*.",
+    [
+     "cam:push",
+     "moto",
+     "niebla:0.7",
+     "lluvia",
+     "rotulo:11:30 → *11:52*"
+    ]
+   ],
+   [
+    "puente_noche",
+    "Y ese *tac… tac…* son las juntas del puente.",
+    [
+     "cam:foco",
+     "moto",
+     "niebla:0.7",
+     "lluvia",
+     "shake",
+     "sfx:tac@0.6",
+     "sfx:tac@1.25",
+     "rotulo:11:30 → *11:52*"
+    ]
+   ],
+   [
+    "llamada",
+    "Le marco. No *contesta*.",
+    [
+     "cam:push",
+     "dof",
+     "sin_resp",
+     "sfx:tono"
+    ]
+   ],
+   [
+    "chat_audio:3",
+    "Me llega un audio nuevo. De su número.",
+    [
+     "cam:slam",
+     "dof",
+     "mudo",
+     "sfx:notif"
+    ]
+   ],
+   [
+    "chat_audio:3",
+    "Grabado *pasado mañana*.",
+    [
+     "cam:foco",
+     "dof",
+     "mudo",
+     "rotulo:GRABADO *14 DIC*"
+    ]
+   ],
+   [
+    "chat_audio:3",
+    "No es su voz… es *la mía*.",
+    [
+     "cam:punch",
+     "dof",
+     "stinger",
+     "prog:0,0.25"
+    ]
+   ],
+   [
+    "onda_roja:final",
+    "«Ya no le hagas caso a los *audios*.»",
+    [
+     "voz:dani_futuro",
+     "mudo",
+     "cam:still",
+     "golpe_final"
+    ]
+   ],
+   [
+    "end",
+    "Síguenos. La próxima historia también llega por WhatsApp.",
+    [
+     "end",
+     "next:¿Y SI TE LLEGA A TI?",
+     "sfx:tac@3.5"
+    ]
+   ]
+  ]
+ }
+}

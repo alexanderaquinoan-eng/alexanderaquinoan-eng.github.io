@@ -1,0 +1,65 @@
+{
+ "titulo": "Recalculando",
+ "escenas_modulo": "escenas_recalculando",
+ "voz": {
+  "voz": "es-MX-DaliaNeural",
+  "pausa_max": 0.2,
+  "normal": {"rate": "+2%", "pitch": "-3Hz", "volume": "-8%"},
+  "susurro": {"rate": "-18%", "pitch": "-8Hz", "volume": "-18%"},
+  "personajes": {
+   "gps": {"voz": "es-CO-SalomeNeural", "rate": "+4%", "pitch": "+0Hz", "volume": "-6%"},
+   "rocio": {"voz": "es-US-PalomaNeural", "rate": "-14%", "pitch": "-6Hz", "volume": "-10%", "eco": true},
+   "rocio_suplica": {"voz": "es-US-PalomaNeural", "rate": "-6%", "pitch": "-2Hz", "volume": "-6%", "eco": true},
+   "rocio_susurro": {"voz": "es-US-PalomaNeural", "rate": "-26%", "pitch": "-8Hz", "volume": "-22%", "eco": true},
+   "narra_lenta": {"voz": "es-MX-DaliaNeural", "rate": "-8%", "pitch": "-3Hz", "volume": "-8%"},
+   "pasajero": {"voz": "es-MX-JorgeNeural", "rate": "-10%", "pitch": "-8Hz", "volume": "-6%"},
+   "marisol": {"voz": "es-PE-CamilaNeural", "rate": "-6%", "pitch": "-3Hz", "volume": "-6%"}
+  }
+ },
+ "ritmo": {"entrada": 0.08, "cola": 0.2, "min": 1.6},
+ "pronunciacion": {
+  "300 metros": "trescientos metros",
+  "2:20": "dos veinte",
+  "GPS": "ge pe ese",
+  "app": "ap"
+ },
+ "etiquetas": {"1": "HISTORIA COMPLETA"},
+ "cierre": "SÍGUENOS",
+ "partes": {
+  "1": [
+   ["gps:izquierda", "«En 300 metros, gire a la *izquierda.*»", ["title", "voz:gps", "cam:slam", "sfx:tono_gps", "sfx:motor", "rotulo:A LA IZQUIERDA HAY UN *BARRANCO*"]],
+   ["curva", "El GPS me dijo eso… y a la izquierda solo hay *barranco.*", ["title", "boom", "cam:punch", "niebla:0.5", "sfx:motor", "rotulo:A LA IZQUIERDA HAY UN *BARRANCO*"]],
+   ["tablero:2:20", "Eran las *2:20.* Mi último viaje de la noche.", ["cam:push", "sfx:intermitente", "sfx:motor"]],
+   ["app:perfil", "El pasajero *no tenía foto.*", ["cam:punch", "sfx:motor"]],
+   ["app:perfil", "Un solo viaje en la app… de *hace un año.*", ["cam:foco", "latido"]],
+   ["retrovisor", "Se sentó detrás de mí. No del otro lado.", ["cam:push", "sfx:puerta_carro", "sfx:motor"]],
+   ["retrovisor:boca", "*Detrás.*", ["mudo", "cam:foco", "pausa:0.3"]],
+   ["bifurcacion", "—Váyase por la libre, señorita. Es más rápido.", ["voz:pasajero", "cam:push", "niebla:0.6", "sfx:motor"]],
+   ["bifurcacion:libre", "Le hice caso.", ["cam:pan", "niebla:0.6", "sfx:grava"]],
+   ["gps:recalcula", "Y el GPS cambió de voz. Ya no era la de siempre.", ["cam:push", "static", "sfx:estatica", "sfx:motor", "lluvia"]],
+   ["gps:recalcula", "Era una mujer. *Cansada.*", ["cam:foco", "heart", "lluvia", "sfx:lluvia_carro"]],
+   ["gps:recalcula", "«Recalculando… Gire a la izquierda.»", ["voz:rocio", "cam:still", "sfx:estatica", "lluvia", "sfx:lluvia_carro"]],
+   ["curva", "Barranco. Oscuridad. Seguí *derecho.*", ["cam:pan:izq", "niebla:0.7", "lluvia", "sfx:lluvia_carro", "sfx:motor"]],
+   ["gps:recalcula", "«Recalculando.»", ["voz:rocio", "cam:punch", "sfx:tono_gps", "lluvia"]],
+   ["retrovisor", "Cada vez que él hablaba… *ella recalculaba.*", ["cam:tilt", "heart", "lluvia", "sfx:lluvia_carro"]],
+   ["retrovisor:boca", "—¿Siempre maneja *sola*?", ["voz:pasajero", "silence", "cam:foco"]],
+   ["gps:suplica", "«Gire. Ahora. *Por favor.*»", ["voz:rocio_suplica", "shake", "cam:punch", "lluvia", "sfx:tono_gps", "rotulo:*POR FAVOR*"]],
+   ["cinturon", "Por el retrovisor vi su mano.", ["respira", "cam:tilt", "luz_parpadea"]],
+   ["cinturon:suelta", "*Desabrochando* el cinturón.", ["respira", "silence", "cam:tilt", "sfx:clic_cinturon@0.5"]],
+   ["curva:giro", "*Giré.*", ["stinger", "shake", "cam:punch", "lluvia:fuerte", "sfx:llantas@0.3", "rotulo:*GIRÉ*", "sin_texto"]],
+   ["brecha", "No era barranco. Era una brecha…", ["cam:pull", "niebla:0.6", "sfx:grava", "sirena:lejos"]],
+   ["brecha", "…que bajaba directo a un *retén.*", ["cam:push", "patrulla", "sirena:lejos", "sfx:grava"]],
+   ["brecha:huye", "La puerta de atrás se abrió antes de que frenara.", ["voz:narra_lenta", "patrulla", "shake", "cam:punch", "sfx:frenazo"]],
+   ["brecha:huye", "Él se perdió entre los *árboles.*", ["patrulla", "cam:pan", "sfx:pasos_monte", "sirena:lejos"]],
+   ["oficial", "Una oficial me ayudó a bajar. Miró mi celular.", ["patrulla", "linterna:suave", "cam:push"]],
+   ["gps:llegaste", "Y la voz dijo, bajito:", ["mudo", "cam:still"]],
+   ["gps:llegaste", "«Ya *llegaste.*»", ["voz:rocio_susurro", "mudo", "pausa:0.5", "cam:foco"]],
+   ["oficial:boca", "La oficial se tapó la boca.", ["patrulla", "piano", "cam:push"]],
+   ["oficial:boca", "—Esa es mi *hermana.*", ["voz:marisol", "patrulla", "piano", "cam:foco"]],
+   ["foto", "—Manejaba de noche… y desapareció en *la libre.* Hace un año.", ["voz:marisol", "piano", "cam:push"]],
+   ["app:aceptar", "Ayer, ese pasajero pidió *otro viaje.*", ["silence", "cam:push", "sfx:notificacion"]],
+   ["app:aceptar", "La app me lo volvió a *asignar.*", ["golpe_final", "cam:foco", "heart", "rotulo:*ACEPTAR*"]],
+   ["end", "Síguenos. La próxima historia… no la vas a escuchar en el *coche.*", ["end", "mudo", "pausa:0.5", "sfx:tono_gps@0.1", "next:NUEVA HISTORIA PRONTO"]]
+  ]
+ }
+}

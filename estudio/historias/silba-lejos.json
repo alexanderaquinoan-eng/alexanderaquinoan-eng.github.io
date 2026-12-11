@@ -1,0 +1,331 @@
+{
+ "titulo": "Silba lejos",
+ "escenas_modulo": "escenas_silba_lejos",
+ "voz": {
+  "voz": "es-MX-DaliaNeural",
+  "pausa_max": 0.18,
+  "normal": {
+   "rate": "-4%",
+   "pitch": "-3Hz",
+   "volume": "-8%"
+  },
+  "susurro": {
+   "rate": "-15%",
+   "pitch": "-6Hz",
+   "volume": "-18%"
+  },
+  "personajes": {
+   "abuelo": {
+    "voz": "es-VE-SebastianNeural",
+    "rate": "-18%",
+    "pitch": "-12Hz"
+   },
+   "abuelo_frio": {
+    "voz": "es-VE-SebastianNeural",
+    "rate": "-10%",
+    "pitch": "-16Hz",
+    "volume": "-12%"
+   },
+   "silbon": {
+    "voz": "es-MX-JorgeNeural",
+    "rate": "-12%",
+    "pitch": "-28Hz",
+    "volume": "-10%",
+    "eco": true
+   }
+  }
+ },
+ "ritmo": {
+  "entrada": 0.08,
+  "cola": 0.18,
+  "min": 1.6
+ },
+ "pronunciacion": {
+  "hato": "ato",
+  "11:40": "once y cuarenta"
+ },
+ "etiquetas": {
+  "1": "HISTORIA COMPLETA"
+ },
+ "cierre": "SÍGUENOS",
+ "partes": {
+  "1": [
+   [
+    "sabana_noche",
+    "Mi abuelo dice que si el silbido se oye lejos, ya lo tienes *encima*…",
+    [
+     "title",
+     "mudo",
+     "cam:slam",
+     "rotulo:LEJOS = *ENCIMA*",
+     "sfx:silbido_lejos",
+     "niebla:0.5"
+    ]
+   ],
+   [
+    "sabana_noche",
+    "…y anoche lo oí *lejísimos.*",
+    [
+     "title",
+     "boom",
+     "cam:punch",
+     "rotulo:LEJOS = *ENCIMA*",
+     "niebla:0.5"
+    ]
+   ],
+   [
+    "casa_hato",
+    "En el hato, todos saben la regla.",
+    [
+     "cam:push",
+     "sfx:noche",
+     "polvo"
+    ]
+   ],
+   [
+    "casa_hato",
+    "Cerca es lejos. *Lejos es cerca.*",
+    [
+     "cam:punch",
+     "rotulo:CERCA = LEJOS",
+     "sfx:noche",
+     "polvo"
+    ]
+   ],
+   [
+    "reloj_pared:11:40",
+    "Desde que me vine a vivir con él, cada noche pasa lo mismo.",
+    [
+     "cam:pull",
+     "sfx:tictac"
+    ]
+   ],
+   [
+    "reloj_pared:11:40",
+    "A las *once y cuarenta* suena el silbido.",
+    [
+     "cam:foco",
+     "rotulo:11:40",
+     "sfx:tictac"
+    ]
+   ],
+   [
+    "monte_noche",
+    "Do, re, mi, fa… subiendo.",
+    [
+     "cam:push",
+     "niebla:0.6",
+     "sfx:silbido_escala",
+     "rotulo:DO-RE-MI-FA…"
+    ]
+   ],
+   [
+    "abuelo_silba",
+    "Y mi abuelo sale al corredor y le contesta.",
+    [
+     "cam:pan",
+     "sfx:noche",
+     "rayos:300,560"
+    ]
+   ],
+   [
+    "abuelo_silba",
+    "Dos notas cortas. Como quien llama a un *perro.*",
+    [
+     "cam:foco",
+     "sfx:dos_notas@0.05",
+     "rayos:300,560"
+    ]
+   ],
+   [
+    "abuelo_cara",
+    "«Así lo espanto, mija.»",
+    [
+     "voz:abuelo",
+     "cam:push"
+    ]
+   ],
+   [
+    "chinchorro_corredor",
+    "Hace una semana me sacó el chinchorro al corredor.",
+    [
+     "cam:pull",
+     "sfx:chinchorro",
+     "niebla:0.4"
+    ]
+   ],
+   [
+    "chinchorro_corredor",
+    "\"Por el calor\", dijo.",
+    [
+     "cam:tilt",
+     "rotulo:«POR EL CALOR»",
+     "sfx:chinchorro",
+     "niebla:0.4"
+    ]
+   ],
+   [
+    "fotos_pared",
+    "Mi abuelo tiene noventa y un años.",
+    [
+     "cam:push",
+     "polvo"
+    ]
+   ],
+   [
+    "fotos_pared",
+    "Enterró a sus cinco hermanos, a mi abuela y a mi mamá.",
+    [
+     "cam:pan",
+     "foto_a_foto",
+     "sfx:golpes_fotos",
+     "polvo",
+     "rotulo:*7* TUMBAS"
+    ]
+   ],
+   [
+    "fotos_pared",
+    "A él *nunca* le ha pasado nada.",
+    [
+     "cam:foco",
+     "latido",
+     "polvo",
+     "rotulo:*7* TUMBAS"
+    ]
+   ],
+   [
+    "chinchorro_corredor:yuli",
+    "Anoche el silbido sonó *lejísimos.*",
+    [
+     "abre",
+     "cam:punch",
+     "sfx:silbido_debil@0.3",
+     "rotulo:*LEJÍSIMOS*",
+     "niebla:0.5"
+    ]
+   ],
+   [
+    "monte_noche:silbon",
+    "Y después, en el monte, algo empezó a contar.",
+    [
+     "silence",
+     "cam:push",
+     "sfx:huesos",
+     "niebla:0.7"
+    ]
+   ],
+   [
+    "chinchorro_corredor:yuli",
+    "Despacio. Como piedritas cayendo en un *saco.*",
+    [
+     "mira",
+     "heart",
+     "sfx:huesos",
+     "cam:tilt",
+     "niebla:0.5"
+    ]
+   ],
+   [
+    "abuelo_puerta",
+    "Mi abuelo salió con la linterna. Silbó sus dos notas.",
+    [
+     "heart",
+     "cam:push",
+     "sfx:dos_notas@2.6"
+    ]
+   ],
+   [
+    "abuelo_puerta",
+    "Y no alumbró el monte…",
+    [
+     "gira",
+     "silence",
+     "cam:still",
+     "heart"
+    ]
+   ],
+   [
+    "linterna_pov",
+    "Me *alumbró* a mí.",
+    [
+     "mudo",
+     "pausa:1.0",
+     "stinger",
+     "shake",
+     "linterna",
+     "rotulo:ME *ALUMBRÓ* A MÍ",
+     "rayos:610,880"
+    ]
+   ],
+   [
+    "silbon_monte",
+    "Nunca lo estuvo espantando.",
+    [
+     "silence",
+     "cam:pull",
+     "niebla:0.6",
+     "rotulo:LE DECÍA *DÓNDE*"
+    ]
+   ],
+   [
+    "silbon_monte",
+    "Le estaba diciendo *dónde.*",
+    [
+     "boom",
+     "cam:punch",
+     "niebla:0.6",
+     "rotulo:LE DECÍA *DÓNDE*"
+    ]
+   ],
+   [
+    "monte_noche:silbon",
+    "Del monte salió una voz ronca:",
+    [
+     "mudo",
+     "cam:foco",
+     "niebla:0.45"
+    ]
+   ],
+   [
+    "dark",
+    "«Ya casi. Falta *una.*»",
+    [
+     "voz:silbon",
+     "mudo",
+     "cam:push",
+     "niebla:0.5",
+     "aberracion"
+    ]
+   ],
+   [
+    "abuelo_apaga",
+    "Mi abuelo apagó la linterna. Sin mirarme, dijo:",
+    [
+     "clic",
+     "sfx:clic@1.1",
+     "dof",
+     "cam:push"
+    ]
+   ],
+   [
+    "abuelo_apaga",
+    "«Perdóname, mija. Era tú *o yo.*»",
+    [
+     "voz:abuelo_frio",
+     "golpe_final",
+     "rotulo:TÚ *O YO*",
+     "cam:push"
+    ]
+   ],
+   [
+    "end",
+    "Síguenos. La próxima historia… se escucha antes de verse.",
+    [
+     "end",
+     "next:SE ESCUCHA ANTES DE VERSE",
+     "sfx:silbido_oido@0.3"
+    ]
+   ]
+  ]
+ }
+}

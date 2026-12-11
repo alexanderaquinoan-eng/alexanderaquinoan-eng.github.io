@@ -1,0 +1,297 @@
+{
+ "titulo": "Fotos mías dormida",
+ "escenas_modulo": "escenas_fotos_mias",
+ "voz": {
+  "voz": "es-MX-DaliaNeural",
+  "pausa_max": 0.2,
+  "normal": {
+   "rate": "-3%",
+   "pitch": "-2Hz",
+   "volume": "-8%"
+  },
+  "susurro": {
+   "rate": "-14%",
+   "pitch": "-5Hz",
+   "volume": "-20%"
+  },
+  "personajes": {
+   "fria": {
+    "voz": "es-MX-DaliaNeural",
+    "rate": "-8%",
+    "pitch": "-8Hz",
+    "volume": "-12%"
+   },
+   "baja": {
+    "voz": "es-MX-DaliaNeural",
+    "rate": "-8%",
+    "pitch": "-4Hz",
+    "volume": "-14%"
+   }
+  }
+ },
+ "ritmo": {
+  "entrada": 0.08,
+  "cola": 0.2,
+  "min": 1.7
+ },
+ "pronunciacion": {
+  "2:50": "dos cincuenta",
+  "21": "veintiún"
+ },
+ "etiquetas": {
+  "1": "HISTORIA COMPLETA"
+ },
+ "cierre": "SÍGUENOS",
+ "partes": {
+  "1": [
+   [
+    "foto_dormida:1",
+    "Llevo tres semanas recibiendo fotos mías *dormida*…",
+    [
+     "title",
+     "cam:slam",
+     "sfx:obturador",
+     "rotulo:FOTOS MÍAS *DORMIDA*"
+    ]
+   ],
+   [
+    "foto_dormida:1",
+    "…tomadas desde *dentro* de mi cuarto.",
+    [
+     "title",
+     "boom",
+     "cam:punch",
+     "rotulo:FOTOS MÍAS *DORMIDA*"
+    ]
+   ],
+   [
+    "notif:250",
+    "Una cada noche. Siempre a las *2:50.*",
+    [
+     "sfx:vibra@0.2",
+     "cam:punch",
+     "aberracion"
+    ]
+   ],
+   [
+    "notif:mira",
+    "Siempre de un número desconocido. Y siempre el mismo mensaje:",
+    [
+     "sfx:zumbido",
+     "cam:push"
+    ]
+   ],
+   [
+    "notif:mira",
+    "«Mira bien.»",
+    [
+     "voz:fria",
+     "mudo",
+     "pausa:0.3",
+     "cam:still",
+     "rotulo:*MIRA BIEN*"
+    ]
+   ],
+   [
+    "camara_entrada",
+    "Cambié la chapa. Puse una cámara en la entrada.",
+    [
+     "sfx:chapa@0.2",
+     "cam:pan"
+    ]
+   ],
+   [
+    "camara_entrada",
+    "*Nadie* entra.",
+    [
+     "silence",
+     "cam:still",
+     "rotulo:*NADIE* ENTRA"
+    ]
+   ],
+   [
+    "closet_olor",
+    "Vivo sola. Pero desde hace un mes, mi ropa del clóset huele a *cigarro*…",
+    [
+     "sfx:ganchos@0.4",
+     "polvo",
+     "rayos:180,560",
+     "cam:push"
+    ]
+   ],
+   [
+    "closet_olor:cerca",
+    "…y yo no fumo.",
+    [
+     "heart",
+     "cam:foco",
+     "polvo",
+     "rayos:180,560"
+    ]
+   ],
+   [
+    "notif:bloqueado",
+    "Bloqueé el número. Llegó otra foto, *desde otro.*",
+    [
+     "sfx:vibra@1.6",
+     "boom",
+     "cam:push"
+    ]
+   ],
+   [
+    "laptop_foto",
+    "Esta vez la abrí en la computadora. *Grande.*",
+    [
+     "sfx:clic@0.6",
+     "sfx:ventilador",
+     "cam:punch"
+    ]
+   ],
+   [
+    "laptop_foto:reflejo",
+    "Y vi lo que en el celular no se nota: el reflejo de un *vidrio.* Un marco.",
+    [
+     "sfx:ventilador",
+     "sfx:clic@1.2",
+     "cam:foco"
+    ]
+   ],
+   [
+    "ventana_enfrente",
+    "No las tomaban desde dentro. Las tomaban desde la ventana de *enfrente.*",
+    [
+     "sfx:trafico",
+     "niebla:0.4",
+     "cam:push"
+    ]
+   ],
+   [
+    "ventana_enfrente:cortina",
+    "Con *zoom.*",
+    [
+     "sfx:trafico",
+     "boom",
+     "cam:punch",
+     "niebla:0.4"
+    ]
+   ],
+   [
+    "laptop_grid",
+    "Puse las *21* fotos una junto a otra.",
+    [
+     "sfx:ventilador",
+     "cam:pull",
+     "rotulo:*21* FOTOS"
+    ]
+   ],
+   [
+    "laptop_grid",
+    "Y entendí que nunca me estaban fotografiando *a mí.*",
+    [
+     "voz:baja",
+     "silence",
+     "latido",
+     "cam:push"
+    ]
+   ],
+   [
+    "foto_closet:0",
+    "Al fondo… la puerta del clóset.",
+    [
+     "silence",
+     "heart",
+     "cam:still"
+    ]
+   ],
+   [
+    "foto_closet:anima",
+    "En la primera, cerrada. En cada foto, un poquito *más abierta.*",
+    [
+     "sfx:obturadores",
+     "heart",
+     "cam:push",
+     "rotulo:SE *ABRE*"
+    ]
+   ],
+   [
+    "ojos_ropa:0",
+    "En la última, entre mi ropa…",
+    [
+     "voz:baja",
+     "silence",
+     "heart",
+     "cam:push"
+    ]
+   ],
+   [
+    "ojos_ropa",
+    "*Dos ojos.*",
+    [
+     "voz:baja",
+     "mudo",
+     "stinger",
+     "cam:foco",
+     "rotulo:*DOS OJOS*"
+    ]
+   ],
+   [
+    "notif:nueva",
+    "Mi celular vibró. Foto nueva.",
+    [
+     "sfx:vibra@0.1",
+     "heart",
+     "cam:punch"
+    ]
+   ],
+   [
+    "foto_ahora",
+    "Yo, sentada frente a la computadora. *Ahora.*",
+    [
+     "mudo",
+     "cam:push",
+     "rotulo:*AHORA*"
+    ]
+   ],
+   [
+    "foto_ahora:cerca",
+    "«Y detrás de mí… el clóset, abierto del todo.»",
+    [
+     "heart",
+     "cam:foco",
+     "sfx:corrediza"
+    ]
+   ],
+   [
+    "cara_pantalla",
+    "Un mensaje:",
+    [
+     "mudo",
+     "sfx:vibra",
+     "cam:still"
+    ]
+   ],
+   [
+    "cara_pantalla:mueve",
+    "«No voltees. Ya llamé a la policía.»",
+    [
+     "voz:fria",
+     "mudo",
+     "sfx:respira_h",
+     "golpe_final",
+     "cam:push",
+     "dof",
+     "rotulo:*NO VOLTEES*"
+    ]
+   ],
+   [
+    "end",
+    "Síguenos. Y la próxima, no la escuches de espaldas al *clóset.*",
+    [
+     "end",
+     "sfx:corrediza",
+     "next:¿TU CLÓSET ESTÁ CERRADO?"
+    ]
+   ]
+  ]
+ }
+}
