@@ -1,0 +1,365 @@
+{
+ "titulo": "Turno de caseta",
+ "escenas_modulo": "escenas_turno_de_caseta",
+ "voz": {
+  "voz": "es-MX-DaliaNeural",
+  "pausa_max": 0.18,
+  "normal": {
+   "rate": "-2%",
+   "pitch": "-2Hz",
+   "volume": "-8%"
+  },
+  "susurro": {
+   "rate": "-12%",
+   "pitch": "-6Hz",
+   "volume": "-18%"
+  },
+  "personajes": {
+   "supervisor": {
+    "voz": "es-US-AlonsoNeural",
+    "rate": "+6%",
+    "pitch": "-8Hz"
+   },
+   "efrain": {
+    "voz": "es-MX-JorgeNeural",
+    "rate": "-12%",
+    "pitch": "-10Hz",
+    "volume": "-6%",
+    "eco": true
+   }
+  }
+ },
+ "ritmo": {
+  "entrada": 0.08,
+  "cola": 0.18,
+  "min": 1.6
+ },
+ "pronunciacion": {
+  "Tsuru": "Tsúru",
+  "3:15": "tres y quince"
+ },
+ "etiquetas": {
+  "1": "HISTORIA COMPLETA"
+ },
+ "cierre": "SÍGUENOS",
+ "partes": {
+  "1": [
+   [
+    "reglas_cuatro",
+    "Regla número cuatro de la caseta:",
+    [
+     "title",
+     "mudo",
+     "cam:slam",
+     "rotulo:REGLA 4: *NO ACEPTES EL CAMBIO*",
+     "sfx:zumbido",
+     "luz_parpadea"
+    ]
+   ],
+   [
+    "reglas_cuatro",
+    "si pasa un carro sin conductor, cóbrale igual… y *no aceptes el cambio.*",
+    [
+     "title",
+     "boom",
+     "cam:foco",
+     "rotulo:REGLA 4: *NO ACEPTES EL CAMBIO*",
+     "sfx:zumbido"
+    ]
+   ],
+   [
+    "caseta_reglas",
+    "Las reglas estaban pegadas con cinta junto a la caja.",
+    [
+     "cam:pan",
+     "tiembla",
+     "sfx:trailer",
+     "sfx:zumbido",
+     "rotulo:6 REGLAS",
+     "polvo"
+    ]
+   ],
+   [
+    "reglas_firma",
+    "Seis reglas, a mano. Firmadas: *Efraín.*",
+    [
+     "cam:foco",
+     "rotulo:6 REGLAS",
+     "sfx:zumbido"
+    ]
+   ],
+   [
+    "supervisor",
+    "—¿Quién es Efraín? —le pregunté al supervisor.",
+    [
+     "cam:push",
+     "sfx:zumbido"
+    ]
+   ],
+   [
+    "supervisor",
+    "—El de antes. Un día ya no volvió.",
+    [
+     "voz:supervisor",
+     "habla",
+     "cam:punch",
+     "sfx:radio@0.1"
+    ]
+   ],
+   [
+    "supervisor",
+    "—Ni cobró su *quincena.*",
+    [
+     "voz:supervisor",
+     "habla",
+     "cam:punch",
+     "rotulo:NI COBRÓ SU *QUINCENA*"
+    ]
+   ],
+   [
+    "tsuru_mano",
+    "Mi primer carro de la noche fue un Tsuru gris.",
+    [
+     "cam:pull",
+     "sfx:motor",
+     "sfx:lluvia",
+     "lluvia",
+     "niebla:0.35",
+     "rayos:30,1000"
+    ]
+   ],
+   [
+    "tsuru_mano",
+    "No le vi la cara al chofer.",
+    [
+     "cam:push",
+     "sfx:motor",
+     "sfx:lluvia",
+     "lluvia",
+     "niebla:0.35"
+    ]
+   ],
+   [
+    "tsuru_mano:mano",
+    "Solo una mano con *chaleco naranja*, como el mío…",
+    [
+     "mano",
+     "cam:foco",
+     "sfx:motor",
+     "lluvia",
+     "rotulo:CHALECO *NARANJA*"
+    ]
+   ],
+   [
+    "tsuru_mano:mano",
+    "…que me devolvió el cambio.",
+    [
+     "cam:push",
+     "sfx:motor",
+     "sfx:monedas@0.5",
+     "lluvia",
+     "rotulo:CHALECO *NARANJA*"
+    ]
+   ],
+   [
+    "tsuru_mano:mano",
+    "«Quédatelo, mija. Te va a hacer *falta.*»",
+    [
+     "voz:efrain",
+     "cam:tilt",
+     "sfx:motor",
+     "lluvia"
+    ]
+   ],
+   [
+    "monedas_bolsillo",
+    "Me pareció lindo. Lo guardé.",
+    [
+     "guarda",
+     "cam:push",
+     "sfx:monedas@1.1",
+     "sfx:zumbido"
+    ]
+   ],
+   [
+    "clock:3:15",
+    "A las *tres y quince*, el mismo Tsuru volvió.",
+    [
+     "minuto",
+     "static",
+     "silence",
+     "cam:punch"
+    ]
+   ],
+   [
+    "tsuru_vacio",
+    "Despacio. *Sin nadie al volante.*",
+    [
+     "acerca",
+     "cam:push",
+     "sfx:motor_lento",
+     "sfx:lluvia",
+     "static",
+     "niebla:0.6",
+     "lluvia",
+     "rotulo:*NADIE* AL VOLANTE"
+    ]
+   ],
+   [
+    "tsuru_vacio",
+    "Le cobré igual.",
+    [
+     "cam:punch",
+     "sfx:motor_lento",
+     "niebla:0.6",
+     "lluvia",
+     "heart"
+    ]
+   ],
+   [
+    "ventanilla_baja",
+    "La ventanilla bajó sola…",
+    [
+     "baja",
+     "cam:push",
+     "sfx:ventanilla",
+     "heart",
+     "lluvia"
+    ]
+   ],
+   [
+    "ventanilla_baja",
+    "…y desde adentro me ofrecieron el cambio.",
+    [
+     "cam:foco",
+     "sfx:monedas@0.6",
+     "heart",
+     "lluvia"
+    ]
+   ],
+   [
+    "ventanilla_baja",
+    "Esta vez *no lo agarré.*",
+    [
+     "cam:tilt",
+     "heart",
+     "lluvia",
+     "rotulo:NO LO *AGARRÉ*"
+    ]
+   ],
+   [
+    "dani_cara",
+    "Pero ya era *tarde.*",
+    [
+     "mudo",
+     "pausa:0.5",
+     "reojo",
+     "cam:still"
+    ]
+   ],
+   [
+    "reglas_siete",
+    "Volví a ver las reglas. Abajo, con tinta fresca, ahora había una *séptima*:",
+    [
+     "escribe",
+     "silence",
+     "cam:push",
+     "sfx:pluma",
+     "rotulo:REGLA *7*"
+    ]
+   ],
+   [
+    "reglas_siete",
+    "«El cambio es el turno. Quien lo acepta, *maneja.*»",
+    [
+     "stinger",
+     "cam:foco",
+     "rotulo:QUIEN LO ACEPTA, *MANEJA*"
+    ]
+   ],
+   [
+    "monedas_bolsillo:escarcha",
+    "Yo lo había aceptado. En mi *primer* carro.",
+    [
+     "cam:foco",
+     "sfx:monedas@0.2",
+     "rotulo:EN MI *PRIMER* CARRO",
+     "shake"
+    ]
+   ],
+   [
+    "tsuru_amanecer",
+    "Al amanecer, el Tsuru se detuvo frente a mi caseta.",
+    [
+     "cam:pull",
+     "pajaros",
+     "sfx:pajaros",
+     "sfx:motor",
+     "niebla:0.4"
+    ]
+   ],
+   [
+    "tsuru_amanecer",
+    "La puerta del conductor *se abrió sola.*",
+    [
+     "abre",
+     "mudo",
+     "cam:push",
+     "sfx:puerta@0.6",
+     "niebla:0.4"
+    ]
+   ],
+   [
+    "chaleco_copiloto",
+    "En el asiento del copiloto había un chaleco naranja vacío…",
+    [
+     "cam:push",
+     "heart",
+     "polvo"
+    ]
+   ],
+   [
+    "chaleco_copiloto",
+    "…con un gafete: *Efraín.*",
+    [
+     "boom",
+     "cam:foco",
+     "rotulo:EFRAÍN",
+     "polvo"
+    ]
+   ],
+   [
+    "pov_volante",
+    "Él ya se bajó.",
+    [
+     "silence",
+     "cam:still",
+     "niebla:0.3"
+    ]
+   ],
+   [
+    "pov_volante",
+    "Ahora me toca *a mí.*",
+    [
+     "pausa:0.8",
+     "barrera",
+     "sfx:barrera@0.1",
+     "sfx:arranque@0.4",
+     "cam:push",
+     "golpe_final",
+     "rotulo:AHORA ME TOCA *A MÍ*",
+     "niebla:0.3"
+    ]
+   ],
+   [
+    "end",
+    "Síguenos. La próxima historia… también empieza con una regla.",
+    [
+     "end",
+     "next:TAMBIÉN EMPIEZA CON UNA REGLA",
+     "sfx:caja"
+    ]
+   ]
+  ]
+ }
+}

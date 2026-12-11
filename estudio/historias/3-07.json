@@ -1,0 +1,453 @@
+{
+ "titulo": "3:07",
+ "voz": {
+  "voz": "es-MX-DaliaNeural",
+  "normal": {
+   "rate": "-8%",
+   "pitch": "-2Hz"
+  },
+  "susurro": {
+   "rate": "-22%",
+   "pitch": "-6Hz",
+   "volume": "-10%"
+  }
+ },
+ "pronunciacion": {
+  "3:07": "tres y siete"
+ },
+ "etiquetas": {
+  "3": "PARTE 3 · FINAL"
+ },
+ "partes": {
+  "1": [
+   [
+    "clock",
+    "Todas las noches, a las *3:07*, alguien le canta a mi bebé…",
+    [
+     "static",
+     "title"
+    ]
+   ],
+   [
+    "clock",
+    "…y yo *vivo sola.*",
+    [
+     "stinger",
+     "title"
+    ]
+   ],
+   [
+    "nursery",
+    "Desde que nació Sofía, duermo con el monitor de bebé pegado a la almohada.",
+    []
+   ],
+   [
+    "monitor",
+    "La primera noche, pensé que lo había soñado.",
+    [
+     "static"
+    ]
+   ],
+   [
+    "monitor",
+    "Una voz de mujer, bajita, tarareando una canción de cuna…",
+    [
+     "lullaby",
+     "static"
+    ]
+   ],
+   [
+    "monitor",
+    "…que yo *nunca* le he cantado.",
+    [
+     "lullaby",
+     "static"
+    ]
+   ],
+   [
+    "hall",
+    "Me levanté corriendo. La puerta del cuarto estaba cerrada.",
+    [
+     "heart",
+     "shake"
+    ]
+   ],
+   [
+    "nursery",
+    "Sofía dormía tranquila. *No había nadie.*",
+    [
+     "boom"
+    ]
+   ],
+   [
+    "clock",
+    "La segunda noche. Misma hora: *3:07.*",
+    []
+   ],
+   [
+    "monitor",
+    "Otra vez la canción. Esta vez no me moví. Me quedé escuchando.",
+    [
+     "lullaby",
+     "static"
+    ]
+   ],
+   [
+    "monitor",
+    "Y al final de la canción, la voz susurró:",
+    [
+     "lullaby",
+     "static"
+    ]
+   ],
+   [
+    "dark",
+    "«Duerme, mi amor… que ella ya no va a venir.»",
+    [
+     "boom",
+     "silence"
+    ]
+   ],
+   [
+    "cam",
+    "A la tercera noche puse una cámara apuntando a la cuna.",
+    []
+   ],
+   [
+    "cam",
+    "A las *3:07* empezó la canción.",
+    [
+     "lullaby"
+    ]
+   ],
+   [
+    "cam",
+    "Miré el video en mi celular, temblando.",
+    [
+     "heart",
+     "lullaby"
+    ]
+   ],
+   [
+    "cam",
+    "La cuna estaba ahí. Sofía estaba ahí.",
+    [
+     "heart",
+     "lullaby"
+    ]
+   ],
+   [
+    "cam",
+    "Pero la mecedora de la esquina…",
+    [
+     "creak",
+     "lullaby",
+     "rock"
+    ]
+   ],
+   [
+    "camzoom",
+    "…se estaba *meciendo sola.*",
+    [
+     "creak",
+     "rock",
+     "stinger"
+    ]
+   ],
+   [
+    "end",
+    "En la *PARTE 2* te cuento lo que vi cuando por fin abrí esa puerta.",
+    [
+     "end",
+     "next:PARTE 2"
+    ]
+   ]
+  ],
+  "2": [
+   [
+    "door",
+    "Abrí la puerta del cuarto de mi bebé…",
+    [
+     "heart",
+     "title"
+    ]
+   ],
+   [
+    "woman",
+    "…y había *una mujer* inclinada sobre la cuna.",
+    [
+     "lullaby",
+     "stinger",
+     "title"
+    ]
+   ],
+   [
+    "clock",
+    "*3:07.* Esta vez ya no esperé.",
+    []
+   ],
+   [
+    "hall",
+    "Corrí por el pasillo con el corazón reventándome el pecho…",
+    [
+     "heart",
+     "shake"
+    ]
+   ],
+   [
+    "door",
+    "…y abrí la puerta *de golpe.*",
+    [
+     "boom",
+     "shake"
+    ]
+   ],
+   [
+    "woman",
+    "Ahí estaba.",
+    [
+     "lullaby"
+    ]
+   ],
+   [
+    "woman",
+    "Una mujer de espaldas, con el pelo suelto…",
+    [
+     "lullaby"
+    ]
+   ],
+   [
+    "woman",
+    "…meciendo a Sofía en sus brazos y cantándole *esa canción.*",
+    [
+     "lullaby"
+    ]
+   ],
+   [
+    "woman",
+    "Le grité: «¡Suéltala! ¡Es mi hija!»",
+    [
+     "boom",
+     "lullaby",
+     "shake"
+    ]
+   ],
+   [
+    "woman",
+    "Pero ella no se volteó. Ni siquiera se asustó.",
+    [
+     "lullaby"
+    ]
+   ],
+   [
+    "woman",
+    "Siguió cantando como si yo *no existiera.*",
+    [
+     "lullaby"
+    ]
+   ],
+   [
+    "woman",
+    "Me acerqué para quitársela…",
+    [
+     "heart",
+     "lullaby"
+    ]
+   ],
+   [
+    "chair",
+    "…y la mecedora de la esquina empezó a moverse otra vez. *Sola.* Justo a mi lado.",
+    [
+     "creak",
+     "heart",
+     "rock"
+    ]
+   ],
+   [
+    "woman",
+    "La mujer dejó de cantar.",
+    [
+     "silence"
+    ]
+   ],
+   [
+    "woman",
+    "Apretó a Sofía contra su pecho y, sin mirarme, dijo temblando:",
+    [
+     "heart",
+     "silence"
+    ]
+   ],
+   [
+    "dark",
+    "«Ya llegó otra vez.»",
+    [
+     "stinger"
+    ]
+   ],
+   [
+    "end",
+    "¿Quién era esa mujer? ¿Y por qué me tenía miedo *a mí?*",
+    [
+     "end",
+     "next:PARTE 3 · EL FINAL"
+    ]
+   ]
+  ],
+  "3": [
+   [
+    "candle",
+    "Esa noche descubrí quién le cantaba a mi bebé…",
+    [
+     "title"
+    ]
+   ],
+   [
+    "candle",
+    "…y deseé *no haberlo sabido.*",
+    [
+     "stinger",
+     "title"
+    ]
+   ],
+   [
+    "phone",
+    "Al día siguiente empecé a fijarme en cosas que antes ignoraba.",
+    []
+   ],
+   [
+    "phone",
+    "*Nadie* contestaba mis llamadas.",
+    [
+     "static"
+    ]
+   ],
+   [
+    "fridge",
+    "En la refri no había nada de lo que yo compro.",
+    []
+   ],
+   [
+    "mirror",
+    "Y en el espejo del baño, el vapor *nunca dejaba mi silueta.*",
+    [
+     "boom"
+    ]
+   ],
+   [
+    "clock",
+    "Esa noche, a las *3:07*…",
+    []
+   ],
+   [
+    "candle",
+    "…la mujer entró al cuarto con una vela y la puso frente a una foto en la repisa.",
+    [
+     "lullaby"
+    ]
+   ],
+   [
+    "photo",
+    "Era *mi foto.*",
+    [
+     "boom"
+    ]
+   ],
+   [
+    "photo",
+    "Abajo decía una fecha: *el día en que nació Sofía.*",
+    [
+     "stinger"
+    ]
+   ],
+   [
+    "woman",
+    "Y entonces la reconocí. Era Lucía. *Mi hermana.*",
+    [
+     "lullaby"
+    ]
+   ],
+   [
+    "woman",
+    "Ella le cantaba a mi hija la canción que yo nunca alcancé a cantarle…",
+    [
+     "lullaby"
+    ]
+   ],
+   [
+    "clock",
+    "…porque *morí en el parto*, a las 3:07 de la madrugada.",
+    [
+     "boom",
+     "silence"
+    ]
+   ],
+   [
+    "dark",
+    "«Duerme, mi amor, que ella ya no va a venir», le decía para calmarla.",
+    [
+     "lullaby"
+    ]
+   ],
+   [
+    "dark",
+    "Pero yo *sí vuelvo.*",
+    [
+     "boom"
+    ]
+   ],
+   [
+    "clock",
+    "Cada noche. A la misma hora.",
+    [
+     "static"
+    ]
+   ],
+   [
+    "candleout",
+    "Lucía sopló la vela y apagó el monitor, llorando.",
+    [
+     "silence"
+    ]
+   ],
+   [
+    "chair",
+    "Yo me senté en la mecedora, como siempre.",
+    [
+     "creak",
+     "lullaby",
+     "rock"
+    ]
+   ],
+   [
+    "crib",
+    "Y desde la cuna, Sofía estiró sus bracitos hacia mí…",
+    [
+     "lullaby"
+    ]
+   ],
+   [
+    "crib",
+    "…y *sonrió.*",
+    [
+     "lullaby"
+    ]
+   ],
+   [
+    "dark",
+    "Porque ella *sí me ve.*",
+    [
+     "stinger"
+    ]
+   ],
+   [
+    "end",
+    "Síguenos para la próxima historia. Esta vez, el giro *te va a doler más.*",
+    [
+     "end",
+     "next:NUEVA HISTORIA"
+    ]
+   ]
+  ]
+ }
+}

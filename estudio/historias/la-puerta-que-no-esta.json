@@ -1,0 +1,56 @@
+{
+ "titulo": "La puerta que no está en los planos",
+ "escenas_modulo": "escenas_la_puerta",
+ "voz": {
+  "voz": "es-MX-DaliaNeural",
+  "pausa_max": 0.2,
+  "normal": {"rate": "-2%", "pitch": "-4Hz", "volume": "-8%"},
+  "susurro": {"rate": "-18%", "pitch": "-8Hz", "volume": "-18%"},
+  "personajes": {
+   "sofi": {"voz": "es-US-PalomaNeural", "rate": "-20%", "pitch": "+30Hz", "volume": "-15%"},
+   "intima": {"voz": "es-MX-DaliaNeural", "rate": "-16%", "pitch": "-8Hz", "volume": "-18%"}
+  }
+ },
+ "ritmo": {"entrada": 0.08, "cola": 0.2, "min": 1.6},
+ "pronunciacion": {
+  "2028": "dos mil veintiocho",
+  "2031": "dos mil treinta y uno",
+  "2035": "dos mil treinta y cinco",
+  "2037": "dos mil treinta y siete"
+ },
+ "etiquetas": {"1": "HISTORIA COMPLETA"},
+ "cierre": "SÍGUENOS",
+ "partes": {
+  "1": [
+   ["pared_puerta", "La casa nueva tiene una puerta que *no aparece* en los planos…", ["title", "mudo", "cam:slam", "polvo", "rayos:862,760", "rotulo:NO ESTÁ EN LOS *PLANOS*"]],
+   ["rendija_cerrojo", "…y está cerrada *por dentro.*", ["title", "boom", "cam:punch", "sfx:clic@0.7", "rotulo:NO ESTÁ EN LOS *PLANOS*"]],
+   ["mudanza", "La encontré el día de la mudanza. Al fondo del pasillo.", ["cam:push", "polvo", "dof", "rayos:594,500", "sfx:pasos_casa"]],
+   ["pared_puerta", "Pintada del mismo *blanco* que la pared.", ["cam:pan", "polvo", "sfx:cinta"]],
+   ["camion_dibujo", "Mi hija Sofi ya la había dibujado.", ["cam:push", "sfx:motor_camion", "sfx:crayon"]],
+   ["camion_dibujo", "En el camión. *Antes de llegar.*", ["cam:foco", "latido", "sfx:motor_camion"]],
+   ["desarmador", "Esa noche, Andrés, mi esposo, la abrió con un desarmador.", ["cam:tilt", "polvo", "sfx:raspa"]],
+   ["cuarto_blanco", "Adentro no había polvo. *Ni una telaraña.*", ["silence", "cam:pull", "rayos:594,385", "sfx:zumbido"]],
+   ["cuarto_blanco", "Como si alguien limpiara *todos los días.*", ["cam:tilt", "rayos:594,385", "sfx:zumbido"]],
+   ["cuarto_blanco", "Solo una mesita… y una caja de dibujos.", ["cam:foco", "rayos:594,385", "sfx:zumbido"]],
+   ["caja_dibujos", "Eran de mis hijos. La letra chueca de Sofi. Los cohetes de Mateo.", ["cam:push"]],
+   ["caja_dibujos:abierta", "Pero tenían *fechas.*", ["silence", "cam:punch"]],
+   ["dibujo_familia:2028", "2028.", ["sin_texto", "cam:slam", "sfx:golpe", "rotulo:*2028*"]],
+   ["dibujo_familia:2031", "2031.", ["sin_texto", "cam:slam", "sfx:golpe", "rotulo:*2031*"]],
+   ["dibujo_familia:2035", "2035.", ["sin_texto", "cam:slam", "sfx:golpe", "rotulo:*2035*"]],
+   ["dibujo_familia:crece", "En todos estábamos los cuatro, de la mano, frente a esta casa. Los niños, cada vez más altos.", ["cam:push", "lullaby"]],
+   ["mama_clara", "Y yo… cada vez más *clara.*", ["cam:foco", "latido", "lullaby"]],
+   ["mama_clara:2", "Como si el crayón ya no quisiera pintarme.", ["cam:still", "heart"]],
+   ["dibujo_final", "El último es de *2037.* Sofi ya escribe bonito.", ["silence", "cam:push"]],
+   ["dibujo_final", "Papá. Mateo. Sofi.", ["cam:pan"]],
+   ["dibujo_final", "*Tres.*", ["voz:intima", "mudo", "pausa:0.9", "sin_texto", "cam:foco", "rotulo:*TRES*"]],
+   ["dibujo_esquina", "Y en una esquina, chiquita… esta puerta. *Cerrada.*", ["cam:foco", "heart"]],
+   ["dibujo_esquina:frase", "«Mamá sigue ahí adentro. Ya no nos abre.»", ["stinger", "sfx:tono", "cam:push"]],
+   ["ropero:arrastre", "Tapamos la puerta con un ropero.", ["cam:pull", "sfx:arrastre"]],
+   ["ropero", "Pero anoche oí el cerrojo.", ["silence", "heart", "late", "cam:push"]],
+   ["cerrojo", "*Desde adentro.*", ["voz:intima", "boom", "sfx:cerrojo@0.25", "cam:punch", "rotulo:DESDE *ADENTRO*"]],
+   ["cuarto_pov", "Y luego, desde el pasillo, la voz de Sofi:", ["mudo", "sfx:nudillos@0.3", "cam:still"]],
+   ["cuarto_pov", "«Mamá… ¿por qué ya no *abres?*»", ["voz:sofi", "mudo", "golpe_final", "cam:foco"]],
+   ["end", "Síguenos. La próxima historia… también empieza con una *mudanza.*", ["end", "mudo", "pausa:0.6", "sfx:cerrojo@0.2", "next:NUEVA HISTORIA PRONTO"]]
+  ]
+ }
+}

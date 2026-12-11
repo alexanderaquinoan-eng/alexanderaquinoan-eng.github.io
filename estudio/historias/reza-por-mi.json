@@ -1,0 +1,305 @@
+{
+ "titulo": "Reza por mí",
+ "escenas_modulo": "escenas_reza_por_mi",
+ "voz": {
+  "voz": "es-MX-DaliaNeural",
+  "pausa_max": 0.2,
+  "normal": {
+   "rate": "-7%",
+   "pitch": "-2Hz",
+   "volume": "-8%"
+  },
+  "susurro": {
+   "rate": "-16%",
+   "pitch": "-6Hz",
+   "volume": "-18%"
+  },
+  "personajes": {
+   "tia": {
+    "voz": "es-GT-MartaNeural",
+    "rate": "-12%",
+    "pitch": "-10Hz",
+    "volume": "-8%"
+   },
+   "nina": {
+    "voz": "es-US-PalomaNeural",
+    "rate": "-8%",
+    "pitch": "+32Hz",
+    "volume": "-18%",
+    "eco": true
+   },
+   "baja": {
+    "voz": "es-MX-DaliaNeural",
+    "rate": "-10%",
+    "pitch": "-5Hz",
+    "volume": "-14%"
+   }
+  }
+ },
+ "ritmo": {
+  "entrada": 0.08,
+  "cola": 0.2,
+  "min": 1.7
+ },
+ "pronunciacion": {
+  "4:15": "cuatro quince",
+  "Itzel": "Itsel"
+ },
+ "etiquetas": {
+  "1": "HISTORIA COMPLETA"
+ },
+ "cierre": "SÍGUENOS",
+ "partes": {
+  "1": [
+   [
+    "itzel_reza",
+    "Mi hija de siete años empezó a rezar *dormida*…",
+    [
+     "title",
+     "cam:slam",
+     "sfx:rezo",
+     "static",
+     "rayos:860,380",
+     "polvo",
+     "rotulo:MI HIJA REZA *DORMIDA*"
+    ]
+   ],
+   [
+    "itzel_reza",
+    "…en un idioma que nadie en mi familia *habla.*",
+    [
+     "title",
+     "boom",
+     "sfx:rezo",
+     "cam:punch",
+     "rayos:860,380",
+     "polvo",
+     "rotulo:MI HIJA REZA *DORMIDA*"
+    ]
+   ],
+   [
+    "altar",
+    "Se llama Itzel. Empezó en marzo, después del *velorio* de mi abuela Chela.",
+    [
+     "recuerdo",
+     "brasas",
+     "sfx:rosario",
+     "sfx:chispa",
+     "cam:push",
+     "rotulo:DESDE EL *VELORIO*"
+    ]
+   ],
+   [
+    "clock:4:15",
+    "Siempre a las *4:15.*",
+    [
+     "cam:punch",
+     "minuto",
+     "latido",
+     "sfx:tic"
+    ]
+   ],
+   [
+    "manos_rebozo",
+    "Sentada en la cama, con los ojos cerrados, abrazando el *rebozo* de mi abuela.",
+    [
+     "heart",
+     "sfx:rezo",
+     "cam:pan",
+     "polvo",
+     "dof"
+    ]
+   ],
+   [
+    "mama_umbral",
+    "Y yo siempre despierto ya de pie… en la puerta de su cuarto.",
+    [
+     "silence",
+     "respira",
+     "cam:pull",
+     "rayos:594,700"
+    ]
+   ],
+   [
+    "mama_umbral",
+    "No recuerdo haber *caminado* hasta ahí.",
+    [
+     "voz:baja",
+     "mudo",
+     "cam:foco",
+     "rotulo:NO RECUERDO *CAMINAR*",
+     "pausa:0.5"
+    ]
+   ],
+   [
+    "perro_pasillo",
+    "Desde el velorio, el perro tampoco duerme conmigo.",
+    [
+     "sfx:grunido",
+     "cam:pan",
+     "niebla:0.35"
+    ]
+   ],
+   [
+    "perro_pasillo:erizo",
+    "Se queda afuera de *mi* cuarto, gruñendo bajito.",
+    [
+     "sfx:grunido",
+     "heart",
+     "cam:tilt",
+     "niebla:0.35",
+     "rotulo:GRUÑE… A *MI* PUERTA"
+    ]
+   ],
+   [
+    "cel_graba",
+    "Una noche la grabé.",
+    [
+     "sfx:rezo",
+     "cam:push",
+     "sfx:bip"
+    ]
+   ],
+   [
+    "cel_graba:paso",
+    "Di un paso hacia ella… y rezó *más fuerte.*",
+    [
+     "boom",
+     "sfx:rezo_fuerte",
+     "shake",
+     "cam:punch",
+     "rotulo:REZÓ *MÁS FUERTE*"
+    ]
+   ],
+   [
+    "chat_tia",
+    "Le mandé el audio a mi tía, la única que todavía habla *zapoteco.*",
+    [
+     "sfx:notif@0.3",
+     "cam:push",
+     "dof"
+    ]
+   ],
+   [
+    "chat_tia:escribiendo",
+    "Tardó un día en contestar.",
+    [
+     "silence",
+     "sfx:tecleo",
+     "cam:still",
+     "dof"
+    ]
+   ],
+   [
+    "chat_tia:mensaje",
+    "«Es la oración que tu abuela usaba para *sacar* lo que se mete en la gente.»",
+    [
+     "voz:tia",
+     "sfx:notif",
+     "sfx:chispa",
+     "cam:foco",
+     "dof",
+     "brasas"
+    ]
+   ],
+   [
+    "abuela_sombra",
+    "Le pregunté qué decía Itzel, exactamente.",
+    [
+     "silence",
+     "sfx:rezo",
+     "cam:still",
+     "dof",
+     "pausa:0.4"
+    ]
+   ],
+   [
+    "abuela_sombra:mano",
+    "«Dice: abuelita, ya vine. Enséñame otra vez cómo sacarla…»",
+    [
+     "voz:tia",
+     "heart",
+     "sfx:rezo",
+     "cam:push",
+     "dof",
+     "brasas"
+    ]
+   ],
+   [
+    "abuela_sombra:mano",
+    "«…de mi *mamá.*»",
+    [
+     "voz:tia",
+     "mudo",
+     "pausa:1.0",
+     "golpe_final",
+     "cam:foco"
+    ]
+   ],
+   [
+    "cerradura",
+    "Anoche cerré mi cuarto con llave y la escondí.",
+    [
+     "silence",
+     "sfx:cerrojo@0.5",
+     "cam:foco",
+     "pausa:0.3"
+    ]
+   ],
+   [
+    "clock:4:15",
+    "Desperté a las *4:15.* En la puerta de Itzel.",
+    [
+     "cam:punch",
+     "minuto",
+     "latido",
+     "sfx:tic"
+    ]
+   ],
+   [
+    "llave_mano",
+    "Con la llave *en la mano.*",
+    [
+     "boom",
+     "sfx:llave",
+     "heart",
+     "shake",
+     "cam:punch",
+     "dof",
+     "rotulo:CON LA *LLAVE*"
+    ]
+   ],
+   [
+    "itzel_frente",
+    "Ella, sin abrir los ojos, me habló en español:",
+    [
+     "silence",
+     "sfx:rezo",
+     "cam:push",
+     "polvo"
+    ]
+   ],
+   [
+    "itzel_frente:reflejo",
+    "«Ya casi, mami. No la dejes *ganar.*»",
+    [
+     "voz:nina",
+     "mudo",
+     "golpe_final",
+     "cam:foco",
+     "rotulo:NO LA DEJES *GANAR*",
+     "pausa:0.6"
+    ]
+   ],
+   [
+    "end",
+    "Síguenos. La próxima historia también empieza a las *4:15.*",
+    [
+     "end",
+     "sfx:rezo_lejos",
+     "next:¿TU HIJO TAMBIÉN REZA?"
+    ]
+   ]
+  ]
+ }
+}

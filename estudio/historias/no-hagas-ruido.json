@@ -1,0 +1,342 @@
+{
+ "titulo": "No hagas ruido",
+ "voz": {
+  "voz": "es-MX-DaliaNeural",
+  "pausa_max": 0.18,
+  "normal": {
+   "rate": "+0%",
+   "pitch": "-4Hz",
+   "volume": "-10%"
+  },
+  "susurro": {
+   "rate": "-18%",
+   "pitch": "-6Hz",
+   "volume": "-20%"
+  },
+  "personajes": {
+   "nina": {
+    "voz": "es-US-PalomaNeural",
+    "rate": "-22%",
+    "pitch": "+30Hz",
+    "volume": "-20%"
+   },
+   "padre": {
+    "voz": "es-MX-JorgeNeural",
+    "rate": "-12%",
+    "pitch": "-6Hz",
+    "eco": true
+   },
+   "policia": {
+    "voz": "es-US-AlonsoNeural",
+    "rate": "+6%",
+    "pitch": "-2Hz"
+   },
+   "fria": {
+    "voz": "es-MX-DaliaNeural",
+    "rate": "-15%",
+    "pitch": "-8Hz",
+    "volume": "-10%"
+   },
+   "pasos": {
+    "voz": "es-MX-DaliaNeural",
+    "rate": "-20%",
+    "pitch": "-6Hz",
+    "volume": "-20%"
+   }
+  }
+ },
+ "ritmo": {
+  "entrada": 0.08,
+  "cola": 0.18,
+  "min": 1.6
+ },
+ "pronunciacion": {
+  "2:40": "dos cuarenta",
+  "DESAPARECIDA": "desaparecida"
+ },
+ "etiquetas": {
+  "1": "HISTORIA COMPLETA"
+ },
+ "cierre": "SÍGUENOS",
+ "partes": {
+  "1": [
+   [
+    "rendija_ojos",
+    "Llevo veinte minutos escondida en el clóset con mi hija…",
+    [
+     "title",
+     "mudo",
+     "respira",
+     "cam:slam",
+     "rotulo:ÉL SABE SU *NOMBRE*"
+    ]
+   ],
+   [
+    "rendija_ojos",
+    "…y el hombre que entró a la casa *sabe cómo se llama.*",
+    [
+     "title",
+     "mudo",
+     "respira",
+     "boom",
+     "cam:push",
+     "rotulo:ÉL SABE SU *NOMBRE*"
+    ]
+   ],
+   [
+    "clock:2:40",
+    "*2:40* de la madrugada.",
+    [
+     "cam:punch",
+     "minuto"
+    ]
+   ],
+   [
+    "cocina",
+    "El vidrio de la cocina *se rompió.*",
+    [
+     "vidrio",
+     "shake",
+     "cam:punch"
+    ]
+   ],
+   [
+    "pasillo_huida",
+    "Cargué a Valeria, le tapé la boca…",
+    [
+     "descalzos",
+     "shake",
+     "cam:pan"
+    ]
+   ],
+   [
+    "closet_abrazo",
+    "…y nos metimos al clóset.",
+    [
+     "descalzos",
+     "heart",
+     "cam:punch"
+    ]
+   ],
+   [
+    "closet_abrazo",
+    "«No hagas ruido, mi amor. Pase lo que pase.»",
+    [
+     "respira",
+     "cam:push",
+     "rotulo:NO HAGAS RUIDO"
+    ]
+   ],
+   [
+    "celular_cara",
+    "Agarré el celular. *No llamé a nadie.*",
+    [
+     "silence",
+     "latido",
+     "apagar",
+     "cam:push"
+    ]
+   ],
+   [
+    "closet_abrazo",
+    "Pasos en la sala. Lentos. Cuarto por cuarto.",
+    [
+     "heart",
+     "cam:tilt"
+    ]
+   ],
+   [
+    "rendija_escalera",
+    "Como si llevara *mucho tiempo* buscándonos.",
+    [
+     "heart",
+     "cam:tilt"
+    ]
+   ],
+   [
+    "rendija_escalera",
+    "Uno… Dos… Tres…",
+    [
+     "pasos",
+     "voz:pasos",
+     "sin_texto",
+     "silence",
+     "cam:push",
+     "rotulo:1... 2... 3..."
+    ]
+   ],
+   [
+    "rendija_escalera",
+    "Se detuvo frente a la puerta.",
+    [
+     "silence",
+     "sombra:3",
+     "sombra_avanza",
+     "cam:push"
+    ]
+   ],
+   [
+    "nina_cerca",
+    "«Valeria… ¿estás aquí?… Soy yo… mi princesa.»",
+    [
+     "voz:padre",
+     "pausas_largas",
+     "cam:punch"
+    ]
+   ],
+   [
+    "nina_cerca",
+    "*La apreté* más fuerte.",
+    [
+     "heart",
+     "cam:tilt"
+    ]
+   ],
+   [
+    "nina_cerca",
+    "«Es un hombre malo. Dime quién soy yo.»",
+    [
+     "respira",
+     "cam:punch"
+    ]
+   ],
+   [
+    "rendija_ojos",
+    "Tardó en responder. *Todavía tarda.*",
+    [
+     "silence",
+     "cam:still"
+    ]
+   ],
+   [
+    "nina_cerca",
+    "«…Mamá.»",
+    [
+     "voz:nina",
+     "mudo",
+     "pausa:1.85",
+     "cam:foco",
+     "mirar_frente"
+    ]
+   ],
+   [
+    "perilla",
+    "La perilla del clóset *empezó a girar.*",
+    [
+     "chirrido",
+     "boom",
+     "cam:push",
+     "rotulo:SE ESTÁ *ABRIENDO*"
+    ]
+   ],
+   [
+    "policia",
+    "Sirenas. Gritos por toda la casa.",
+    [
+     "sirena",
+     "patrulla",
+     "linterna",
+     "abrir",
+     "shake",
+     "cam:punch"
+    ]
+   ],
+   [
+    "policia",
+    "«Señora… suelte a la niña. Despacio.»",
+    [
+     "voz:policia",
+     "sirena",
+     "patrulla",
+     "linterna:suave",
+     "cam:push",
+     "rotulo:¿SEÑORA?"
+    ]
+   ],
+   [
+    "padre_cartel",
+    "Detrás estaba él. Con un cartel arrugado.",
+    [
+     "sirena:lejos",
+     "patrulla",
+     "linterna:suave",
+     "cam:pan"
+    ]
+   ],
+   [
+    "padre_cartel",
+    "La foto de Valeria. Una palabra: *DESAPARECIDA.*",
+    [
+     "stinger",
+     "sirena:lejos",
+     "patrulla",
+     "cam:foco"
+    ]
+   ],
+   [
+    "esposada",
+    "«¡Papá!»",
+    [
+     "voz:nina",
+     "piano",
+     "patrulla",
+     "cam:pull"
+    ]
+   ],
+   [
+    "recuerdo_parque",
+    "Ocho meses. Un parque. Un helado.",
+    [
+     "voz:fria",
+     "piano",
+     "recuerdo",
+     "cam:push",
+     "rotulo:*8 MESES*"
+    ]
+   ],
+   [
+    "esposada",
+    "Ocho meses enseñándole a decirme *mamá.*",
+    [
+     "voz:fria",
+     "piano",
+     "patrulla",
+     "cam:push"
+    ]
+   ],
+   [
+    "esposada",
+    "Al esposarme, Valeria me miró y dijo bajito:",
+    [
+     "piano",
+     "patrulla",
+     "cam:tilt",
+     "mirar"
+    ]
+   ],
+   [
+    "nina_calma",
+    "«No hice ruido… como tú me enseñaste.»",
+    [
+     "voz:nina",
+     "pausas_largas",
+     "mudo",
+     "patrulla",
+     "golpe_final",
+     "cam:push",
+     "rotulo:COMO TÚ ME *ENSEÑASTE*"
+    ]
+   ],
+   [
+    "end",
+    "Síguenos. La próxima historia también tiene una *mentira escondida.*",
+    [
+     "end",
+     "mudo",
+     "pausa:1.0",
+     "next:NUEVA HISTORIA PRONTO"
+    ]
+   ]
+  ]
+ }
+}
