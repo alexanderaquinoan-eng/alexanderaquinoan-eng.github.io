@@ -444,11 +444,11 @@ def tsuru_vacio(arg=""):
     dcc.ellipse([202, 774, 248, 820], fill=(255, 40, 30, 255)); dcc.ellipse([202, 838, 248, 884], fill=(30, 50, 30, 255))
     c2, dc2 = mascara()
     for k in range(8):
-        dc2.polygon([(220 + k * 110, 1300), (300 + k * 110, 1300), (300 + k * 110, 1340), (220 + k * 110, 1340)], fill=255)
+        dc2.polygon([(220 + k * 110, 1560), (300 + k * 110, 1560), (300 + k * 110, 1600), (220 + k * 110, 1600)], fill=255)
     pl = silueta(c2, (200, 30, 30), (255, 200, 200), (0, -1), 3, 0.5)
     c3, dc3 = mascara()
     for k in range(8):
-        dc3.rectangle([300 + k * 110 - 30, 1300, 300 + k * 110, 1340], fill=255)
+        dc3.rectangle([300 + k * 110 - 30, 1560, 300 + k * 110, 1600], fill=255)
     pl.alpha_composite(silueta(c3, (220, 220, 220)))
     return img, {"capas": [(capa, 0.6), (pl, 0.85)], "car": car, "box": box}
 

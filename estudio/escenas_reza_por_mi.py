@@ -1050,13 +1050,13 @@ def _murmullo(SR, rng, dur, f0=215, voz=0.35, sil=0.15, amp=0.3, seed=0):
     return y * fade * amp
 
 
-def s_rezo(SR, rng, dur): return _murmullo(SR, rng, dur, amp=0.32, seed=1)
-def s_rezo_lejos(SR, rng, dur): return _bp(_murmullo(SR, rng, dur, amp=0.25, seed=4), SR, 200, 2500)
+def s_rezo(SR, rng, dur): return _murmullo(SR, rng, dur, amp=0.6, seed=1)
+def s_rezo_lejos(SR, rng, dur): return _bp(_murmullo(SR, rng, dur, amp=0.45, seed=4), SR, 200, 2500)
 
 
 def s_rezo_fuerte(SR, rng, dur):
     """Rezo que sube de golpe a mitad del segmento (cuando la mamá da el paso)."""
-    y = _murmullo(SR, rng, dur, f0=240, voz=0.5, sil=0.08, amp=0.3, seed=2)
+    y = _murmullo(SR, rng, dur, f0=240, voz=0.5, sil=0.08, amp=0.5, seed=2)
     n = len(y); t = np.arange(n) / SR
     g = 0.5 + 1.6 / (1 + np.exp(-(t - dur * 0.45) * 14))
     return y * g
@@ -1103,7 +1103,7 @@ def s_grunido(SR, rng, dur):
     y *= resp
     y /= np.abs(y).max() + 1e-9
     fade = np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / (0.2 * SR))
-    return y * fade * 0.45
+    return y * fade * 0.75
 
 
 def s_bip(SR, rng, dur):
