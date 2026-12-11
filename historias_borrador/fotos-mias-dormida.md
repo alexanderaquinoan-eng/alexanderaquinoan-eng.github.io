@@ -1,127 +1,131 @@
 # "Fotos mías dormida"
-Thriller psicológico realista · 80–88 s · 1 parte (video único)
+Thriller psicológico realista / familia · 82–88 s · 1 parte (video único)
 
 ## Historia
-Llevo tres semanas recibiendo fotos mías dormida… tomadas desde dentro de mi cuarto.
+Llevo tres semanas recibiendo fotos mías dormida… y vivo sola.
 
-Una cada noche. Siempre a las 2:50. Siempre de un número desconocido.
+Llegan a las 2:50. De un número que no tengo. Siempre dice: «Mira bien.»
 
-Y siempre el mismo mensaje: "Mira bien."
+Cambié la chapa. Mi mamá se quedó una copia, «por si te pasa algo». Ella me instaló la cámara de la puerta.
 
-Cambié la chapa. Puse una cámara en la entrada. Nadie entra.
+Nadie entra. Pero cada noche, de 2:30 a 3:15, la cámara sale «sin conexión».
 
-Vivo sola. Pero desde hace un mes, mi ropa del clóset huele a cigarro… y yo no fumo.
+Amplié una foto en la compu. Tiene el reflejo de un vidrio. No las toman adentro. Las toman desde el edificio de enfrente.
 
-Bloqueé el número. Llegó otra foto, desde otro.
+Le escribí: «¿Quién eres?»
 
-Esta vez la abrí en la computadora. Grande.
+«Vivo enfrente. Mira bien la silla.»
 
-Y vi lo que en el celular no se nota: el reflejo de un vidrio. Un marco.
+Junto a mi cama hay una silla de la ropa. Puse las veintiún fotos juntas.
 
-No las tomaban desde dentro. Las tomaban desde la ventana de enfrente. Con zoom.
+En la silla hay alguien. Suéter café. Chongo bajito.
 
-Puse las veintiún fotos una junto a otra.
+En la primera foto, la silla está contra la pared. En la última, contra mi cama. Y su mano… a un centímetro de mi cara. Como cuando checas si alguien respira.
 
-Y entendí que nunca me estaban fotografiando a mí.
+Mi hermana Ana murió dormida a los nueve. Mi mamá la encontró. A las 2:50.
 
-Al fondo… la puerta del clóset.
+Mi mamá todavía usa ese suéter café. Es ella.
 
-En la primera, cerrada.
+No le he dicho nada. El domingo me sirvió más arroz, como siempre.
 
-En cada foto, un poquito más abierta.
+Anoche me hice la dormida. A las 2:50 oí la llave. Y la silla arrastrándose.
 
-En la última, entre mi ropa… dos ojos.
+Todavía no sé si me cuida… o si así se sentaba con Ana.
 
-Mi celular vibró. Foto nueva.
+Síguenos. Y antes de dormir, piensa quién más tiene llave de tu casa.
 
-Yo, sentada frente a la computadora. Ahora.
-
-Y detrás de mí… el clóset, abierto del todo.
-
-Un mensaje:
-
-"No voltees. Ya llamé a la policía."
-
-Síguenos. La próxima historia… tampoco la vas a escuchar de espaldas a tu clóset.
-
-(≈194 palabras)
+(≈226 palabras)
 
 ## Pistas del giro
-- **"Mira bien."** (frase 3): parece una amenaza, pero es una instrucción. Quien manda las fotos le pide que mire el fondo, no a ella.
-- **"Cambié la chapa. Puse una cámara en la entrada. Nadie entra."**: es cierto, nadie entra, porque quien está en la casa ya estaba dentro antes de cambiar la chapa.
-- **"Desde hace un mes, mi ropa del clóset huele a cigarro"**: el olor empezó una semana antes que las fotos (un mes contra tres semanas). Alguien vivía en el clóset antes de que la vecina se diera cuenta.
-- **"Siempre a las 2:50"**: es la hora en que la vecina de enfrente lo vio por primera vez y sigue vigilando. Las fotos no están hechas para asustar, sino para documentar.
-- **Visual (para quien pause):** en las fotos del video, la franja negra de la puerta del clóset se ensancha un poco en cada una desde la primera escena. En el plano del gancho ya hay una rendija.
-- **El reflejo del vidrio y el marco:** las fotos siempre tienen un brillo diagonal y una línea vertical (el marco de la ventana) en el mismo lado.
+- **"Mi mamá se quedó una copia, «por si te pasa algo»"** (párrafo 3): suena a mamá protectora. Es la única persona además de la narradora que tiene llave nueva.
+- **"Ella me instaló la cámara de la puerta"** y **"de 2:30 a 3:15 sale «sin conexión»"** (párrafos 3 y 4): quien instaló la cámara es quien sabe apagarla (desconecta el módem o la cámara antes de entrar). La cámara no falla: alguien la apaga a la misma hora.
+- **"Mira bien" → "Mira bien la silla"**: la vecina no amenaza; le está señalando lo que no ve porque está dormida.
+- **La hora 2:50**: es la hora a la que llegan las fotos… y la hora a la que la mamá "encontró" a Ana. Se dice desde la segunda frase, así que cuando aparece Ana el espectador conecta solo.
+- **Suéter café y chongo bajito**: se describe a la figura de la silla antes de nombrar a la mamá. "Mi mamá todavía usa ese suéter café. Es ella." une todo sin dudas.
+- **Pregunta sin respuesta:** ¿Ana se murió sola… o la mamá también se sentaba así junto a su cama? Y ¿qué iba a hacer la mano que se acerca un poco más cada noche?
 
 ## Plan de video
 ### Ficha
-- **Duración:** 80–88 s, un solo video.
-- **Tono:** paranoia contenida que se vuelve pánico silencioso. Realista: nada sobrenatural, todo podría pasar.
-- **Paleta:** fotos de cámara nocturna con grano, en grises verdosos y lavados. La pantalla del celular y la compu tiene luz blanca y azul sobre la cara. El rojo solo aparece en la hora (2:50) y en los "dos ojos".
-- **Ambiente:** departamento chico de ciudad, en un tercer piso. Recámara con la ventana frente a otro edificio de departamentos a unos 15 m. Cama individual, clóset de puertas corredizas de madera clara y escritorio con laptop junto a la cama.
+- **Duración:** 82–88 s, un solo video.
+- **Tono:** realista, sin nada sobrenatural. Paranoia que se vuelve algo peor: la amenaza no es un extraño, es la persona que más te cuida. Nada de sustos; el miedo está en la ternura ("me sirvió más arroz").
+- **Paleta:** fotos de cámara nocturna con grano, grises verdosos y lavados. La pantalla del celular y la compu con luz blanca y azul en la cara. Rojo solo en la hora 2:50 y en el punto de "sin conexión". El suéter café es el único color cálido en las fotos.
+- **Ambiente:** departamento chico de ciudad en un tercer piso; recámara con ventana frente a otro edificio a unos 15 m; cama individual, silla de madera con ropa encima, escritorio con laptop. Sin clóset a la vista.
 
 ### Personajes (siempre iguales)
-- **Narradora, Daniela:** 27 años. Pelo castaño a los hombros, con fleco, y pijama de playera gris oversize con un sol amarillo deslavado. Lleva lentes de armazón negro cuando está en la compu y una liga negra en la muñeca derecha. Duerme siempre de lado, mirando hacia la ventana.
-- **La vecina de enfrente:** nunca se le ve la cara. Es una silueta en la ventana de enfrente, con cortina blanca entreabierta y celular alzado. Su único detalle fijo es una lámpara naranja encendida detrás de ella.
-- **El hombre del clóset:** nunca se le ve completo. Solo se ven dos ojos entre la ropa colgada, a la altura de una persona agachada, y en la foto final una silueta oscura y quieta, más alta que las puertas.
+- **Daniela (narradora):** 27 años. Pelo castaño a los hombros, con fleco; pijama de playera gris oversize con un sol amarillo deslavado; lentes de armazón negro en la compu; liga negra en la muñeca derecha. Duerme de lado, mirando hacia la ventana.
+- **La mamá (Doña Carmen):** 58 años. Chongo bajito canoso, suéter café de botones con las coderas gastadas, rosario de madera en la muñeca. En las fotos nunca se le ve la cara completa: está de perfil o de espaldas a la ventana. En la escena del domingo, solo se le ven las manos sirviendo.
+- **Ana (hermana):** 9 años, en una sola foto vieja enmarcada: pelo lacio con diadema roja, uniforme escolar. Aparece en el departamento de la mamá y en la mente de Daniela.
+- **La vecina de enfrente:** nunca se le ve la cara. Silueta en la ventana de enfrente, cortina blanca entreabierta, celular alzado, lámpara naranja encendida detrás.
 
 ### Escenas
-1. **0:00–0:06 · Gancho.** Narración: "Llevo tres semanas recibiendo fotos mías dormida… tomadas desde dentro de mi cuarto." Visual: foto granulada de Daniela dormida de lado. Al fondo, el clóset con una rendija negra fina. Texto en pantalla: "Fotos mías *dormida*". Sonido: obturador de cámara y `stinger` corto. Cámara: `slam`.
-2. **0:06–0:13 · 2:50.** Narración: "Una cada noche. Siempre a las 2:50. Siempre de un número desconocido. Y siempre el mismo mensaje: 'Mira bien.'" Visual: notificación en la pantalla bloqueada, "+52 ••• •• •• 17 · Foto · 2:50", y la burbuja "Mira bien.". Texto: "*Mira bien.*". Sonido: vibración y zumbido grave.
-3. **0:13–0:19 · Chapa nueva.** Narración: "Cambié la chapa. Puse una cámara en la entrada. Nadie entra." Visual: cámara de la entrada en blanco y negro, con el pasillo vacío y el timestamp corriendo. Texto: "*Nadie* entra". Sonido: cerradura que gira y silencio.
-4. **0:19–0:26 · El olor.** Narración: "Vivo sola. Pero desde hace un mes, mi ropa del clóset huele a cigarro… y yo no fumo." Visual: Daniela oliendo una sudadera colgada en el clóset, con un gesto extrañado. La puerta corrediza está a medio abrir y la ropa, en sombra. Texto: "huele a *cigarro*". Sonido: roce de ganchos metálicos.
-5. **0:26–0:32 · Otro número.** Narración: "Bloqueé el número. Llegó otra foto, desde otro." Visual: el celular muestra "Contacto bloqueado". Un segundo después entra un mensaje nuevo de otro número. Texto: "*desde otro*". Sonido: vibración y `boom`.
-6. **0:32–0:41 · El reflejo.** Narración: "Esta vez la abrí en la computadora. Grande. Y vi lo que en el celular no se nota: el reflejo de un vidrio. Un marco." Visual: la cara de Daniela iluminada por la laptop. La foto ocupa la pantalla y el zoom recorre un brillo diagonal y una línea vertical del marco de la ventana. Texto: "un *vidrio*". Sonido: clics de mouse y zumbido de ventilador.
-7. **0:41–0:47 · La ventana de enfrente.** Narración: "No las tomaban desde dentro. Las tomaban desde la ventana de enfrente. Con zoom." Visual: plano desde la ventana de Daniela hacia el edificio de enfrente. Una ventana tiene la lámpara naranja y una silueta con el celular alzado, y la cortina se cierra. Texto: "la ventana de *enfrente*". Sonido: tráfico lejano y viento.
-8. **0:47–0:55 · Veintiún fotos.** Narración: "Puse las veintiún fotos una junto a otra. Y entendí que nunca me estaban fotografiando a mí." Visual: cuadrícula de 21 miniaturas en la pantalla, todas casi idénticas. Texto: "*21* fotos". Sonido: latido que arranca.
-9. **0:55–1:05 · El clóset.** Narración: "Al fondo… la puerta del clóset. En la primera, cerrada. En cada foto, un poquito más abierta." Visual: zoom a la esquina del clóset en las miniaturas, que pasan rápido una tras otra como animación (la franja negra se ensancha). Texto: "un poquito *más abierta*". Sonido: un clic de foto por miniatura y latido acelerando.
-10. **1:05–1:10 · Dos ojos.** Narración: "En la última, entre mi ropa… dos ojos." Visual: macro de la última foto: entre la ropa colgada, dos reflejos de ojos a media altura. Texto: "*dos ojos*". Sonido: `pausa:0.8` y luego `stinger`.
-11. **1:10–1:18 · Ahora.** Narración: "Mi celular vibró. Foto nueva. Yo, sentada frente a la computadora. Ahora. Y detrás de mí… el clóset, abierto del todo." Visual: la foto nueva tomada desde la ventana. Daniela de espaldas frente a la laptop encendida y, detrás, el clóset abierto de par en par con una silueta oscura de pie. Texto: "*Ahora.*". Sonido: vibración y luego `mudo`.
-12. **1:18–1:23 · El mensaje.** Narración: "Un mensaje: 'No voltees. Ya llamé a la policía.'" Visual: primer plano de la cara de Daniela, con los ojos muy abiertos y la luz de la pantalla. No voltea. Detrás, fuera de foco, algo se mueve. Texto: "*No voltees.*". Sonido: una respiración que no es de ella, `golpe_final` y corte a negro.
-13. **1:23–1:28 · CTA.** Narración: "Síguenos. La próxima historia… tampoco la vas a escuchar de espaldas a tu clóset." Visual: pantalla final. Texto: "SÍGUENOS". Sonido: puerta corrediza que se desliza muy lento.
+1. 0:00–0:05 · Gancho. Narración: "Llevo tres semanas recibiendo fotos mías dormida… y vivo sola." Visual: foto granulada de Daniela dormida de lado, con la silla de la ropa al fondo, vacía y pegada a la pared. Texto en pantalla: "FOTOS MÍAS *DORMIDA*". Sonido: clic de obturador y vibración de celular.
+2. 0:05–0:10 · La regla de las fotos. Narración: "Llegan a las 2:50. De un número que no tengo. Siempre dice: «Mira bien.»" Visual: notificación en el celular: número desconocido, 2:50, miniatura y "Mira bien." Texto: "*2:50*". Sonido: vibración, refri del depa al fondo.
+3. 0:10–0:18 · La llave y la cámara. Narración: "Cambié la chapa. Mi mamá se quedó una copia, «por si te pasa algo». Ella me instaló la cámara de la puerta." Visual: mano de la mamá con rosario de madera guardando una llave nueva en un monedero; corte a la cámara de la entrada. Texto: "«por si te pasa *algo*»". Sonido: llaves, cierre del monedero.
+4. 0:18–0:25 · Sin conexión. Narración: "Nadie entra. Pero cada noche, de 2:30 a 3:15, la cámara sale «sin conexión»." Visual: app de la cámara con la línea de tiempo y huecos grises cada noche a la misma hora; el punto rojo de "sin conexión". Texto: "*Sin conexión*". Sonido: tono de error suave, repetido.
+5. 0:25–0:31 · El reflejo. Narración: "Amplié una foto en la compu. Tiene el reflejo de un vidrio… Las toman desde el edificio de enfrente." Visual: laptop con la foto ampliada, brillo diagonal y marco de ventana; corte a la ventana de enfrente con la lámpara naranja. Texto: "desde *enfrente*". Sonido: zoom digital, tráfico lejano.
+6. 0:31–0:37 · La vecina. Narración: "Le escribí: «¿Quién eres?» «Vivo enfrente. Mira bien la silla.»" Visual: chat con el número; la respuesta aparece con "escribiendo…". Texto: "Mira bien la *silla*". Sonido: teclear, respuesta.
+7. 0:37–0:42 · Las 21 fotos. Narración: "Junto a mi cama hay una silla de la ropa. Puse las veintiún fotos juntas." Visual: cuadrícula de 21 miniaturas en la laptop, todas casi iguales. Texto: rótulo "21". Sonido: clic de obturador por cada miniatura, rápido.
+8. 0:42–0:45 · Alguien. Narración: "En la silla hay alguien. Suéter café. Chongo bajito." Visual: zoom a una miniatura: en la silla, una figura sentada de perfil, suéter café, chongo. Texto: "Hay *alguien*". Sonido: mudo de golpe.
+9. 0:45–0:55 · La silla que avanza. Narración: "En la primera foto, la silla está contra la pared. En la última, contra mi cama. Y su mano… a un centímetro de mi cara. Como cuando checas si alguien respira." Visual: las fotos pasan una por una y la silla se acerca a la cama; en la última, la mano extendida junto a la cara dormida de Daniela. Texto: "si alguien *respira*". Sonido: respiración de alguien dormido, muy cerca del micrófono.
+10. 0:55–1:02 · Ana. Narración: "Mi hermana Ana murió dormida a los nueve. Mi mamá la encontró. A las 2:50." Visual: foto enmarcada de Ana con diadema roja, sobre una repisa con una veladora. Texto: "A las *2:50*". Sonido: piano triste muy bajo.
+11. 1:02–1:06 · Es ella. Narración: "Mi mamá todavía usa ese suéter café. Es ella." Visual: el suéter café colgado en un respaldo, las coderas gastadas. Texto: "Es *ella*". Sonido: latido grave único.
+12. 1:06–1:11 · El domingo. Narración: "No le he dicho nada. El domingo me sirvió más arroz, como siempre." Visual: mesa de comedor de día, manos de la mamá sirviendo arroz rojo en el plato de Daniela; el rosario de madera. Texto: "como *siempre*". Sonido: cuchara contra el plato, tele con noticias al fondo.
+13. 1:11–1:18 · La llave. Narración: "Anoche me hice la dormida. A las 2:50 oí la llave. Y la silla arrastrándose." Visual: oscuridad casi total desde los ojos entrecerrados de Daniela; la rendija de luz de la puerta se abre; la silla entra en el borde del cuadro. Texto: "oí la *llave*". Sonido: llave en la chapa, patas de madera sobre el piso, muy despacio.
+14. 1:18–1:23 · La duda. Narración: "Todavía no sé si me cuida… o si así se sentaba con Ana." Visual: la mano de la mamá con el rosario, quieta, a un centímetro de la almohada. No se mueve. Texto: "o si así se sentaba con *Ana*". Sonido: mudo, solo la respiración de Daniela conteniéndose.
+15. 1:23–1:28 · Cierre. Narración: "Síguenos. Y antes de dormir, piensa quién más tiene llave de tu casa." Visual: pantalla final. Texto: "SÍGUEME". Sonido: un clic de obturador.
 
 ### Voz en off
-- **Narradora (Daniela):** mujer joven con voz natural y de ritmo rápido al principio, como quien cuenta algo que le está pasando y todavía cree que es un acosador. Desde "nunca me estaban fotografiando a mí", baja el volumen y alarga las pausas. Las últimas frases ("Ahora.", "abierto del todo") casi en susurro, conteniendo el aire. Sugerencia: `es-MX-DaliaNeural`, rate -5 % al inicio y `susurro` en el tramo final.
-- **Mensajes ("Mira bien." y "No voltees. Ya llamé a la policía."):** los lee la narradora en voz más plana y fría, como leyendo en la pantalla (perfil `fria`: pitch -6Hz, rate -8 %). No hay voz de la vecina: es solo texto, y eso la hace más inquietante.
-- **Respiración final:** sonido masculino, grave y lento, muy cerca del micrófono, sin palabras.
+- **Narradora (Daniela):** mujer de 27, voz joven pero apagada, como si grabara un audio en voz baja para que no la oigan en el depa. Habla rápido en la parte de investigar (chapa, cámara, compu) y se va frenando cuando aparece la mamá.
+- **Dirección línea por línea:**
+  - "Llevo tres semanas recibiendo fotos mías dormida…" → normal, cansada. Pausa de 1 s. "…y vivo sola." → más bajo.
+  - "Siempre dice: «Mira bien.»" → "Mira bien" leído plano, como texto.
+  - "Mi mamá se quedó una copia, «por si te pasa algo»." → con cariño, imitando a la mamá con ternura. Así la traición pega más después.
+  - "Pero cada noche, de 2:30 a 3:15, la cámara sale «sin conexión»." → despacio en las horas, como quien las está leyendo en la app.
+  - "«Vivo enfrente. Mira bien la silla.»" → susurro.
+  - "En la silla hay alguien." → pausa de 1 s antes. Dicho casi sin aire.
+  - "Y su mano…" → pausa de 1 s. "…a un centímetro de mi cara." → susurro. "Como cuando checas si alguien respira." → se le quiebra la voz en "respira".
+  - "Mi hermana Ana murió dormida a los nueve." → plano, como algo que ha contado muchas veces. "A las 2:50." → pausa de 1 s antes; muy lento.
+  - "Mi mamá todavía usa ese suéter café." → se le rompe la voz. Pausa de medio segundo. "Es ella." → casi sin voz.
+  - "El domingo me sirvió más arroz, como siempre." → con una risa triste, nerviosa, que se corta.
+  - "Anoche me hice la dormida." → susurro desde aquí hasta el final, como si la mamá estuviera en el cuarto.
+  - "Todavía no sé si me cuida…" → pausa de 1 s. "…o si así se sentaba con Ana." → apenas audible.
+  - CTA → bajo, sin entusiasmo.
+- **Otras voces:** ninguna. La mamá y la vecina se citan con la voz de la narradora; los mensajes se ven en pantalla.
 
 ### Prompts para imágenes o clips
-1. EN: Vertical 9:16, grainy night photo taken through a window with zoom, young woman with shoulder-length brown hair and bangs asleep on her side in a small apartment bedroom, gray oversized t-shirt with faded yellow sun, light wooden sliding closet in background with a thin dark gap, faint diagonal glass reflection, desaturated green-gray, realistic. / ES: Vertical 9:16, foto nocturna granulada tomada a través de una ventana con zoom, mujer joven de pelo castaño a los hombros con fleco, dormida de lado en una recámara pequeña, playera gris oversize con sol amarillo deslavado, clóset corredizo de madera clara al fondo con una rendija oscura fina, reflejo diagonal tenue del vidrio, gris verdoso desaturado, realista.
-2. EN: Locked smartphone screen in the dark, notification "Photo · 2:50" from unknown number, message bubble "Mira bien.", cold blue glow. / ES: Pantalla de celular bloqueada en la oscuridad, notificación "Foto · 2:50" de número desconocido, burbuja "Mira bien.", brillo azul frío.
-3. EN: Woman smelling a hoodie hanging in a half-open sliding closet, puzzled expression, clothes in deep shadow behind. / ES: Mujer oliendo una sudadera colgada en un clóset corredizo a medio abrir, gesto extrañado, ropa en sombra profunda detrás.
-4. EN: Young woman with black-framed glasses lit by laptop screen at night, screen shows a 21-photo grid of the same sleeping scene, close-up, tense. / ES: Mujer joven con lentes de armazón negro iluminada por la laptop de noche, la pantalla muestra una cuadrícula de 21 fotos de la misma escena dormida, primer plano, tensión.
-5. EN: View from a third-floor bedroom window to the apartment building across the street, one window with a warm orange lamp and a faceless silhouette holding up a phone behind a white curtain. / ES: Vista desde la ventana de un tercer piso hacia el edificio de enfrente, una ventana con lámpara naranja y una silueta sin rostro alzando un celular detrás de una cortina blanca.
-6. EN: Extreme close-up of grainy photo, between dark hanging clothes in a closet, two faint reflective eyes at crouching height, no face visible, suggestive horror. / ES: Macro de foto granulada, entre ropa oscura colgada en un clóset, dos ojos tenues que reflejan luz a la altura de alguien agachado, sin rostro visible, terror sugerido.
-7. EN: Grainy photo through window: woman seen from behind sitting at a desk facing a glowing laptop, behind her the sliding closet fully open with a tall dark motionless figure standing, no details. / ES: Foto granulada a través de la ventana: mujer de espaldas sentada frente a una laptop encendida, detrás el clóset corredizo abierto por completo con una figura oscura, alta e inmóvil, sin detalles.
-8. EN: Close-up of the woman's frozen face lit by screen, eyes wide, not turning around, out-of-focus dark shape moving behind her shoulder. / ES: Primer plano de la cara congelada de la mujer iluminada por la pantalla, ojos muy abiertos, sin voltear, forma oscura desenfocada moviéndose detrás de su hombro.
+1. EN: Vertical 9:16, grainy night photo taken through a window from across the street with zoom, a young woman with shoulder-length brown hair and bangs sleeping on her side in a gray oversized t-shirt with a faded yellow sun, a wooden chair with clothes against the wall, diagonal glass reflection, desaturated green-gray. / ES: Vertical 9:16, foto nocturna granulada tomada por la ventana desde el edificio de enfrente con zoom, mujer joven de pelo castaño a los hombros con fleco dormida de lado con playera gris oversize con un sol amarillo deslavado, silla de madera con ropa contra la pared, reflejo diagonal del vidrio, gris verdoso desaturado.
+2. EN: Same grainy zoomed photo, now the wooden chair is right next to the bed and an older woman with a low gray bun and a worn brown button cardigan sits in profile, her hand extended one centimeter from the sleeping woman's face, as if checking her breath, no face visible. / ES: La misma foto granulada, ahora la silla está junto a la cama y una señora de chongo bajo canoso y suéter café de botones gastado está sentada de perfil, con la mano a un centímetro de la cara de la mujer dormida, como checando si respira, sin que se le vea la cara.
+3. EN: Laptop screen at night showing a grid of 21 nearly identical grainy photos, a woman's face lit blue by the screen reflected in black-framed glasses. / ES: Pantalla de laptop de noche con una cuadrícula de 21 fotos granuladas casi iguales, la cara de una mujer iluminada de azul reflejada en lentes de armazón negro.
+4. EN: Security camera app timeline on a phone with gray gaps labeled offline at the same hour every night, a small red dot, dark room. / ES: Línea de tiempo de una app de cámara de seguridad en el celular con huecos grises de "sin conexión" a la misma hora cada noche, un punto rojo, cuarto oscuro.
+5. EN: Old framed school photo of a nine-year-old girl with straight hair and a red headband on a shelf beside a lit votive candle, quiet and sad. / ES: Foto escolar vieja enmarcada de una niña de nueve años con pelo lacio y diadema roja en una repisa junto a una veladora encendida, quieto y triste.
+6. EN: Bright Sunday dining table, an older woman's hands with a wooden rosary on the wrist serving red rice onto a younger woman's plate, TV news in the background, warm and deeply unsettling. / ES: Mesa de comedor de domingo con luz de día, manos de una señora con rosario de madera en la muñeca sirviendo arroz rojo en el plato de una mujer joven, noticias en la tele al fondo, cálido y profundamente inquietante.
+7. EN: POV from a pillow in near-total darkness, eyes half closed, a bedroom door opening a crack of light, the legs of a wooden chair sliding into frame. / ES: Punto de vista desde la almohada en oscuridad casi total, ojos entrecerrados, la puerta del cuarto abriendo una rendija de luz, las patas de una silla de madera entrando al cuadro.
 
 ## Para el estudio
-- **Escenas reutilizables de `estudio/README.md`:**
-  - `clock:2:50` para la hora de las fotos.
-  - `phone` como base de las notificaciones y del "Contacto bloqueado".
-  - `cam`/`camzoom` (look de cámara nocturna con grano) para las fotos dormida. Hay que cambiar el verde a gris verdoso y quitar el REC; `camzoom` sirve para el zoom al clóset.
-  - `rendija_ojos` (de "No hagas ruido") como base de los "dos ojos entre la ropa", con ojos fijos, sin pánico y sin parpadeo.
-  - `perilla` adaptada a una puerta corrediza (la línea de luz que se abre).
-  - `celular_cara` para la cara iluminada por la pantalla.
-  - `dark` y `end`.
-- **Escenas nuevas que habría que dibujar:**
-  - `foto_dormida`: foto por la ventana con reflejo diagonal y marco. Animación con el parámetro `abertura:N` para la franja del clóset (0–21).
-  - `laptop_cuadricula`: 21 miniaturas.
-  - `ventana_enfrente`: edificio de enfrente con lámpara naranja y silueta.
-  - `closet_olor`: Daniela oliendo la sudadera.
-  - `foto_ahora`: Daniela de espaldas con el clóset abierto y la silueta.
-  - `cara_pantalla`: cara congelada y forma desenfocada detrás.
-- **Efectos sugeridos:**
-  - `title` + `cam:slam` en el gancho.
-  - `cam:foco` en el reflejo y en el clóset.
-  - Una secuencia rápida de miniaturas con clic de obturador por cada una (puede resolverse con `pasos` y un `rotulo:` de números si se quiere contar "1… 7… 14… 21").
-  - `pausa:0.8` + `stinger` en "dos ojos".
-  - `mudo` en "Ahora.", `golpe_final` en "No voltees".
+- **Reutilizables de `estudio/escenas_fotos_mias.py` y `estudio/README.md`:**
+  - `foto_dormida` (gancho y escena 9; cambiar el parámetro `abertura:N` del clóset por la posición de la silla, de la pared a la cama, y añadir la figura sentada).
+  - `notif` (escena 2), `camara_entrada` (escena 3), `laptop_foto` y `ventana_enfrente` (escena 5), `laptop_grid` (escena 7), `cara_pantalla` como base de la cara iluminada.
+  - `photo` y `candle` de `escenas.py` para la foto de Ana, `phone`, `dark`, `end`.
+  - Se dejan de usar: `closet_olor`, `foto_closet`, `ojos_ropa`, `foto_ahora` (ya no hay clóset ni intruso).
+- **Escenas nuevas a dibujar:**
+  - `llave_monedero`: mano con rosario guardando la llave.
+  - `app_sin_conexion`: línea de tiempo con huecos grises a la misma hora.
+  - `chat_vecina`: "Vivo enfrente. Mira bien la silla."
+  - `silla_avanza`: secuencia de fotos con la silla cada vez más cerca (parámetro `silla:N`, 1–21) y la figura de suéter café; en la 21, la mano junto a la cara (`S.FOCO` en la mano).
+  - `sueter_respaldo`: suéter café colgado.
+  - `comida_domingo`: manos sirviendo arroz.
+  - `pov_almohada`: puerta que se abre y patas de la silla entrando.
+- **Efectos sugeridos:** `title` + `cam:slam` en el gancho. `pasos` + `rotulo:1... 7... 14... 21` con clic de obturador en la cuadrícula. `mudo` en "hay alguien". `respira` en la silla que avanza. `piano` en Ana. `latido` en "Es ella". `cam:still` + `mudo` en la última duda. Sin `stinger`.
 - **Pronunciaciones:**
   - "2:50" → "dos cincuenta" (`"2:50": "dos cincuenta"`).
+  - "2:30 a 3:15" → "dos treinta a tres quince".
   - "veintiún fotos" → "veintiún", con acento en la ú.
-  - "21" en pantalla, "veintiún" en voz.
-  - "clóset" → "CLÓ-set".
-  - "Daniela" no se nombra en la narración, solo en el plan.
-- **Nota de originalidad:** comparte el clóset como espacio con "No hagas ruido", pero con el rol invertido. Allí la narradora se esconde en el clóset; aquí el intruso vive en él y la narradora nunca lo ve. Para distinguirlo, usar un clóset corredizo de madera clara (no de puertas batientes) y la paleta de foto granulada en lugar de la luz de rendija.
+  - "compu" → "CÓM-pu".
+  - "Ana" → "Á-na".
+
+## Cambios
+- **La amenaza es la mamá:** antes era un desconocido escondido en el clóset (muy parecido a "No hagas ruido"). Ahora la persona que entra es quien más la cuida, y la historia toca el miedo a que tu familia no sea quien crees.
+- **Pistas banales que se ven claras al final:** la copia de la llave "por si te pasa algo", la cámara que ella instaló y que se desconecta de 2:30 a 3:15, el suéter café y la hora 2:50 que se repite con la muerte de Ana.
+- **Escalada concreta:** la silla que en cada foto está más cerca de la cama hasta la mano a un centímetro de la cara. Es una imagen fácil de entender y de contar en una frase.
+- **Final abierto y turbio:** se quitó el "No voltees, ya llamé a la policía", que resolvía la historia. Ahora la narradora sigue comiendo con su mamá los domingos y no sabe si la cuida o si así se sentaba con su hermana.
+- **Más testimonio, menos thriller:** detalles domésticos (el arroz, la tele, el monedero) y una consecuencia que sigue: la llave sigue sonando a las 2:50.

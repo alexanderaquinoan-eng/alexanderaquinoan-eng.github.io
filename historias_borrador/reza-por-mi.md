@@ -1,128 +1,133 @@
 # "Reza por mí"
-Posesión / presencia · 80–88 s · 1 parte (video único)
+Posesión / herencia de familia · 82–88 s · 1 parte (video único)
 
 ## Historia
-Mi hija de siete años empezó a rezar dormida… en un idioma que nadie en mi familia habla.
+Mi hija de siete años empezó a rezar dormida… en un idioma que nadie en mi casa habla.
 
-Se llama Itzel. Empezó en marzo, después del velorio de mi abuela Chela.
+En mi familia hay una regla: cuando se muere una curandera, nadie se queda solo con el cuerpo. Lo que le sacó a la gente busca dónde meterse.
 
-Siempre a las 4:15. Sentada en la cama, con los ojos cerrados, abrazando el rebozo de mi abuela.
+Mi abuela Chela era curandera. Murió en marzo.
 
-Y yo siempre despierto ya de pie… en la puerta de su cuarto.
+En el velorio, a las cuatro y cuarto, todos se durmieron. Yo me quedé sola con ella. Le di un beso en la frente. Estaba tibia. O así la sentí.
 
-No recuerdo haber caminado hasta ahí.
+Desde esa noche, Itzel reza. A las 4:15. Con los ojos cerrados, abrazando el rebozo de mi abuela.
 
-Desde el velorio, el perro tampoco duerme conmigo. Se queda afuera de mi cuarto, gruñendo bajito.
+Yo despierto ya parada… en la puerta de su cuarto. No me acuerdo de haber caminado.
 
-Una noche la grabé. Di un paso hacia ella… y rezó más fuerte.
+El Canelo, mi perro, ya no entra a mi cuarto. Se queda afuera, gruñendo bajito.
 
-Le mandé el audio a mi tía, la única que todavía habla zapoteco.
+Le mandé un audio a mi tía Rosa, la única que habla zapoteco.
 
-Tardó un día en contestar.
+«Tu abuela no sacaba nada. Se lo guardaba ella. Por eso nunca dormía.»
 
-"Es la oración que tu abuela usaba para sacar lo que se mete en la gente."
+«¿Y qué dice Itzel?»
 
-Le pregunté qué decía Itzel, exactamente.
+«Dice: abuelita, enséñame a guardármelo yo. Para que deje a mi mamá.»
 
-"Dice: abuelita, ya vine. Enséñame otra vez cómo sacarla… de mi mamá."
+Anoche dormí de corrido. Por primera vez desde marzo.
 
-…
+Itzel ya no reza.
 
-Anoche cerré mi cuarto con llave y la escondí.
+Lo que me traje del velorio… ya no está en mí.
 
-Desperté a las 4:15. En la puerta de Itzel.
+Y hoy el Canelo no estaba afuera de mi cuarto.
 
-Con la llave en la mano.
+Estaba afuera del de ella.
 
-Ella, sin abrir los ojos, me habló en español:
+Gruñendo bajito.
 
-"Ya casi, mami. No la dejes ganar."
+Síguenos. Y esta noche, si tu perro gruñe a una puerta… fíjate cuál.
 
-Síguenos. La próxima historia también empieza a las 4:15.
-
-(≈198 palabras)
+(≈229 palabras)
 
 ## Pistas del giro
-- **"Empezó en marzo, después del velorio de mi abuela Chela"** (frase 2): los rezos no empiezan por algo de la niña, sino por algo que pasó en el velorio. Lo que la abuela curandera combatía cambió de cuerpo esa noche.
-- **"Yo siempre despierto ya de pie… en la puerta de su cuarto"** (frase 4) y **"No recuerdo haber caminado hasta ahí"**: las horas perdidas son de la narradora. Ella es la que se levanta y va hacia la niña a las 4:15, y la niña reza para detenerla.
-- **"El perro tampoco duerme conmigo… gruñendo bajito"**: el perro no le gruñe a la niña. Le gruñe a la mamá desde el velorio.
-- **"Di un paso hacia ella… y rezó más fuerte"**: la oración se intensifica cuando la madre se acerca. Al principio parece que la niña la rechaza, pero en realidad se defiende de lo que trae dentro.
-- **El rebozo de la abuela**: es el objeto protector con el que la bisabuela le "enseña" a rezar en sueños. Itzel nunca lo suelta.
-- **"La escondí" → "con la llave en la mano"**: algo en ella sabía dónde estaba la llave. Ya no controla lo que hace de noche.
+- **La regla** (párrafo 2): "nadie se queda solo con el cuerpo" de una curandera. Se dice en los primeros 10 s, así que cuando la narradora cuenta que se quedó sola con ella, el espectador ya sabe que rompió la regla.
+- **"Le di un beso en la frente. Estaba tibia. O así la sentí."** (párrafo 4): ese es el momento en que "lo que buscaba dónde meterse" entra en ella. La hora, las cuatro y cuarto, es la misma a la que Itzel reza después.
+- **"Yo despierto ya parada… en la puerta de su cuarto"** y **el perro que se queda afuera del cuarto de la mamá, gruñendo**: lo que camina de noche es la mamá, y el perro le gruñe a lo que trae adentro, no a la niña.
+- **"Tu abuela no sacaba nada. Se lo guardaba ella"**: cambia todo. La oración de Itzel no expulsa nada; sirve para recibirlo. Por eso la niña pide aprender a "guardárselo".
+- **Frase que conecta todo:** "Lo que me traje del velorio… ya no está en mí." Y el perro, que gruñía en la puerta de la mamá, ahora gruñe en la de Itzel: se pasó a la niña.
+- **Pregunta sin respuesta:** ¿qué es lo que la abuela se guardó toda su vida, y qué va a hacer ahora dentro de una niña de siete años que no sabe "no dormir"? ¿Y la mamá va a dejar que se quede ahí para estar ella bien?
 
 ## Plan de video
 ### Ficha
-- **Duración:** 80–88 s, un solo video.
-- **Tono:** íntimo, de madre preocupada que se vuelve sospecha de sí misma. Nada de gritos: el miedo crece por la calma de la niña.
-- **Paleta:** azules nocturnos fríos, con un solo acento cálido: el rebozo rojo y morado de la abuela. El reloj va en rojo. El recuerdo del velorio, en sepia con velas.
-- **Ambiente:** casa familiar en un pueblo de Oaxaca, o en una ciudad con familia oaxaqueña. Pasillo de piso de cemento pulido, puerta de madera con calcomanías de estrellas, altar con foto de la abuela, cempasúchil seco y veladoras.
+- **Duración:** 82–88 s, un solo video.
+- **Tono:** testimonio de madre en voz baja, casi confesión. Culpa más que terror: ella rompió la regla y su hija pagó. Nada de gritos ni efectos de posesión; todo es quietud.
+- **Paleta:** azules nocturnos fríos, piso de cemento pulido, una sola nota cálida: el rebozo rojo y morado de la abuela. La hora en rojo. El velorio en sepia con veladoras y cempasúchil.
+- **Ambiente:** casa familiar de pueblo en el sur, de una planta, pasillo largo de cemento, puertas de madera; en el cuarto de Itzel, calcomanías de estrellas fosforescentes. Altar con la foto de la abuela, veladoras y flores secas.
 
 ### Personajes (siempre iguales)
-- **Narradora (mamá), Lucía:** 34 años. Pelo negro largo y suelto, siempre despeinado por la noche, y camisón blanco hasta la rodilla. Va descalza. Su rasgo fijo es una pulsera roja de hilo en la muñeca izquierda. Casi siempre aparece de espaldas o en silueta, y nunca le vemos los ojos con claridad hasta el final.
-- **Itzel:** 7 años. Dos trenzas negras con listones verdes y pijama lila de manga larga. Siempre está abrazada al rebozo de la abuela y siempre tiene los ojos cerrados.
-- **Abuela Chela (bisabuela de Itzel):** 80 y tantos. Pelo blanco en trenza enrollada, huipil bordado de flores rojas y el mismo rebozo rojo y morado. Solo sale en la foto del altar y en una silueta borrosa detrás de Itzel.
-- **Tía Rosa:** solo aparece como contacto de WhatsApp ("Tía Rosa", con foto de perfil de un huipil). No se ve su cara.
-- **Canelo (perro):** mestizo color canela, de oreja caída, con collar azul.
+- **Lucía (narradora, mamá):** 34 años. Pelo negro largo y suelto, despeinado de noche. Camisón blanco hasta la rodilla, descalza. Pulsera roja de hilo en la muñeca izquierda. Casi siempre de espaldas o en silueta.
+- **Itzel:** 7 años. Dos trenzas negras con listones verdes, pijama lila de manga larga. Siempre abrazada al rebozo, siempre con los ojos cerrados, hasta la última escena (sigue dormida, pero ya sin rezar).
+- **Abuela Chela:** 80 y tantos. Pelo blanco en trenza enrollada, huipil bordado de flores rojas, el mismo rebozo rojo y morado. Solo aparece en el ataúd (de perfil, en sombra) y en la foto del altar.
+- **Tía Rosa:** solo como contacto de WhatsApp ("Tía Rosa", foto de perfil de un huipil). No se ve su cara.
+- **Canelo (perro):** mestizo color canela, oreja caída, collar azul.
 
 ### Escenas
-1. **0:00–0:06 · Gancho.** Narración: "Mi hija de siete años empezó a rezar dormida… en un idioma que nadie en mi familia habla." Visual: Itzel sentada en la cama, ojos cerrados y labios moviéndose, en contraluz azul. Texto en pantalla: "Mi hija reza *dormida*…". Sonido: susurro ininteligible en loop, estática suave y golpe al final. Cámara: `slam`.
-2. **0:06–0:12 · El velorio.** Narración: "Se llama Itzel. Empezó en marzo, después del velorio de mi abuela Chela." Visual: altar con foto de la abuela Chela, veladoras y cempasúchil, con look de recuerdo. Texto: "Desde el *velorio*". Sonido: rezo lejano de un rosario y viento.
-3. **0:12–0:19 · 4:15.** Narración: "Siempre a las 4:15. Sentada en la cama, con los ojos cerrados, abrazando el rebozo de mi abuela." Visual: reloj rojo en 4:15 y corte a las manos de Itzel apretando el rebozo. Texto: "*4:15*". Sonido: tic del reloj y latido.
-4. **0:19–0:27 · La puerta.** Narración: "Y yo siempre despierto ya de pie… en la puerta de su cuarto. No recuerdo haber caminado hasta ahí." Visual: plano desde dentro del cuarto de Itzel. En la puerta, la silueta de la mamá a contraluz, sin rostro, con los pies descalzos sobre el umbral. Texto: "No recuerdo *caminar*". Sonido: silencio y una respiración.
-5. **0:27–0:34 · El perro.** Narración: "Desde el velorio, el perro tampoco duerme conmigo. Se queda afuera de mi cuarto, gruñendo bajito." Visual: Canelo en el pasillo, con el lomo erizado, mirando hacia la puerta de la mamá (no la de la niña). Texto: "Gruñe… *a mi puerta*". Sonido: gruñido grave y continuo.
-6. **0:34–0:41 · La grabación.** Narración: "Una noche la grabé. Di un paso hacia ella… y rezó más fuerte." Visual: pantalla del celular grabando (REC rojo) con Itzel en verde nocturno. La cámara avanza un paso y la niña aprieta los ojos. Texto: "Rezó *más fuerte*". Sonido: el susurro sube de volumen de golpe y llega un `boom`.
-7. **0:41–0:48 · Tía Rosa.** Narración: "Le mandé el audio a mi tía, la única que todavía habla zapoteco. Tardó un día en contestar." Visual: chat de WhatsApp con un audio enviado de 0:47 y dos palomitas azules. Corte a "escribiendo…". Texto: "*zapoteco*". Sonido: notificación y tecleo.
-8. **0:48–0:55 · La oración.** Narración: "Es la oración que tu abuela usaba para sacar lo que se mete en la gente." Visual: el mensaje de la tía aparece en burbuja, con la foto de la abuela al fondo, desenfocada. Texto: "para *sacar* lo que se mete". Sonido: voz de la tía (ver Voz en off) y veladora chisporroteando.
-9. **0:55–1:03 · La traducción.** Narración: "Le pregunté qué decía Itzel, exactamente. 'Dice: abuelita, ya vine. Enséñame otra vez cómo sacarla… de mi mamá.'" Visual: primer plano de Itzel dormida. Detrás de ella, una silueta borrosa de anciana con rebozo pone la mano sobre su cabeza. Texto: "…de mi *mamá*". Sonido: pausa de 1 s antes de "de mi mamá", luego `stinger`.
-10. **1:03–1:11 · La llave.** Narración: "Anoche cerré mi cuarto con llave y la escondí. Desperté a las 4:15. En la puerta de Itzel. Con la llave en la mano." Visual: reloj 4:15, corte a la mano de la mamá (pulsera roja) con una llave antigua y temblando. Texto: "*con la llave en la mano*". Sonido: llave que tintinea y latido fuerte.
-11. **1:11–1:20 · Final.** Narración: "Ella, sin abrir los ojos, me habló en español: 'Ya casi, mami. No la dejes ganar.'" Visual: Itzel de frente, ojos cerrados y serena. Al final, por primera vez vemos el reflejo de la mamá en la ventana: sus ojos están abiertos de más, sin parpadear. Texto: "No la dejes *ganar*". Sonido: `mudo` y corte a negro con `golpe_final`.
-12. **1:20–1:26 · CTA.** Narración: "Síguenos. La próxima historia también empieza a las 4:15." Visual: pantalla final. Texto: "SÍGUENOS". Sonido: el rezo susurrado, muy bajo, de fondo.
+1. 0:00–0:05 · Gancho. Narración: "Mi hija de siete años empezó a rezar dormida… en un idioma que nadie en mi casa habla." Visual: Itzel sentada en la cama, ojos cerrados, labios moviéndose, el rebozo abrazado. Texto en pantalla: "REZA *DORMIDA*". Sonido: murmullo de rezo ininteligible, sin palabras reconocibles; reloj de pared.
+2. 0:05–0:12 · La regla. Narración: "En mi familia hay una regla… busca dónde meterse." Visual: el altar de la abuela con veladoras; la cámara baja hacia una silla vacía junto al ataúd. Texto: rótulo "NADIE SE QUEDA *SOLO* CON EL CUERPO". Sonido: veladoras chisporroteando.
+3. 0:12–0:15 · La abuela. Narración: "Mi abuela Chela era curandera. Murió en marzo." Visual: foto de la abuela en el altar con su rebozo. Texto: "Marzo". Sonido: campana lejana.
+4. 0:15–0:24 · La noche del velorio. Narración: "En el velorio, a las cuatro y cuarto, todos se durmieron… Le di un beso en la frente. Estaba tibia. O así la sentí." Visual (look de recuerdo): sillas plegables con gente dormida, Lucía sola junto al ataúd, se inclina. Reloj de pared en 4:15. Texto: "Estaba *tibia*". Sonido: ronquidos lejanos, un solo latido al decir "tibia".
+5. 0:24–0:31 · Itzel reza. Narración: "Desde esa noche, Itzel reza. A las 4:15. Con los ojos cerrados, abrazando el rebozo de mi abuela." Visual: reloj rojo 4:15; corte a Itzel en la cama, el rebozo, las trenzas que se mecen. Texto: "*4:15*". Sonido: murmullo de rezo.
+6. 0:31–0:37 · La puerta. Narración: "Yo despierto ya parada… en la puerta de su cuarto. No me acuerdo de haber caminado." Visual: desde la cama de Itzel, la silueta descalza de Lucía en el marco, pulsera roja. Texto: "No me acuerdo de *caminar*". Sonido: el rezo sube de volumen al aparecer la silueta.
+7. 0:37–0:43 · El perro. Narración: "El Canelo, mi perro, ya no entra a mi cuarto. Se queda afuera, gruñendo bajito." Visual: Canelo en el pasillo, erizado, frente a la puerta de Lucía. Texto: "*Gruñendo* bajito". Sonido: gruñido grave continuo.
+8. 0:43–0:48 · La tía. Narración: "Le mandé un audio a mi tía Rosa, la única que habla zapoteco." Visual: chat de WhatsApp con el audio enviado y "Tía Rosa está escribiendo…". Sonido: tono de envío.
+9. 0:48–0:54 · La verdad de la abuela. Narración: "«Tu abuela no sacaba nada. Se lo guardaba ella. Por eso nunca dormía.»" Visual: mensaje de la tía en pantalla; corte a la foto de la abuela con los ojos muy abiertos y ojeras profundas. Texto: "Se lo *guardaba*". Sonido: zumbido bajo.
+10. 0:54–1:03 · Lo que dice Itzel. Narración: "«¿Y qué dice Itzel?» «Dice: abuelita, enséñame a guardármelo yo. Para que deje a mi mamá.»" Visual: negro con humo; luego Itzel de cerca, rezando, una lágrima sin abrir los ojos. Texto: "enséñame a *guardármelo* yo". Sonido: mudo; solo la voz.
+11. 1:03–1:08 · El alivio. Narración: "Anoche dormí de corrido. Por primera vez desde marzo. Itzel ya no reza." Visual: Lucía dormida de lado, en paz, luz de mañana; corte al cuarto de Itzel: la niña acostada, quieta, el rebozo en el piso. Texto: "Ya no *reza*". Sonido: pajaritos de madrugada, demasiado tranquilos.
+12. 1:08–1:13 · La conexión. Narración: "Lo que me traje del velorio… ya no está en mí." Visual: la mano de Lucía con la pulsera roja tocando la puerta cerrada de Itzel, sin abrirla. Texto: "ya no está en *mí*". Sonido: latido grave único.
+13. 1:13–1:22 · El perro, otra vez. Narración: "Y hoy el Canelo no estaba afuera de mi cuarto. Estaba afuera del de ella. Gruñendo bajito." Visual: el pasillo de día, gris; Canelo erizado, ahora frente a la puerta con calcomanías de estrellas. Texto: "afuera del de *ella*". Sonido: gruñido grave, el reloj de pared.
+14. 1:22–1:28 · Cierre. Narración: "Síguenos. Y esta noche, si tu perro gruñe a una puerta… fíjate cuál." Visual: pantalla final sobre el pasillo vacío. Texto: "SÍGUEME". Sonido: el gruñido se corta en seco.
 
 ### Voz en off
-- **Narradora (Lucía):** mujer de 30 y tantos, voz cálida y cansada, ritmo pausado. Empieza explicando, como quien cuenta algo raro de su hija. Desde "No recuerdo haber caminado" se vuelve más baja y menos segura. En "…de mi mamá" se le quiebra la voz. Sugerencia: `es-MX-DaliaNeural`, rate -8 %, pitch -2Hz.
-- **Rezo de Itzel (fondo):** susurro rítmico, ininteligible y procesado con eco. No debe ser zapoteco real inventado ni una oración real: es una textura sin palabras claras.
-- **Tía Rosa:** mujer mayor de voz grave y seca, sin dramatismo, como quien ya sabía. Sugerencia: `es-MX-DaliaNeural` con pitch -8Hz y rate -12 % (o `fria`). Lee solo las dos citas.
-- **Itzel ("Ya casi, mami. No la dejes ganar."):** voz femenina con tono subido (+35Hz), rate -15 %, muy tranquila, sin miedo y casi tierna. Lleva un eco leve. La calma es lo que da miedo.
+- **Narradora (Lucía):** mujer de 34, voz baja, ronca de no dormir. Habla como en una cocina a las cinco de la mañana, a alguien de confianza. Frases cortas, respiraciones audibles, algún "o así la sentí" que suena a duda real.
+- **Dirección línea por línea:**
+  - "…en un idioma que nadie en mi casa habla." → normal y bajo; pausa de medio segundo antes de "en un idioma".
+  - "En mi familia hay una regla:" → más lento, como quien repite algo que le dijeron de niña. "nadie se queda solo con el cuerpo." → firme.
+  - "Yo me quedé sola con ella." → pausa de 1 s antes; dicho bajito, con culpa.
+  - "Estaba tibia." Pausa de medio segundo. "O así la sentí." → titubeo real, casi para sí misma.
+  - "No me acuerdo de haber caminado." → susurro, con miedo de sí misma.
+  - "«Tu abuela no sacaba nada. Se lo guardaba ella.»" → leído como un mensaje: plano, sin dramatizar. Pausa de 1 s después de "Por eso nunca dormía".
+  - "«Dice: abuelita, enséñame a guardármelo yo.»" → se le quiebra la voz en "guardármelo yo". "«Para que deje a mi mamá.»" → casi sin voz.
+  - "Anoche dormí de corrido. Por primera vez desde marzo." → alivio que da vergüenza: suave, casi con una sonrisa triste.
+  - "Lo que me traje del velorio…" → pausa de 1 s. "…ya no está en mí." → susurro.
+  - "Estaba afuera del de ella." → se rompe. Pausa de 1 s. "Gruñendo bajito." → apenas audible.
+  - CTA → bajo, sin entusiasmo.
+- **El rezo de Itzel (sonido):** murmullo de niña, rítmico, **sin palabras reconocibles en ninguna lengua real**. No inventar frases en zapoteco ni en otro idioma; es solo textura (voz femenina con el tono subido, filtrada y en volumen muy bajo).
+- **Tía Rosa:** no tiene voz; sus mensajes se leen con la voz de la narradora y se ven en pantalla.
 
 ### Prompts para imágenes o clips
-1. EN: Vertical 9:16, dark bedroom at night, a 7-year-old girl with two black braids and green ribbons, lilac long-sleeve pajamas, sitting upright in bed with eyes closed, lips moving, hugging a red and purple Mexican rebozo, cold blue moonlight, cinematic, suggestive horror, no gore. / ES: Vertical 9:16, cuarto oscuro de noche, niña de 7 años con dos trenzas negras y listones verdes, pijama lila de manga larga, sentada en la cama con los ojos cerrados y los labios moviéndose, abrazando un rebozo rojo y morado, luz de luna azul fría, cinematográfico, terror sugerido.
-2. EN: Home altar in Oaxaca, framed photo of an elderly Zapotec woman with white braided hair and embroidered huipil, candles, dried marigolds, sepia old-film look, grain. / ES: Altar casero oaxaqueño, foto enmarcada de una anciana con trenza blanca y huipil bordado, veladoras, cempasúchil seco, look de película vieja en sepia con grano.
-3. EN: View from inside a child's bedroom toward the open door, a barefoot woman in a white nightgown standing in the doorway, backlit silhouette, face in total shadow, long messy black hair, red string bracelet on left wrist. / ES: Vista desde dentro del cuarto de una niña hacia la puerta abierta, mujer descalza con camisón blanco de pie en el umbral, silueta a contraluz, rostro en sombra total, pelo negro largo y despeinado, pulsera roja de hilo en la muñeca izquierda.
-4. EN: Tan mixed-breed dog with floppy ears and blue collar in a dim hallway, hackles raised, growling at a closed bedroom door, low angle. / ES: Perro mestizo color canela de oreja caída y collar azul en un pasillo oscuro, lomo erizado, gruñéndole a una puerta cerrada, ángulo bajo.
-5. EN: Smartphone screen recording in night-vision green, REC dot, a sleeping girl sitting up in bed squeezing her eyes shut. / ES: Pantalla de celular grabando en verde nocturno, punto REC, niña sentada en la cama apretando los ojos.
-6. EN: Close-up of a sleeping girl's face, behind her a blurred translucent silhouette of an old woman in a rebozo placing a hand on her head, soft warm glow, eerie but protective. / ES: Primer plano de la niña dormida, detrás una silueta translúcida y borrosa de anciana con rebozo poniéndole la mano en la cabeza, brillo cálido suave, inquietante pero protector.
-7. EN: Trembling woman's hand with red string bracelet holding an old iron key, dark hallway, red digital clock reading 4:15 in background. / ES: Mano temblorosa de mujer con pulsera roja sosteniendo una llave antigua de hierro, pasillo oscuro, reloj digital rojo marcando 4:15 al fondo.
-8. EN: Girl asleep facing camera, calm; in the dark window glass behind, the faint reflection of a woman's face with eyes unnaturally wide open. / ES: Niña dormida de frente, tranquila; en el vidrio oscuro de la ventana detrás, el reflejo tenue de una mujer con los ojos abiertos de forma antinatural.
+1. EN: Vertical 9:16, a seven-year-old girl with two black braids tied with green ribbons, lilac long-sleeve pajamas, sitting up in bed at night with eyes closed, lips moving, hugging a red and purple rebozo shawl, glow-in-the-dark star stickers on the wall, cold blue light. / ES: Vertical 9:16, niña de siete años con dos trenzas negras y listones verdes, pijama lila de manga larga, sentada en la cama de noche con los ojos cerrados, moviendo los labios, abrazando un rebozo rojo y morado, calcomanías de estrellas fosforescentes en la pared, luz azul fría.
+2. EN: Sepia memory of a small-town wake at night, folding chairs with sleeping relatives, a lone woman with long loose black hair and a red thread bracelet leaning over a coffin to kiss the forehead of an old woman, candles and dried marigolds, wall clock at 4:15. / ES: Recuerdo en sepia de un velorio de pueblo de noche, sillas plegables con familiares dormidos, una mujer sola de pelo negro largo y pulsera roja de hilo inclinándose sobre el ataúd para besar la frente de una anciana, veladoras y cempasúchil seco, reloj de pared en 4:15.
+3. EN: Silhouette of a barefoot woman in a white knee-length nightgown standing in a bedroom doorway, seen from the child's bed, only color a red thread bracelet, dark corridor behind. / ES: Silueta de una mujer descalza con camisón blanco en el marco de la puerta, vista desde la cama de la niña, el único color es la pulsera roja de hilo, pasillo oscuro detrás.
+4. EN: A tan mixed-breed dog with floppy ears and a blue collar, hackles raised, growling at a closed wooden door in a polished concrete hallway at night. / ES: Perro mestizo color canela de oreja caída y collar azul, erizado, gruñéndole a una puerta de madera cerrada en un pasillo de cemento pulido de noche.
+5. EN: Old framed portrait on a home altar of an elderly woman with a white braid and embroidered huipil, wide open eyes and deep dark circles, candles and dried flowers around. / ES: Retrato viejo en un altar casero de una anciana con trenza blanca y huipil bordado, ojos muy abiertos y ojeras profundas, veladoras y flores secas alrededor.
+6. EN: Morning gray light, the same dog now growling at a different door decorated with star stickers, a red and purple rebozo fallen on the floor visible through the gap, empty hallway. / ES: Luz gris de mañana, el mismo perro ahora gruñéndole a otra puerta con calcomanías de estrellas, un rebozo rojo y morado tirado en el piso visible por la rendija, pasillo vacío.
 
 ## Para el estudio
-- **Escenas reutilizables de `estudio/README.md`:**
-  - `clock:4:15` para el gancho de la hora y la llave.
-  - `hall` para la puerta y el pasillo con luz.
-  - `door` para el umbral de la mamá.
-  - `candle`/`candleout`/`photo` para el altar de la abuela con `recuerdo`.
-  - `phone` como base del chat con la tía (adaptarlo a WhatsApp).
-  - `cam` en verde nocturno para la grabación del celular.
-  - `dark` para la cita de Itzel y la traducción.
-  - `end` para el cierre.
-- **Escenas nuevas que habría que dibujar:**
-  - `itzel_reza`: niña sentada en la cama, ojos cerrados y rebozo. Animación: labios que se mueven y trenzas que se mecen.
-  - `mama_umbral`: silueta descalza en la puerta vista desde la cama, con la pulsera roja como único color.
-  - `perro_pasillo`: Canelo erizado frente a la puerta de la mamá.
-  - `chat_tia`: WhatsApp con un audio y "escribiendo…".
-  - `abuela_sombra`: silueta translúcida detrás de Itzel.
-  - `llave_mano`: mano con pulsera y llave, temblando.
-  - `reflejo_ventana`: Itzel de frente y el reflejo de los ojos abiertos de la mamá.
-- **Efectos sugeridos:**
-  - `title` + `cam:slam` en el gancho.
-  - `recuerdo` en el velorio.
-  - `boom` en "rezó más fuerte".
-  - `pausa:1.0` + `stinger` antes de "de mi mamá".
-  - `mudo` + `golpe_final` en "No la dejes ganar".
-  - `voz:tia` y `voz:nina` como personajes.
+- **Reutilizables de `estudio/escenas_reza_por_mi.py` y `estudio/README.md`:**
+  - `itzel_reza` (gancho y escena 5).
+  - `altar` (escenas 2 y 3) y `abuela_sombra` como base del retrato con ojeras (escena 9).
+  - `mama_umbral` (escena 6).
+  - `perro_pasillo` (escenas 7 y 13; para la 13 hace falta la variante con la puerta de estrellas: `perro_pasillo:itzel`).
+  - `chat_tia` (escenas 8 y 9).
+  - `clock:4:15`, `dark`, `end` de `escenas.py`.
+  - Se dejan de usar: `cerradura`, `llave_mano`, `cel_graba` (opcional como inserto en la escena 8).
+- **Escenas nuevas a dibujar:**
+  - `velorio_beso`: sillas con gente dormida y Lucía inclinada sobre el ataúd (usar con `recuerdo`).
+  - `itzel_quieta`: Itzel acostada, quieta, con el rebozo en el piso (sin animación de labios).
+  - `mano_puerta`: mano con pulsera roja apoyada en la puerta de estrellas.
+- **Efectos sugeridos:** `title` + `cam:slam` en el gancho. `rotulo:` con la regla en la escena 2. `recuerdo` + `latido` en "tibia". `respira` en la escena 6. `mudo` + `pausa:1.0` en lo que dice Itzel. `cam:still` en el alivio. `latido` en "ya no está en mí". Sin `stinger`: el final es silencio y gruñido.
 - **Pronunciaciones:**
-  - "4:15" → "cuatro quince" (en `pronunciacion`: `"4:15": "cuatro quince"`).
-  - "Itzel" → "it-SÉL" (la tz suena como "ts"; si la voz la lee mal, escribir "Itsel").
+  - "4:15" → "cuatro quince" (`"4:15": "cuatro quince"`). En el velorio se dice "cuatro y cuarto": es la misma hora a propósito.
+  - "Itzel" → "it-SÉL" (si la voz lo lee mal, escribir "Itsel").
   - "Chela" → "CHÉ-la".
   - "zapoteco" → "sa-po-TÉ-co".
   - "rebozo" → "re-BÓ-so".
-- **Nota de originalidad:** no repite el 3:07, la nana, el clóset ni la madre villana consciente. La madre aquí es víctima y amenaza a la vez, y la niña es la protectora.
+  - "guardármelo" → "guar-DÁR-me-lo".
+
+## Cambios
+- **Regla clara al inicio:** se agrega "nadie se queda solo con el cuerpo de una curandera" en los primeros 10 s, y la narradora cuenta cómo la rompió. Antes la posesión llegaba sin causa clara.
+- **Giro más turbio:** antes la niña "exorcizaba" a la mamá y todo apuntaba a un final heroico. Ahora la abuela nunca sacó nada, se lo guardaba, y la niña aprende a guardárselo ella para salvar a su mamá. La madre se salva a costa de su hija.
+- **Culpa de la narradora:** el beso en la frente, "estaba tibia, o así la sentí", la pone como causa del problema y deja la duda de si ella misma es parte del horror.
+- **Final de silencio y ausencia:** se quitó la llave escondida y la frase de la niña en el umbral. Ahora el cierre es una imagen cotidiana que da escalofrío: el perro gruñendo en la puerta de la hija.
+- **Límites:** el rezo es un murmullo sin palabras; no se inventan frases en zapoteco. Nada de daño explícito a la niña: la amenaza queda sugerida.
