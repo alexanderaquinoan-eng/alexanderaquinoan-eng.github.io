@@ -5,7 +5,7 @@
   "voz": "es-MX-DaliaNeural",
   "pausa_max": 0.18,
   "normal": {
-   "rate": "+2%",
+   "rate": "-2%",
    "pitch": "-2Hz",
    "volume": "-8%"
   },
@@ -93,8 +93,7 @@
     "—¿Quién es Efraín? —le pregunté al supervisor.",
     [
      "cam:push",
-     "sfx:zumbido",
-     "dof"
+     "sfx:zumbido"
     ]
    ],
    [
@@ -104,8 +103,7 @@
      "voz:supervisor",
      "habla",
      "cam:punch",
-     "sfx:radio@0.1",
-     "dof"
+     "sfx:radio@0.1"
     ]
    ],
    [
@@ -114,7 +112,7 @@
     [
      "voz:supervisor",
      "habla",
-     "cam:foco",
+     "cam:punch",
      "rotulo:NI COBRÓ SU *QUINCENA*"
     ]
    ],

@@ -628,13 +628,13 @@ def dibujo_esquina(arg=""):
     im = Image.fromarray(a.astype(np.uint8), "RGBA")
     dib = Image.new("RGBA", (W2, H2), (0, 0, 0, 0)); d = ImageDraw.Draw(dib)
     rr = random.Random(37)
-    _cr_linea(d, [(420, 980), (420, 480), (770, 480), (770, 980), (420, 980)], CR["gris"], 16, rr, 4)
-    _cr_linea(d, [(460, 520), (730, 520), (730, 940), (460, 940), (460, 520)], CR["gris"], 8, rr, 2)
-    _cr_linea(d, [(470, 730), (600, 730)], CR["rojo"], 22, rr, 4)        # cerrojo rojo
+    _cr_linea(d, [(440, 830), (440, 420), (750, 420), (750, 830), (440, 830)], CR["gris"], 16, rr, 4)
+    _cr_linea(d, [(476, 456), (714, 456), (714, 794), (476, 794), (476, 456)], CR["gris"], 8, rr, 2)
+    _cr_linea(d, [(486, 630), (600, 630)], CR["rojo"], 22, rr, 4)        # cerrojo rojo
     f = ImageFont.truetype(CURSIVA, 62)
     frase = Image.new("RGBA", (W2, H2), (0, 0, 0, 0)); fd = ImageDraw.Draw(frase)
-    fd.text((594, 1040), "Mamá sigue ahí adentro.", font=f, fill=CR["negro"] + (230,), anchor="mt")
-    fd.text((594, 1120), "Ya no nos abre.", font=f, fill=CR["negro"] + (230,), anchor="mt")
+    fd.text((594, 880), "Mamá sigue ahí adentro.", font=f, fill=CR["negro"] + (230,), anchor="mt")
+    fd.text((594, 956), "Ya no nos abre.", font=f, fill=CR["negro"] + (230,), anchor="mt")
     if arg == "frase": dib.alpha_composite(frase)
     dib = _cerosa(dib, 3)
     im.alpha_composite(dib)
@@ -642,7 +642,7 @@ def dibujo_esquina(arg=""):
     def borde_hoja(dd):
         dd.polygon([(0, 1900), (1188, 1840), (1188, 2112), (0, 2112)], fill=255)
     c1 = _sil(borde_hoja, color=(20, 16, 14), rim=(150, 180, 230), luz=(0, -1))
-    return img, {"capas": [(_mano_curita(0), 0.6), (c1, 0.9)], "perilla": (585, 730)}
+    return img, {"capas": [(_mano_curita(0), 0.6), (c1, 0.9)], "perilla": (545, 630)}
 
 
 # ---------------------------------------------------------------- 8. el ropero
@@ -848,7 +848,7 @@ ESCENAS = {"pared_puerta": pared_puerta, "rendija_cerrojo": rendija_cerrojo, "mu
 
 FOCO = {"pared_puerta": (860, 900), "rendija_cerrojo": (594, 1300), "mudanza": (594, 860), "camion_dibujo": (560, 700),
         "desarmador": (640, 900), "cuarto_blanco": (594, 920), "cuarto_pov": (594, 1100), "caja_dibujos": (594, 900),
-        "dibujo_familia": (560, 900), "mama_clara": (594, 760), "dibujo_final": (466, 1040), "dibujo_esquina": (594, 760),
+        "dibujo_familia": (560, 900), "mama_clara": (594, 760), "dibujo_final": (466, 1040), "dibujo_esquina": (594, 700),
         "ropero": (594, 900), "cerrojo": (600, 960)}
 
 
